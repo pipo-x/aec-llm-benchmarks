@@ -1,0 +1,285 @@
+{
+ "ABSTAIN": {
+  "n": 1462,
+  "benchmarks": {
+   "DrafterBench": 1191,
+   "IFC-Bench": 220,
+   "AEC-Bench": 21,
+   "CLE": 17,
+   "RedlineBench": 10,
+   "MechVQA": 2,
+   "DesignQA": 1
+  },
+  "scored": 261,
+  "mean_best_score": 56.4,
+  "questions_lost": 113.9,
+  "benchmark_points_lost": 29.0,
+  "core_tier_n": 48
+ },
+ "BIM": {
+  "n": 1026,
+  "benchmarks": {
+   "IFC-Bench": 1026
+  },
+  "scored": 1026,
+  "mean_best_score": 56.0,
+  "questions_lost": 451.3,
+  "benchmark_points_lost": 44.0,
+  "core_tier_n": 0
+ },
+ "CALC": {
+  "n": 2237,
+  "benchmarks": {
+   "DrafterBench": 976,
+   "IFC-Bench": 606,
+   "LLM-BEM-Engineer": 378,
+   "DesignQA": 128,
+   "MechVQA": 49,
+   "AECV-Bench": 33,
+   "ArchSIBench": 28,
+   "CLE": 24,
+   "CEQuest": 10,
+   "AEC-Bench": 2,
+   "RedlineBench": 2,
+   "DrawingVQA": 1
+  },
+  "scored": 746,
+  "mean_best_score": 58.2,
+  "questions_lost": 311.7,
+  "benchmark_points_lost": 49.1,
+  "core_tier_n": 90
+ },
+ "DET": {
+  "n": 3563,
+  "benchmarks": {
+   "ArchSIBench": 2663,
+   "AECV-Bench": 202,
+   "BlueprintSymVL": 200,
+   "MechVQA": 155,
+   "DesignQA": 126,
+   "DrafterBench": 84,
+   "CLE": 44,
+   "DrawingVQA": 41,
+   "AEC-Bench": 31,
+   "RedlineBench": 14,
+   "CEQuest": 3
+  },
+  "scored": 3346,
+  "mean_best_score": 74.7,
+  "questions_lost": 846.7,
+  "benchmark_points_lost": 171.9,
+  "core_tier_n": 2995
+ },
+ "DOCS": {
+  "n": 1868,
+  "benchmarks": {
+   "DesignQA": 1360,
+   "LLM-BEM-Engineer": 229,
+   "DrafterBench": 154,
+   "AEC-Bench": 54,
+   "RedlineBench": 26,
+   "IFC-Bench": 16,
+   "MechVQA": 15,
+   "CEQuest": 11,
+   "DrawingVQA": 2,
+   "AECV-Bench": 1
+  },
+  "scored": 125,
+  "mean_best_score": 61.3,
+  "questions_lost": 48.3,
+  "benchmark_points_lost": 25.9,
+  "core_tier_n": 83
+ },
+ "EDIT": {
+  "n": 1920,
+  "benchmarks": {
+   "DrafterBench": 1920
+  },
+  "scored": 0,
+  "mean_best_score": null,
+  "questions_lost": 0,
+  "benchmark_points_lost": 0,
+  "core_tier_n": 0
+ },
+ "ENUM": {
+  "n": 624,
+  "benchmarks": {
+   "IFC-Bench": 402,
+   "AECV-Bench": 114,
+   "BlueprintSymVL": 49,
+   "DesignQA": 27,
+   "CLE": 25,
+   "DrawingVQA": 7
+  },
+  "scored": 596,
+  "mean_best_score": 53.9,
+  "questions_lost": 274.9,
+  "benchmark_points_lost": 72.2,
+  "core_tier_n": 146
+ },
+ "KNOW": {
+  "n": 2298,
+  "benchmarks": {
+   "IFC-Bench": 876,
+   "DrafterBench": 734,
+   "ArchSIBench": 283,
+   "LLM-BEM-Engineer": 149,
+   "CEQuest": 96,
+   "DesignQA": 88,
+   "MechVQA": 31,
+   "AEC-Bench": 28,
+   "RedlineBench": 8,
+   "DrawingVQA": 5
+  },
+  "scored": 1327,
+  "mean_best_score": 65.5,
+  "questions_lost": 457.5,
+  "benchmark_points_lost": 68.2,
+  "core_tier_n": 324
+ },
+ "LAYOUT": {
+  "n": 2895,
+  "benchmarks": {
+   "ArchSIBench": 2685,
+   "AECV-Bench": 76,
+   "DesignQA": 61,
+   "MechVQA": 38,
+   "CLE": 26,
+   "AEC-Bench": 6,
+   "RedlineBench": 2,
+   "DrawingVQA": 1
+  },
+  "scored": 2834,
+  "mean_best_score": 78.5,
+  "questions_lost": 610.1,
+  "benchmark_points_lost": 57.4,
+  "core_tier_n": 2796
+ },
+ "MEAS": {
+  "n": 957,
+  "benchmarks": {
+   "ArchSIBench": 778,
+   "DrafterBench": 44,
+   "CLE": 42,
+   "DesignQA": 40,
+   "AECV-Bench": 27,
+   "MechVQA": 17,
+   "IFC-Bench": 8,
+   "DrawingVQA": 1
+  },
+  "scored": 865,
+  "mean_best_score": 72.0,
+  "questions_lost": 242.1,
+  "benchmark_points_lost": 46.2,
+  "core_tier_n": 848
+ },
+ "RULES": {
+  "n": 3408,
+  "benchmarks": {
+   "ArchSIBench": 2029,
+   "DrafterBench": 313,
+   "AECV-Bench": 287,
+   "MechVQA": 223,
+   "BlueprintSymVL": 200,
+   "AEC-Bench": 103,
+   "DrawingVQA": 83,
+   "CLE": 61,
+   "CEQuest": 51,
+   "DesignQA": 34,
+   "RedlineBench": 24
+  },
+  "scored": 3052,
+  "mean_best_score": 75.5,
+  "questions_lost": 749.1,
+  "benchmark_points_lost": 209.5,
+  "core_tier_n": 2587
+ },
+ "SET": {
+  "n": 1199,
+  "benchmarks": {
+   "DrafterBench": 697,
+   "AEC-Bench": 168,
+   "DesignQA": 106,
+   "ArchSIBench": 101,
+   "RedlineBench": 53,
+   "DrawingVQA": 26,
+   "CLE": 26,
+   "MechVQA": 17,
+   "AECV-Bench": 5
+  },
+  "scored": 387,
+  "mean_best_score": 73.8,
+  "questions_lost": 101.3,
+  "benchmark_points_lost": 74.4,
+  "core_tier_n": 379
+ },
+ "SIM": {
+  "n": 378,
+  "benchmarks": {
+   "LLM-BEM-Engineer": 378
+  },
+  "scored": 0,
+  "mean_best_score": null,
+  "questions_lost": 0,
+  "benchmark_points_lost": 0,
+  "core_tier_n": 0
+ },
+ "TAB": {
+  "n": 425,
+  "benchmarks": {
+   "AEC-Bench": 122,
+   "MechVQA": 98,
+   "DrafterBench": 46,
+   "RedlineBench": 37,
+   "DrawingVQA": 33,
+   "CLE": 30,
+   "IFC-Bench": 26,
+   "AECV-Bench": 21,
+   "CEQuest": 11,
+   "DesignQA": 1
+  },
+  "scored": 370,
+  "mean_best_score": 75.4,
+  "questions_lost": 91.0,
+  "benchmark_points_lost": 68.6,
+  "core_tier_n": 243
+ },
+ "TXT": {
+  "n": 3940,
+  "benchmarks": {
+   "DesignQA": 1362,
+   "ArchSIBench": 992,
+   "LLM-BEM-Engineer": 332,
+   "MechVQA": 301,
+   "IFC-Bench": 210,
+   "AEC-Bench": 196,
+   "AECV-Bench": 174,
+   "DrafterBench": 171,
+   "DrawingVQA": 88,
+   "RedlineBench": 55,
+   "CLE": 52,
+   "CEQuest": 7
+  },
+  "scored": 2066,
+  "mean_best_score": 74.0,
+  "questions_lost": 536.8,
+  "benchmark_points_lost": 156.2,
+  "core_tier_n": 1557
+ },
+ "VIEW3D": {
+  "n": 842,
+  "benchmarks": {
+   "ArchSIBench": 736,
+   "DesignQA": 87,
+   "MechVQA": 16,
+   "AECV-Bench": 1,
+   "LLM-BEM-Engineer": 1,
+   "CLE": 1
+  },
+  "scored": 754,
+  "mean_best_score": 79.7,
+  "questions_lost": 153.1,
+  "benchmark_points_lost": 7.1,
+  "core_tier_n": 738
+ }
+}

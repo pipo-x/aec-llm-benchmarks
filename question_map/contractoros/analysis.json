@@ -1,0 +1,1014 @@
+{
+ "categories": {
+  "Reading the sheet": {
+   "n": 29,
+   "raw_median": 86.2,
+   "raw_best": 96.5,
+   "raw_q25": 81.925,
+   "harness_median": 96.5,
+   "harness_best": 100.0,
+   "definition": "Finding a fact the drawing states outright, in the title block, the general notes or the legend."
+  },
+  "Schedules": {
+   "n": 13,
+   "raw_median": 76.9,
+   "raw_best": 100.0,
+   "raw_q25": 59.575,
+   "harness_median": 100.0,
+   "harness_best": 100.0,
+   "definition": "Pulling one value out of a table such as a door schedule, panel schedule or equipment list. Easy to get wrong when the table runs across half a sheet."
+  },
+  "Counting": {
+   "n": 34,
+   "raw_median": 32.4,
+   "raw_best": 82.3,
+   "raw_q25": 20.6,
+   "harness_median": 76.5,
+   "harness_best": 91.2,
+   "definition": "Counting tagged items on a plan, like fittings or outlets. This is the core takeoff skill."
+  },
+  "Element detail": {
+   "n": 21,
+   "raw_median": 81.0,
+   "raw_best": 95.2,
+   "raw_q25": 70.22500000000001,
+   "harness_median": 90.5,
+   "harness_best": 100.0,
+   "definition": "The size, type or material of a named element, like a beam size, a pipe material or a cable size."
+  },
+  "Scale and measurement": {
+   "n": 11,
+   "raw_median": 18.2,
+   "raw_best": 45.5,
+   "raw_q25": 9.1,
+   "harness_median": 63.6,
+   "harness_best": 90.9,
+   "definition": "Distances, areas and volumes the model has to measure off the drawing at scale, because the number isn't printed anywhere."
+  },
+  "Cross-referencing": {
+   "n": 13,
+   "raw_median": 61.5,
+   "raw_best": 92.3,
+   "raw_q25": 38.5,
+   "harness_median": 84.6,
+   "harness_best": 92.3,
+   "definition": "Answers that need more than one sheet, or tracing a single line diagram through."
+  },
+  "Scope": {
+   "n": 6,
+   "raw_median": 83.3,
+   "raw_best": 100.0,
+   "raw_q25": 79.14999999999999,
+   "harness_median": 83.3,
+   "harness_best": 100.0,
+   "definition": "What's in and what's out: new or existing, who supplies it, and whether it's in this package or another one."
+  },
+  "Sheet structure": {
+   "n": 7,
+   "raw_median": 57.1,
+   "raw_best": 100.0,
+   "raw_q25": 41.099999999999994,
+   "harness_median": 85.7,
+   "harness_best": 100.0,
+   "definition": "Reading the sheet itself: how many details or grid lines it has, and what revision it's at."
+  },
+  "Knowing when to stop": {
+   "n": 3,
+   "raw_median": 100.0,
+   "raw_best": 100.0,
+   "raw_q25": 100.0,
+   "harness_median": 33.3,
+   "harness_best": 100.0,
+   "definition": "Questions the drawings don't answer, where the right answer is to say so."
+  }
+ },
+ "pairs": [
+  {
+   "harness": "Cowork",
+   "model": "Claude Sonnet 5.5",
+   "raw": 60.5,
+   "in_harness": 93.3,
+   "gain": 32.8,
+   "by_category": {
+    "Reading the sheet": 10.299999999999997,
+    "Schedules": 23.099999999999994,
+    "Counting": 55.900000000000006,
+    "Element detail": 19.0,
+    "Scale and measurement": 63.599999999999994,
+    "Cross-referencing": 46.099999999999994,
+    "Scope": 33.3,
+    "Sheet structure": 0.0,
+    "Knowing when to stop": -66.7
+   }
+  },
+  {
+   "harness": "Cowork",
+   "model": "Claude Fable 5.1",
+   "raw": 70.2,
+   "in_harness": 92.5,
+   "gain": 22.3,
+   "by_category": {
+    "Reading the sheet": 6.900000000000006,
+    "Schedules": 15.399999999999991,
+    "Counting": 55.900000000000006,
+    "Element detail": 9.5,
+    "Scale and measurement": 36.300000000000004,
+    "Cross-referencing": 7.700000000000003,
+    "Scope": 16.700000000000003,
+    "Sheet structure": -14.299999999999997,
+    "Knowing when to stop": -33.400000000000006
+   }
+  },
+  {
+   "harness": "Cowork",
+   "model": "Claude Opus 5.5",
+   "raw": 70.9,
+   "in_harness": 92.5,
+   "gain": 21.6,
+   "by_category": {
+    "Reading the sheet": 6.799999999999997,
+    "Schedules": 15.400000000000006,
+    "Counting": 38.199999999999996,
+    "Element detail": 14.299999999999997,
+    "Scale and measurement": 45.400000000000006,
+    "Cross-referencing": 23.099999999999994,
+    "Scope": 16.700000000000003,
+    "Sheet structure": 0.0,
+    "Knowing when to stop": 0.0
+   }
+  },
+  {
+   "harness": "Cowork",
+   "model": "Claude Opus 5",
+   "raw": 67.9,
+   "in_harness": 91.8,
+   "gain": 23.9,
+   "by_category": {
+    "Reading the sheet": 6.900000000000006,
+    "Schedules": 23.099999999999994,
+    "Counting": 52.900000000000006,
+    "Element detail": 9.5,
+    "Scale and measurement": 45.4,
+    "Cross-referencing": 30.799999999999997,
+    "Scope": -16.700000000000003,
+    "Sheet structure": -14.299999999999997,
+    "Knowing when to stop": -66.7
+   }
+  },
+  {
+   "harness": "ChatGPT Work",
+   "model": "GPT 5.6 Sol",
+   "raw": 79.1,
+   "in_harness": 90.3,
+   "gain": 11.2,
+   "by_category": {
+    "Reading the sheet": 3.4000000000000057,
+    "Schedules": 0.0,
+    "Counting": 20.599999999999994,
+    "Element detail": 14.299999999999997,
+    "Scale and measurement": 54.50000000000001,
+    "Cross-referencing": 0.0,
+    "Scope": -16.700000000000003,
+    "Sheet structure": -14.299999999999997,
+    "Knowing when to stop": -66.7
+   }
+  },
+  {
+   "harness": "Claude Code",
+   "model": "Claude Opus 5",
+   "raw": 67.9,
+   "in_harness": 88.1,
+   "gain": 20.2,
+   "by_category": {
+    "Reading the sheet": 0.0,
+    "Schedules": 23.099999999999994,
+    "Counting": 47.0,
+    "Element detail": 4.799999999999997,
+    "Scale and measurement": 27.200000000000003,
+    "Cross-referencing": 23.099999999999994,
+    "Scope": 0.0,
+    "Sheet structure": 14.299999999999997,
+    "Knowing when to stop": -100.0
+   }
+  },
+  {
+   "harness": "ChatGPT Work",
+   "model": "GPT 6 Astra",
+   "raw": 82.1,
+   "in_harness": 86.6,
+   "gain": 4.5,
+   "by_category": {
+    "Reading the sheet": -6.8999999999999915,
+    "Schedules": 7.700000000000003,
+    "Counting": 5.900000000000006,
+    "Element detail": 0.0,
+    "Scale and measurement": 18.1,
+    "Cross-referencing": 7.700000000000003,
+    "Scope": -16.700000000000003,
+    "Sheet structure": 42.9,
+    "Knowing when to stop": -66.7
+   }
+  },
+  {
+   "harness": "Gemini app",
+   "model": "Gemini 4 Argon",
+   "raw": 76.1,
+   "in_harness": 85.1,
+   "gain": 9.0,
+   "by_category": {
+    "Reading the sheet": 6.799999999999997,
+    "Schedules": -30.799999999999997,
+    "Counting": 14.700000000000003,
+    "Element detail": 4.799999999999997,
+    "Scale and measurement": 54.5,
+    "Cross-referencing": 15.399999999999991,
+    "Scope": 0.0,
+    "Sheet structure": 0.0,
+    "Knowing when to stop": 0.0
+   }
+  },
+  {
+   "harness": "Cowork",
+   "model": "Claude Sonnet 5",
+   "raw": 60.5,
+   "in_harness": 82.8,
+   "gain": 22.3,
+   "by_category": {
+    "Reading the sheet": 6.799999999999997,
+    "Schedules": 30.799999999999997,
+    "Counting": 44.099999999999994,
+    "Element detail": 4.799999999999997,
+    "Scale and measurement": 27.3,
+    "Cross-referencing": 38.39999999999999,
+    "Scope": 0.0,
+    "Sheet structure": 0.0,
+    "Knowing when to stop": 0.0
+   }
+  },
+  {
+   "harness": "Cursor",
+   "model": "Claude Opus 5",
+   "raw": 67.9,
+   "in_harness": 82.1,
+   "gain": 14.2,
+   "by_category": {
+    "Reading the sheet": 3.4000000000000057,
+    "Schedules": 7.699999999999989,
+    "Counting": 41.2,
+    "Element detail": -4.700000000000003,
+    "Scale and measurement": 18.1,
+    "Cross-referencing": 30.799999999999997,
+    "Scope": -16.700000000000003,
+    "Sheet structure": -14.299999999999997,
+    "Knowing when to stop": -66.7
+   }
+  },
+  {
+   "harness": "ChatGPT Work",
+   "model": "GPT 6 Sol",
+   "raw": 75.4,
+   "in_harness": 81.2,
+   "gain": 5.8,
+   "by_category": {
+    "Reading the sheet": 0.0,
+    "Schedules": 15.399999999999991,
+    "Counting": 5.8999999999999915,
+    "Element detail": 9.299999999999997,
+    "Scale and measurement": 18.2,
+    "Cross-referencing": 0.0,
+    "Scope": 0.0,
+    "Sheet structure": 0.0,
+    "Knowing when to stop": 0.0
+   }
+  },
+  {
+   "harness": "Codex",
+   "model": "GPT 5.6 Sol",
+   "raw": 79.1,
+   "in_harness": 80.6,
+   "gain": 1.5,
+   "by_category": {
+    "Reading the sheet": 3.4000000000000057,
+    "Schedules": -7.700000000000003,
+    "Counting": 3.0,
+    "Element detail": 9.5,
+    "Scale and measurement": 18.1,
+    "Cross-referencing": -15.400000000000006,
+    "Scope": -16.700000000000003,
+    "Sheet structure": 0.0,
+    "Knowing when to stop": -100.0
+   }
+  },
+  {
+   "harness": "Cursor",
+   "model": "Grok 4.6",
+   "raw": 49.3,
+   "in_harness": 79.8,
+   "gain": 30.5,
+   "by_category": {
+    "Reading the sheet": 27.599999999999994,
+    "Schedules": 38.5,
+    "Counting": 38.199999999999996,
+    "Element detail": 42.9,
+    "Scale and measurement": 45.400000000000006,
+    "Cross-referencing": 15.400000000000006,
+    "Scope": 0.0,
+    "Sheet structure": -14.299999999999997,
+    "Knowing when to stop": -33.3
+   }
+  },
+  {
+   "harness": "Cursor",
+   "model": "GPT 5.6 Sol",
+   "raw": 79.1,
+   "in_harness": 79.8,
+   "gain": 0.7,
+   "by_category": {
+    "Reading the sheet": 0.0,
+    "Schedules": -23.099999999999994,
+    "Counting": 5.8999999999999915,
+    "Element detail": 0.0,
+    "Scale and measurement": 27.200000000000003,
+    "Cross-referencing": 0.0,
+    "Scope": -16.700000000000003,
+    "Sheet structure": 0.0,
+    "Knowing when to stop": -66.7
+   }
+  },
+  {
+   "harness": "Cowork",
+   "model": "Claude Haiku 5.5",
+   "raw": 62.7,
+   "in_harness": 78.4,
+   "gain": 15.7,
+   "by_category": {
+    "Reading the sheet": 3.3999999999999915,
+    "Schedules": 7.699999999999989,
+    "Counting": 26.4,
+    "Element detail": 19.0,
+    "Scale and measurement": 36.3,
+    "Cross-referencing": 7.700000000000003,
+    "Scope": 16.700000000000003,
+    "Sheet structure": 0.0,
+    "Knowing when to stop": 0.0
+   }
+  },
+  {
+   "harness": "Cursor",
+   "model": "Gemini 3.7 Flash",
+   "raw": 70.2,
+   "in_harness": 76.9,
+   "gain": 6.7,
+   "by_category": {
+    "Reading the sheet": 0.0,
+    "Schedules": 0.0,
+    "Counting": 14.699999999999996,
+    "Element detail": 4.799999999999997,
+    "Scale and measurement": 27.3,
+    "Cross-referencing": 7.700000000000003,
+    "Scope": 0.0,
+    "Sheet structure": -14.299999999999997,
+    "Knowing when to stop": -66.7
+   }
+  },
+  {
+   "harness": "ChatGPT Work",
+   "model": "GPT 5.6 Luna",
+   "raw": 67.9,
+   "in_harness": 69.4,
+   "gain": 1.5,
+   "by_category": {
+    "Reading the sheet": 6.799999999999997,
+    "Schedules": -23.099999999999994,
+    "Counting": -2.8999999999999986,
+    "Element detail": 9.5,
+    "Scale and measurement": 27.3,
+    "Cross-referencing": -23.0,
+    "Scope": 0.0,
+    "Sheet structure": 28.500000000000007,
+    "Knowing when to stop": -66.7
+   }
+  }
+ ],
+ "takeoff": {
+  "in a harness": {
+   "runs": 17,
+   "runs_with_both": 11,
+   "counts_median": 66,
+   "measured_median": 8,
+   "counts_best": 73,
+   "measured_best": 30,
+   "best_all": 53.1
+  },
+  "model alone (API)": {
+   "runs": 34,
+   "runs_with_both": 33,
+   "counts_median": 44,
+   "measured_median": 4,
+   "counts_best": 66,
+   "measured_best": 19,
+   "best_all": 48.5
+  }
+ },
+ "cm": {
+  "Estimate": {
+   "n_runs": 8,
+   "median": 56.3,
+   "best": 67.8
+  },
+  "Programme": {
+   "n_runs": 8,
+   "median": 55.25,
+   "best": 67.2
+  },
+  "Progress update": {
+   "n_runs": 8,
+   "median": 59.7,
+   "best": 66.6
+  },
+  "Procurement": {
+   "n_runs": 8,
+   "median": 45.45,
+   "best": 60.5
+  },
+  "Contract admin": {
+   "n_runs": 8,
+   "median": 60.75,
+   "best": 78.8
+  },
+  "Cost report": {
+   "n_runs": 8,
+   "median": 66.2,
+   "best": 71.8
+  }
+ },
+ "gain_by_category": {
+  "Reading the sheet": {
+   "median": 3.4000000000000057,
+   "mean": 5.03529411764706,
+   "up": 12,
+   "down": 1
+  },
+  "Schedules": {
+   "median": 7.700000000000003,
+   "mean": 7.247058823529409,
+   "up": 11,
+   "down": 4
+  },
+  "Counting": {
+   "median": 26.4,
+   "mean": 27.505882352941175,
+   "up": 16,
+   "down": 1
+  },
+  "Element detail": {
+   "median": 9.5,
+   "mean": 10.076470588235292,
+   "up": 14,
+   "down": 1
+  },
+  "Scale and measurement": {
+   "median": 27.3,
+   "mean": 34.71764705882353,
+   "up": 17,
+   "down": 0
+  },
+  "Cross-referencing": {
+   "median": 7.700000000000003,
+   "mean": 12.676470588235292,
+   "up": 12,
+   "down": 2
+  },
+  "Scope": {
+   "median": 0.0,
+   "mean": -0.9882352941176478,
+   "up": 4,
+   "down": 6
+  },
+  "Sheet structure": {
+   "median": 0.0,
+   "mean": -0.0058823529411753004,
+   "up": 3,
+   "down": 6
+  },
+  "Knowing when to stop": {
+   "median": -66.7,
+   "mean": -47.076470588235296,
+   "up": 0,
+   "down": 12
+  }
+ },
+ "declined_corr": -0.8628224224920178,
+ "takeoff_rows": [
+  {
+   "run": "Cowork electrical + plumbing · both sets in one session",
+   "model": "Claude Opus 5.5",
+   "harness": true,
+   "all": 53.1,
+   "counts_pct": 69,
+   "counts_n": 70,
+   "measured_pct": 30,
+   "measured_n": 50
+  },
+  {
+   "run": "Gemini app electrical + plumbing · Task mode",
+   "model": "Gemini 4 Argon",
+   "harness": true,
+   "all": 52.3,
+   "counts_pct": 73,
+   "counts_n": 70,
+   "measured_pct": 22,
+   "measured_n": 51
+  },
+  {
+   "run": "Cowork electrical + plumbing · both sets in one session",
+   "model": "Claude Sonnet 5.5",
+   "harness": true,
+   "all": 49.2,
+   "counts_pct": 69,
+   "counts_n": 70,
+   "measured_pct": 20,
+   "measured_n": 50
+  },
+  {
+   "run": "ChatGPT Work electrical + plumbing · both sets in one session · self-built tooling",
+   "model": "GPT 6 Astra",
+   "harness": true,
+   "all": 46.2,
+   "counts_pct": 61,
+   "counts_n": 70,
+   "measured_pct": 28,
+   "measured_n": 47
+  },
+  {
+   "run": "ChatGPT Work electrical + plumbing · both sets in one session · self-built tooling",
+   "model": "GPT 6.1 Sol",
+   "harness": true,
+   "all": 46.2,
+   "counts_pct": 63,
+   "counts_n": 68,
+   "measured_pct": 30,
+   "measured_n": 40
+  },
+  {
+   "run": "Cowork electrical + plumbing · both sets in one session",
+   "model": "Claude Fable 5.1",
+   "harness": true,
+   "all": 43.9,
+   "counts_pct": 67,
+   "counts_n": 70,
+   "measured_pct": 8,
+   "measured_n": 48
+  },
+  {
+   "run": "Claude Code electrical + plumbing · 1 session each",
+   "model": "Claude Opus 5",
+   "harness": true,
+   "all": 43.1,
+   "counts_pct": 67,
+   "counts_n": 70,
+   "measured_pct": 6,
+   "measured_n": 51
+  },
+  {
+   "run": "Cursor electrical + plumbing · 1 session each",
+   "model": "Claude Opus 5",
+   "harness": true,
+   "all": 40.8,
+   "counts_pct": 66,
+   "counts_n": 68,
+   "measured_pct": 6,
+   "measured_n": 31
+  },
+  {
+   "run": "ChatGPT Work electrical + plumbing · 1 session each",
+   "model": "GPT 5.6 Sol",
+   "harness": true,
+   "all": 35.4,
+   "counts_pct": 55,
+   "counts_n": 71,
+   "measured_pct": 4,
+   "measured_n": 52
+  },
+  {
+   "run": "Codex electrical + plumbing · 1 session each",
+   "model": "GPT 5.6 Sol",
+   "harness": true,
+   "all": 32.3,
+   "counts_pct": 51,
+   "counts_n": 71,
+   "measured_pct": 2,
+   "measured_n": 50
+  },
+  {
+   "run": "ChatGPT Work electrical + plumbing · both sets in one session",
+   "model": "GPT 6 Sol",
+   "harness": true,
+   "all": 30.8,
+   "counts_pct": 59,
+   "counts_n": 58,
+   "measured_pct": 33,
+   "measured_n": 3
+  },
+  {
+   "run": "Cursor electrical + plumbing · 1 session each",
+   "model": "Grok 4.6",
+   "harness": true,
+   "all": 30.8,
+   "counts_pct": 50,
+   "counts_n": 69,
+   "measured_pct": 0,
+   "measured_n": 41
+  },
+  {
+   "run": "Muse electrical + plumbing · both sets in one session",
+   "model": "Muse Spark 1.3",
+   "harness": true,
+   "all": 16.2,
+   "counts_pct": 57,
+   "counts_n": 30,
+   "measured_pct": 0,
+   "measured_n": 1
+  },
+  {
+   "run": "Cowork electrical + plumbing · both sets in one session",
+   "model": "Claude Haiku 5.5",
+   "harness": true,
+   "all": 14.6,
+   "counts_pct": 51,
+   "counts_n": 35,
+   "measured_pct": null,
+   "measured_n": null
+  },
+  {
+   "run": "ChatGPT Work electrical + plumbing · 1 session each",
+   "model": "GPT 5.6 Terra",
+   "harness": true,
+   "all": 13.1,
+   "counts_pct": 50,
+   "counts_n": 34,
+   "measured_pct": null,
+   "measured_n": null
+  },
+  {
+   "run": "ChatGPT Work electrical + plumbing · both sets in one session",
+   "model": "GPT-6.1 Terra",
+   "harness": true,
+   "all": 10.0,
+   "counts_pct": 72,
+   "counts_n": 18,
+   "measured_pct": null,
+   "measured_n": null
+  },
+  {
+   "run": "ChatGPT Work electrical + plumbing · both sets in one session",
+   "model": "GPT 6 Luna",
+   "harness": true,
+   "all": 0.0,
+   "counts_pct": null,
+   "counts_n": null,
+   "measured_pct": null,
+   "measured_n": null
+  },
+  {
+   "run": "GPT 6 Astra openai/gpt-6-astra",
+   "model": "OpenAI",
+   "harness": false,
+   "all": 48.5,
+   "counts_pct": 66,
+   "counts_n": 71,
+   "measured_pct": 19,
+   "measured_n": 52
+  },
+  {
+   "run": "GPT 6.1 Terra openai/gpt-6.1-terra",
+   "model": "OpenAI",
+   "harness": false,
+   "all": 42.3,
+   "counts_pct": 61,
+   "counts_n": 71,
+   "measured_pct": 13,
+   "measured_n": 52
+  },
+  {
+   "run": "GPT 6.1 Sol openai/gpt-6.1-sol",
+   "model": "OpenAI",
+   "harness": false,
+   "all": 40.0,
+   "counts_pct": 58,
+   "counts_n": 71,
+   "measured_pct": 10,
+   "measured_n": 52
+  },
+  {
+   "run": "Claude Opus 5.5 anthropic/claude-opus-5.5",
+   "model": "Anthropic",
+   "harness": false,
+   "all": 36.9,
+   "counts_pct": 51,
+   "counts_n": 71,
+   "measured_pct": 13,
+   "measured_n": 52
+  },
+  {
+   "run": "Claude Opus 4.7 anthropic/claude-opus-4.7",
+   "model": "Anthropic",
+   "harness": false,
+   "all": 33.9,
+   "counts_pct": 51,
+   "counts_n": 71,
+   "measured_pct": 6,
+   "measured_n": 52
+  },
+  {
+   "run": "GPT 5.6 Sol openai/gpt-5.6-sol",
+   "model": "OpenAI",
+   "harness": false,
+   "all": 32.7,
+   "counts_pct": 50,
+   "counts_n": 71,
+   "measured_pct": 2,
+   "measured_n": 52
+  },
+  {
+   "run": "Claude Opus 5 anthropic/claude-opus-5",
+   "model": "Anthropic",
+   "harness": false,
+   "all": 32.3,
+   "counts_pct": 47,
+   "counts_n": 71,
+   "measured_pct": 7,
+   "measured_n": 52
+  },
+  {
+   "run": "GPT 6 Luna openai/gpt-6-luna",
+   "model": "OpenAI",
+   "harness": false,
+   "all": 32.3,
+   "counts_pct": 46,
+   "counts_n": 71,
+   "measured_pct": 6,
+   "measured_n": 52
+  },
+  {
+   "run": "Muse Wonder meta/muse-wonder",
+   "model": "Meta",
+   "harness": false,
+   "all": 31.5,
+   "counts_pct": 46,
+   "counts_n": 71,
+   "measured_pct": 6,
+   "measured_n": 52
+  },
+  {
+   "run": "GPT 5.6 Terra openai/gpt-5.6-terra",
+   "model": "OpenAI",
+   "harness": false,
+   "all": 31.5,
+   "counts_pct": 46,
+   "counts_n": 71,
+   "measured_pct": 6,
+   "measured_n": 52
+  },
+  {
+   "run": "Gemini 3.6 Flash google/gemini-3.6-flash",
+   "model": "Google",
+   "harness": false,
+   "all": 31.1,
+   "counts_pct": 46,
+   "counts_n": 71,
+   "measured_pct": 6,
+   "measured_n": 52
+  },
+  {
+   "run": "Claude Fable 5 anthropic/claude-fable-5",
+   "model": "Anthropic",
+   "harness": false,
+   "all": 30.8,
+   "counts_pct": 45,
+   "counts_n": 71,
+   "measured_pct": 6,
+   "measured_n": 52
+  },
+  {
+   "run": "Claude Opus 4.8 anthropic/claude-opus-4.8",
+   "model": "Anthropic",
+   "harness": false,
+   "all": 30.0,
+   "counts_pct": 46,
+   "counts_n": 71,
+   "measured_pct": 2,
+   "measured_n": 52
+  },
+  {
+   "run": "Claude Haiku 4.5 anthropic/claude-haiku-4.5",
+   "model": "Anthropic",
+   "harness": false,
+   "all": 29.2,
+   "counts_pct": 46,
+   "counts_n": 71,
+   "measured_pct": 0,
+   "measured_n": 52
+  },
+  {
+   "run": "Claude Sonnet 5 anthropic/claude-sonnet-5",
+   "model": "Anthropic",
+   "harness": false,
+   "all": 28.5,
+   "counts_pct": 45,
+   "counts_n": 71,
+   "measured_pct": 0,
+   "measured_n": 52
+  },
+  {
+   "run": "GPT 5.4 Mini openai/gpt-5.4-mini",
+   "model": "OpenAI",
+   "harness": false,
+   "all": 28.5,
+   "counts_pct": 42,
+   "counts_n": 71,
+   "measured_pct": 6,
+   "measured_n": 52
+  },
+  {
+   "run": "GPT 6 Sol openai/gpt-6-sol",
+   "model": "OpenAI",
+   "harness": false,
+   "all": 28.5,
+   "counts_pct": 44,
+   "counts_n": 71,
+   "measured_pct": 2,
+   "measured_n": 52
+  },
+  {
+   "run": "Gemini 3.1 Flash Lite google/gemini-3.1-flash-lite",
+   "model": "Google",
+   "harness": false,
+   "all": 27.7,
+   "counts_pct": 45,
+   "counts_n": 71,
+   "measured_pct": 0,
+   "measured_n": 52
+  },
+  {
+   "run": "Gemini 3.7 Flash google/gemini-3.7-flash",
+   "model": "Google",
+   "harness": false,
+   "all": 27.7,
+   "counts_pct": 44,
+   "counts_n": 71,
+   "measured_pct": 0,
+   "measured_n": 52
+  },
+  {
+   "run": "Claude Sonnet 5.5 anthropic/claude-sonnet-5.5",
+   "model": "Anthropic",
+   "harness": false,
+   "all": 26.9,
+   "counts_pct": 44,
+   "counts_n": 71,
+   "measured_pct": 2,
+   "measured_n": 52
+  },
+  {
+   "run": "Gemini 2.5 Pro google/gemini-2.5-pro",
+   "model": "Google",
+   "harness": false,
+   "all": 26.9,
+   "counts_pct": 39,
+   "counts_n": 71,
+   "measured_pct": 4,
+   "measured_n": 52
+  },
+  {
+   "run": "Gemini 3.1 Pro Preview google/gemini-3.1-pro-preview",
+   "model": "Google",
+   "harness": false,
+   "all": 26.9,
+   "counts_pct": 43,
+   "counts_n": 71,
+   "measured_pct": 3,
+   "measured_n": 52
+  },
+  {
+   "run": "Gemini 4 Argon google/gemini-4-argon",
+   "model": "Google",
+   "harness": false,
+   "all": 26.9,
+   "counts_pct": 41,
+   "counts_n": 71,
+   "measured_pct": 2,
+   "measured_n": 52
+  },
+  {
+   "run": "GPT 5.5 openai/gpt-5.5",
+   "model": "OpenAI",
+   "harness": false,
+   "all": 26.5,
+   "counts_pct": 39,
+   "counts_n": 71,
+   "measured_pct": 4,
+   "measured_n": 52
+  },
+  {
+   "run": "Mistral Large 2512 mistralai/mistral-large-2512",
+   "model": "Mistral",
+   "harness": false,
+   "all": 26.2,
+   "counts_pct": 39,
+   "counts_n": 71,
+   "measured_pct": 4,
+   "measured_n": 52
+  },
+  {
+   "run": "Gemini 2.5 Flash google/gemini-2.5-flash",
+   "model": "Google",
+   "harness": false,
+   "all": 25.4,
+   "counts_pct": 41,
+   "counts_n": 71,
+   "measured_pct": 2,
+   "measured_n": 52
+  },
+  {
+   "run": "Claude Sonnet 4.5 anthropic/claude-sonnet-4.5",
+   "model": "Anthropic",
+   "harness": false,
+   "all": 24.6,
+   "counts_pct": 38,
+   "counts_n": 71,
+   "measured_pct": 4,
+   "measured_n": 52
+  },
+  {
+   "run": "GPT 5.6 Luna openai/gpt-5.6-luna",
+   "model": "OpenAI",
+   "harness": false,
+   "all": 24.6,
+   "counts_pct": 37,
+   "counts_n": 71,
+   "measured_pct": 2,
+   "measured_n": 52
+  },
+  {
+   "run": "Claude Haiku 5.5 anthropic/claude-haiku-5.5",
+   "model": "Anthropic",
+   "harness": false,
+   "all": 22.3,
+   "counts_pct": 37,
+   "counts_n": 71,
+   "measured_pct": 2,
+   "measured_n": 52
+  },
+  {
+   "run": "GPT 4.1 openai/gpt-4.1",
+   "model": "OpenAI",
+   "harness": false,
+   "all": 22.3,
+   "counts_pct": 46,
+   "counts_n": 54,
+   "measured_pct": 0,
+   "measured_n": 6
+  },
+  {
+   "run": "Gemini 2.5 Flash Lite google/gemini-2.5-flash-lite",
+   "model": "Google",
+   "harness": false,
+   "all": 16.9,
+   "counts_pct": 40,
+   "counts_n": 47,
+   "measured_pct": 6,
+   "measured_n": 47
+  },
+  {
+   "run": "GPT 4o openai/gpt-4o",
+   "model": "OpenAI",
+   "harness": false,
+   "all": 3.1,
+   "counts_pct": 9,
+   "counts_n": 35,
+   "measured_pct": 0,
+   "measured_n": 23
+  },
+  {
+   "run": "Mistral Medium 3.1 mistralai/mistral-medium-3.1",
+   "model": "Mistral",
+   "harness": false,
+   "all": 2.3,
+   "counts_pct": 0,
+   "counts_n": 71,
+   "measured_pct": 0,
+   "measured_n": 52
+  },
+  {
+   "run": "GPT 5 Nano openai/gpt-5-nano",
+   "model": "OpenAI",
+   "harness": false,
+   "all": 0.0,
+   "counts_pct": 0,
+   "counts_n": 71,
+   "measured_pct": 0,
+   "measured_n": 52
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+benchmark,family,n,input,evidence,op,best,best_source,fix,fix2,note
+AECV counting,Door,120,raster plan,symbol,count,43.3,repo CSVs: gemini_35_flash exact,DET,DEF,leaf/sliding rules also matter
+AECV counting,Window,120,raster plan,symbol,count,39.2,repo CSVs: gemini_35_flash exact,DET,DEF,grouping rule (adjacent units = one)
+AECV counting,Space,120,raster plan,geometry,count,26.7,repo CSVs: qwen_35_plus exact,ROOM,DEF,what counts as an enclosed space
+AECV counting,Bedroom,120,raster plan,text,count,93.3,repo CSVs: claude_fable_5 exact,DEF,TXT,key audit: label language and bed-vs-label rule
+AECV counting,Toilet,120,raster plan,text,count,84.2,repo CSVs: minimax_m3 exact,DEF,TXT,key audit: Finnish washrooms
+AECV QA,lookup in printed text,59,raster sheet,text,lookup,98.3,judge CSV gemini_31_pro (blind tags),TXT,,
+AECV QA,count drawn symbols,18,raster sheet,symbol,count,50.0,judge CSV gemini_31_pro (blind tags),DET,,windows/doors/chairs/callouts
+AECV QA,compare printed values,15,raster sheet,text,compare,100.0,judge CSV gemini_31_pro (blind tags),,,
+AECV QA,compare by layout,15,raster sheet,geometry,compare,80.0,judge CSV gemini_31_pro (blind tags),ROOM,MEAS,room size without printed area; closest room
+AECV QA,where on the sheet,14,raster sheet,geometry,where,78.6,judge CSV gemini_31_pro (blind tags),REG,,title block / legend / notes position
+AECV QA,relation via a symbol,12,raster sheet,symbol,relation,100.0,judge CSV gemini_31_pro (blind tags),,,
+AECV QA,count printed items,12,raster sheet,text,count,100.0,judge CSV gemini_31_pro (blind tags),,,
+AECV QA,relation by layout,12,raster sheet,geometry,relation,75.0,judge CSV gemini_31_pro (blind tags),ROOM,,adjacency / access / route
+AECV QA,compare drawn symbols,7,raster sheet,symbol,compare,85.7,judge CSV gemini_31_pro (blind tags),DET,,
+AECV QA,lookup in a table,5,raster sheet,table,lookup,100.0,judge CSV gemini_31_pro (blind tags),,,
+AECV QA,count by layout,4,raster sheet,geometry,count,75.0,judge CSV gemini_31_pro (blind tags),ROOM,,levels / radial paths
+AECV QA,count table rows,4,raster sheet,table,count,50.0,judge CSV gemini_31_pro (blind tags),TAB,,schedule rows (one key error found)
+AECV QA,relation via printed text,3,raster sheet,text,relation,66.7,judge CSV gemini_31_pro (blind tags),ROOM,,
+AECV QA,yes/no by layout,3,raster sheet,geometry,yesno,100.0,judge CSV gemini_31_pro (blind tags),,,
+AECV QA,compare table rows,3,raster sheet,table,compare,100.0,judge CSV gemini_31_pro (blind tags),,,
+AECV QA,list every printed item,2,raster sheet,text,list,50.0,judge CSV gemini_31_pro (blind tags),TXT,,
+AECV QA,where (printed text),2,raster sheet,text,where,100.0,judge CSV gemini_31_pro (blind tags),,,
+AECV QA,knowledge judgement,2,raster sheet,knowledge,compare,50.0,judge CSV gemini_31_pro (blind tags),CODE,,
+AEC-Bench,cross-reference-resolution,51,PDF set,text+symbol,check,84.3,paper Table 2 GPT-5.4 H,SET,,parse did not help (-2.4)
+AEC-Bench,submittal-review,36,PDF set + spec,text,check,23.1,paper Table 2 Sonnet 4.6 H+,GUARD,CODE,fails by over-generating findings
+AEC-Bench,cross-reference-tracing,24,PDF set,text+symbol,list,89.2,paper Table 2 GPT-5.4 H,SET,,list every source; parse did not help
+AEC-Bench,spec-drawing-sync,16,PDF set + spec,text,check,71.8,paper Table 2 GPT-5.4 H+,SET,TXT,H+ +20.8 average
+AEC-Bench,detail-title-accuracy,15,PDF sheet,text,check,86.7,paper Table 2 Sonnet 4.6 H,SET,,
+AEC-Bench,sheet-index-consistency,14,PDF set,text,check,97.6,paper Table 2 GPT-5.4 H,,,
+AEC-Bench,detail-technical-review,14,PDF sheet,text,check,85.7,paper Table 2 GPT-5.2 H+,TXT,CODE,H+ +32.2 average
+AEC-Bench,note-callout-accuracy,14,PDF sheet,symbol,check,42.9,paper Table 2 Sonnet 4.6 H,DET,ZOOM,visual-required cases 5%
+AEC-Bench,drawing-navigation,12,PDF set,text,lookup,100.0,paper Table 2 GPT-5.4 H+,,,solved with parse
+AECBench,1-1 code memorization,220,text,knowledge,lookup,87.27,paper Table 2 DeepSeek-R1,CODE,,
+AECBench,1-2 terminology,200,text,knowledge,lookup,98.5,paper Table 2,,,
+AECBench,1-3 abbreviations,180,text,knowledge,lookup,87.22,paper Table 2 DeepSeek-R1,CODE,,
+AECBench,2-1 code clause interpretation,3204,text,knowledge,lookup,84.02,paper Table 2 DeepSeek-R1,CODE,,many repeats (2546 duplicates in the file)
+AECBench,2-2 design knowledge QA,330,text,knowledge,lookup,90.3,paper Table 2 Hunyuan,CODE,,
+AECBench,2-3 code tables,189,text table,table,lookup,63.49,paper Table 2 DeepSeek-R1,TAB,,table-to-text oracle: 45 -> 99 (avg)
+AECBench,3-1 design decisions,678,text,knowledge,compare,82.6,paper Table 2 DeepSeek-R1,CODE,,
+AECBench,3-2 building type,200,text,knowledge,compare,91.0,paper Table 2,,,
+AECBench,3-3 design decisions (tables),254,text table,table,compare,53.94,paper Table 2 DeepSeek-R1,TAB,,table-to-text oracle: 41 -> 87 (avg)
+AECBench,4-1 calc architecture,378,text,knowledge,compute,78.84,paper Table 2 DeepSeek-R1,CALC,CODE,multi-step
+AECBench,4-2 calc MEP,118,text,knowledge,compute,96.15,paper Table 2,,,
+AECBench,4-3 calc construction,52,text,knowledge,compute,86.89,paper Table 2,CALC,,
+AECBench,4-4 calc economics,122,text,knowledge,compute,67.21,paper Table 2 Hunyuan,CALC,,
+AECBench,5-1-1 discipline id,180,text,knowledge,classify,89.72,paper Table 2 (F1),,,
+AECBench,5-1-2 text error correction,180,text,text,edit,93.75,paper Table 2 (F0.5),,,
+AECBench,5-1-3 compliance review,261,text,knowledge,check,52.49,paper Table 2 DeepSeek-R1,CODE,CALC,
+AECBench,5-1-4 brand compliance (list all deviations),90,text table,table,list,37.0,paper Table 2 (Soft-F1),TAB,GUARD,list every over a table
+AECBench,5-1-5 information extraction,90,text,text,list,73.21,paper Table 2 (Soft-F1),TXT,,list every entity
+AECBench,5-2-1 architecture evaluation,45,text,knowledge,rank,54.9,paper Table 2 (Kendall x100),FT,,
+AECBench,5-2-2 structural evaluation,45,text,knowledge,rank,56.4,paper Table 2 (Kendall x100),FT,,
+AECBench,5-3-1 design scheme recommendation,90,text,knowledge,generate,50.28,paper Table 2 (judge = R1),CODE,FT,
+AECBench,5-3-2 report generation,45,text,knowledge,generate,44.44,paper Table 2 (judge = R1),CODE,FT,
+AECBench,5-3-3 tender verification,90,text,text,check,53.33,paper Table 2,CODE,GUARD,
+CEQuest,all (MC + true/false),164,text,knowledge,mixed,75.37,paper Table 2 GPT-4.1,CODE,CALC,estimating conventions (rounding)
+IFC-Bench,direct retrieval,152,IFC model,structured,lookup,55.6,paper Table 4 adaptive GLM-4.7,BIM,,nested materials; exhaustive lists
+IFC-Bench,aggregation,568,IFC model,structured,count,53.4,paper Table 4 adaptive GLM-4.7,BIM,CALC,
+IFC-Bench,geometry,112,IFC model,structured,measure,66.7,paper Table 4 adaptive GLM-4.7,BIM,MEAS,
+IFC-Bench,missing information,194,IFC model,structured,abstain,57.8,paper Table 4 adaptive GLM-4.7,GUARD,,
+MechVQA,Dimension & Annotation,445,raster drawing,text,lookup,87.74,paper Table 2 Gemini-3,MEAS,ZOOM,not AEC
+MechVQA,Geometric Calculation,207,raster drawing,geometry,compute,82.93,paper Table 2 GLM-4.6V,CALC,MEAS,not AEC
+MechVQA,Anomaly Detection,192,raster drawing,geometry,check,78.37,paper Table 2 Gemini-3,FT,,not AEC; fine-tune 86.9
+MechVQA,Item Localization,113,raster drawing,symbol,where,64.03,paper Table 2 Gemini-3,FT,DET,not AEC; fine-tune 82.0
+MechVQA,Consistency Judgment,60,raster drawing,geometry,check,82.67,paper Table 2 Gemini-3,FT,,not AEC
+MechVQA,Text & Table,43,raster drawing,table,lookup,97.73,paper Table 2,,,not AEC
+MechVQA,Identification & Counting,41,raster drawing,symbol,count,88.37,paper Table 2 GLM-4.6V,DET,,not AEC
+MechVQA,Projection & Multi-view,33,raster drawing,geometry,relation,62.0,paper Table 2 GLM-4.6V,FT,,not AEC; fine-tune 64
+MechVQA,Structure Understanding,29,raster drawing,geometry,relation,79.17,paper Table 2 GPT-5,FT,,not AEC
+MechVQA,Assembly Relationship,22,raster drawing,geometry,relation,62.0,paper Table 2 Claude-4.5,FT,,not AEC; fine-tune 84
+ArchSIBench,Relative_Size,450,raster crop,geometry,compare,82.0,paper Table 1 Gemini-3-pro,MEAS,ROOM,
+ArchSIBench,Relative_Distance,400,raster crop,geometry,compare,67.0,paper Table 1 Gemini-3-pro,MEAS,ROOM,
+ArchSIBench,Relative_Position,300,raster crop,geometry,relation,77.3,paper Table 1 Gemini-3-pro,ROOM,,
+ArchSIBench,Absolute_Distance,200,raster crop,geometry,measure,62.0,paper Table 1 Gemini-3-pro,MEAS,,
+ArchSIBench,Spatial_Scale,200,raster crop,geometry,measure,53.5,paper Table 1 Gemini-3-pro,MEAS,,
+ArchSIBench,Room_to_Room,150,raster crop,geometry,relation,85.3,paper Table 1 Gemini-3-pro,ROOM,,
+ArchSIBench,Route_Planning,150,raster crop,geometry,relation,86.0,paper Table 1 Gemini-3-pro,ROOM,,
+ArchSIBench,Different_Angle,150,raster/3D/photo,geometry,relation,95.3,paper Table 1 Gemini-3-pro,,,
+ArchSIBench,Spatial_Semantics_to_Real_Scene,150,raster/3D/photo,geometry,relation,98.7,paper Table 1 Gemini-3-pro,,,
+ArchSIBench,Drawing_to_Real_Scene,150,raster/3D/photo,geometry,relation,78.7,paper Table 1 Gemini-3-pro,FT,,photos and renders: no tool reads them
+ArchSIBench,Composition_Completion,150,raster crop,geometry,relation,84.0,paper Table 1 Gemini-3-pro,FT,,
+ArchSIBench,Same_Dimensional,100,raster/3D,geometry,relation,85.0,paper Table 1 Gemini-3-pro,FT,,
+ArchSIBench,Different_Dimensional,100,raster/3D,geometry,relation,78.0,paper Table 1 Gemini-3-pro,FT,,
+ArchSIBench,Grouping_by_Use,100,raster crop,knowledge,classify,91.0,paper Table 1 Gemini-3-pro,,,
+ArchSIBench,Optimizing_Spatial_Use,100,raster crop,geometry,compare,79.0,paper Table 1 Gemini-3-pro,ROOM,,
+ArchSIBench,Topological_Depth,100,raster crop,geometry,count,64.0,paper Table 1 Gemini-3-pro,ROOM,,rooms along a path; humans 93
+ArchSIBench,Functional_Speculation,50,raster crop,knowledge,classify,98.0,paper Table 1 Gemini-3-pro,,,
+BlueprintSymVL,count one symbol (one example given),200,raster P&ID crop,symbol,count,50.5,paper Table 2 Gemini 2.5 Pro EMR,DET,GUARD,errors are mostly extra items
+DesignQA,rule retrieval,1192,rules PDF,text,lookup,,no result read,CODE,,not AEC
+DesignQA,rule presence / definition,93,rules PDF + image,text,lookup,,no result read,ZOOM,CODE,not AEC
+DesignQA,rule compliance: dimension,120,rules PDF + drawing,geometry,check,,no result read,MEAS,CODE,not AEC
+DesignQA,rule compilation,30,rules PDF,text,list,,no result read,CODE,,not AEC
+DesignQA,functional performance,16,rules PDF + chart,text,check,,no result read,CALC,CODE,not AEC
+DrafterBench,edit drawing PDFs via code,1920,text instruction,text,edit,,no result read,,,different problem: writing PDF-edit code
+LLM-BEM-Engineer,write an EnergyPlus model,378,text brief,knowledge,generate,,no answer key,,,cannot be scored

@@ -1,0 +1,55 @@
+tags: qa_tags.csv
+model files 29, questions with scores 192, tagged 192
+models per question: [29]
+
+accuracy by operation required (question mean over models; questions, sheets)
+  lookup    0.83  (67 q, 21 sheets)
+  where     0.77  (11 q, 8 sheets)
+  compare   0.71  (43 q, 21 sheets)
+  relation  0.68  (28 q, 14 sheets)
+  list      0.67  (2 q, 2 sheets)
+  yesno     0.55  (3 q, 3 sheets)
+  count     0.55  (38 q, 20 sheets)
+accuracy by evidence
+  text      0.85  (88 q, 21 sheets)
+  geometry  0.72  (55 q, 19 sheets)
+  symbol    0.50  (36 q, 17 sheets)
+  knowledge 0.43  (2 q, 1 sheets)
+  table     0.40  (11 q, 4 sheets)
+
+operation x evidence (accuracy, questions)
+                     text         table      geometry        symbol     knowledge
+  lookup       0.85 ( 63)    0.52 (  4)                                          
+  list         0.67 (  2)                                                        
+  where                                    0.77 ( 11)                            
+  yesno        0.86 (  1)                  0.40 (  2)                            
+  relation                                 0.74 ( 18)    0.58 ( 10)              
+  compare      0.83 ( 14)    0.41 (  3)    0.76 ( 17)    0.53 (  7)    0.43 (  2)
+  count        0.91 (  8)    0.28 (  4)    0.59 (  7)    0.44 ( 19)              
+
+share of variance in question accuracy explained: op 0.14, evidence 0.32, both 0.34
+  evidence added to op: +0.20 (permutation p 0.0005)
+  op added to evidence: +0.03 (permutation p 0.2459)
+  without the 8 '?' tags: op 0.15, evidence 0.33, both 0.36; evidence on top +0.21 p 0.0005, op on top +0.03 p 0.2234
+
+AECV's own label vs the operation actually required (accuracy, questions)
+  comparison_qa  -> compare   0.71 (43)
+  comparison_qa  -> yesno     0.86 (1)
+  counting_qa    -> count     0.55 (38)
+  counting_qa    -> list      0.52 (1)
+  counting_qa    -> lookup    0.90 (3)
+  ocr_qa         -> list      0.83 (1)
+  ocr_qa         -> lookup    0.82 (64)
+  spatial_qa     -> relation  0.68 (28)
+  spatial_qa     -> where     0.77 (11)
+  spatial_qa     -> yesno     0.40 (2)
+
+count questions: evidence, true n, accuracy, task
+  geometry  n<=4: 0.70 (4 q)   n>4: 0.44 (3 q)
+  symbol    n<=4: 0.54 (15 q)   n>4: 0.08 (4 q)
+  table     n<=4: none           n>4: 0.28 (4 q)
+  text      n<=4: 0.95 (6 q)   n>4: 0.79 (2 q)
+
+two-option questions (chance 0.50): 16 q, accuracy 0.80
+
+wrote qa.json

@@ -1,0 +1,249 @@
+{
+ "note": "Aggregates of the one scored run of 2026-11-07. 'detector' is a frozen YOLO door/window point detector trained on CubiCasa5K and FloorPlanCAD; its weights and tiling code are not in this repo. Per-plan keys and answers are left out.",
+ "long_side_px_chosen_on_calibration": 1536,
+ "detector": {
+  "plans": 65,
+  "exact": 0.092,
+  "within_1": 0.246,
+  "mape": 35.5,
+  "median_abs_err": 4,
+  "mean_signed_err": 4.51
+ },
+ "vlm": {
+  "amazon_nova_2_lite_v1": {
+   "plans": 65,
+   "exact": 0.077,
+   "within_1": 0.185,
+   "mape": 51.2,
+   "median_abs_err": 4,
+   "mean_signed_err": 2.58
+  },
+  "claude_fable_5": {
+   "plans": 65,
+   "exact": 0.215,
+   "within_1": 0.508,
+   "mape": 15.1,
+   "median_abs_err": 1,
+   "mean_signed_err": -1.05
+  },
+  "claude_opus_45": {
+   "plans": 65,
+   "exact": 0.077,
+   "within_1": 0.2,
+   "mape": 30.1,
+   "median_abs_err": 4,
+   "mean_signed_err": -1.8
+  },
+  "claude_opus_46": {
+   "plans": 65,
+   "exact": 0.031,
+   "within_1": 0.215,
+   "mape": 30.5,
+   "median_abs_err": 3,
+   "mean_signed_err": -2.15
+  },
+  "claude_opus_47": {
+   "plans": 65,
+   "exact": 0.077,
+   "within_1": 0.2,
+   "mape": 32.0,
+   "median_abs_err": 5,
+   "mean_signed_err": -4.43
+  },
+  "claude_opus_48": {
+   "plans": 65,
+   "exact": 0.108,
+   "within_1": 0.262,
+   "mape": 27.9,
+   "median_abs_err": 4,
+   "mean_signed_err": -3.85
+  },
+  "claude_sonnet_46": {
+   "plans": 65,
+   "exact": 0.169,
+   "within_1": 0.277,
+   "mape": 33.4,
+   "median_abs_err": 3,
+   "mean_signed_err": -2.95
+  },
+  "cohere_command_a_vision": {
+   "plans": 65,
+   "exact": 0.077,
+   "within_1": 0.123,
+   "mape": 45.6,
+   "median_abs_err": 5,
+   "mean_signed_err": -4.4
+  },
+  "gemini_31_pro": {
+   "plans": 65,
+   "exact": 0.185,
+   "within_1": 0.6,
+   "mape": 14.5,
+   "median_abs_err": 1,
+   "mean_signed_err": 0.28
+  },
+  "gemini_35_flash": {
+   "plans": 65,
+   "exact": 0.323,
+   "within_1": 0.646,
+   "mape": 11.2,
+   "median_abs_err": 1,
+   "mean_signed_err": 0.22
+  },
+  "gemini_3_pro_preview": {
+   "plans": 65,
+   "exact": 0.231,
+   "within_1": 0.446,
+   "mape": 15.4,
+   "median_abs_err": 2,
+   "mean_signed_err": 0.28
+  },
+  "gemma_4_31b_it": {
+   "plans": 65,
+   "exact": 0.031,
+   "within_1": 0.231,
+   "mape": 30.0,
+   "median_abs_err": 4,
+   "mean_signed_err": -2.82
+  },
+  "glm_46v": {
+   "plans": 65,
+   "exact": 0.015,
+   "within_1": 0.077,
+   "mape": 1052.1,
+   "median_abs_err": 8,
+   "mean_signed_err": -54.02
+  },
+  "grok_41_fast": {
+   "plans": 65,
+   "exact": 0.092,
+   "within_1": 0.2,
+   "mape": 31.3,
+   "median_abs_err": 4,
+   "mean_signed_err": -1.82
+  },
+  "grok_43": {
+   "plans": 65,
+   "exact": 0.031,
+   "within_1": 0.2,
+   "mape": 30.5,
+   "median_abs_err": 3,
+   "mean_signed_err": -2.42
+  },
+  "kimi_k26": {
+   "plans": 65,
+   "exact": 0.154,
+   "within_1": 0.338,
+   "mape": 578.0,
+   "median_abs_err": 2,
+   "mean_signed_err": -94.82
+  },
+  "minimax_m3": {
+   "plans": 65,
+   "exact": 0.123,
+   "within_1": 0.385,
+   "mape": 20.0,
+   "median_abs_err": 2,
+   "mean_signed_err": -0.8
+  },
+  "mistral_large_2512": {
+   "plans": 65,
+   "exact": 0.108,
+   "within_1": 0.2,
+   "mape": 40.5,
+   "median_abs_err": 3,
+   "mean_signed_err": -0.74
+  },
+  "nvidia_nemotron_nano_12b_v2_vl": {
+   "plans": 65,
+   "exact": 0.046,
+   "within_1": 0.185,
+   "mape": 30.4,
+   "median_abs_err": 3,
+   "mean_signed_err": -2.88
+  },
+  "openai_gpt_4_vision": {
+   "plans": 65,
+   "exact": 0.108,
+   "within_1": 0.338,
+   "mape": 26.6,
+   "median_abs_err": 3,
+   "mean_signed_err": -2.32
+  },
+  "openai_gpt_52": {
+   "plans": 65,
+   "exact": 0.138,
+   "within_1": 0.446,
+   "mape": 18.1,
+   "median_abs_err": 2,
+   "mean_signed_err": -1.14
+  },
+  "openai_gpt_53": {
+   "plans": 65,
+   "exact": 0.169,
+   "within_1": 0.369,
+   "mape": 22.9,
+   "median_abs_err": 2,
+   "mean_signed_err": 0.94
+  },
+  "openai_gpt_54": {
+   "plans": 65,
+   "exact": 0.123,
+   "within_1": 0.338,
+   "mape": 23.8,
+   "median_abs_err": 2,
+   "mean_signed_err": 1.58
+  },
+  "openai_gpt_55": {
+   "plans": 65,
+   "exact": 0.154,
+   "within_1": 0.508,
+   "mape": 16.3,
+   "median_abs_err": 1,
+   "mean_signed_err": -0.17
+  },
+  "qwen3_vl_8b_instruct": {
+   "plans": 65,
+   "exact": 0.077,
+   "within_1": 0.169,
+   "mape": 42.9,
+   "median_abs_err": 6,
+   "mean_signed_err": -6.02
+  },
+  "qwen_35_plus": {
+   "plans": 65,
+   "exact": 0.077,
+   "within_1": 0.231,
+   "mape": 33.2,
+   "median_abs_err": 5,
+   "mean_signed_err": -3.83
+  },
+  "qwen_37_plus": {
+   "plans": 65,
+   "exact": 0.092,
+   "within_1": 0.215,
+   "mape": 31.6,
+   "median_abs_err": 5,
+   "mean_signed_err": -3.88
+  },
+  "stepfun_step_37_flash": {
+   "plans": 65,
+   "exact": 0.123,
+   "within_1": 0.323,
+   "mape": 26.9,
+   "median_abs_err": 3,
+   "mean_signed_err": -0.74
+  }
+ },
+ "best_vlm": "gemini_35_flash",
+ "detector_minus_best_vlm_exact": [
+  -0.231,
+  -0.369,
+  -0.092
+ ],
+ "median_vlm": {
+  "exact": 0.108,
+  "within_1": 0.246,
+  "mape": 30.25
+ }
+}

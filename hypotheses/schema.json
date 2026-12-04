@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aec_llm_benchmarks/hypotheses/schema.json",
+  "title": "AEC question failure-hypothesis schema",
+  "description": "Fields added to each question record (question) and each model run (run). See SCHEMA.md for which hypothesis each field tests. Nulls are allowed wherever a field does not apply or is not yet filled; an unfilled field must be null, never a default value.",
+  "$defs": {
+    "question": {
+      "type": "object",
+      "required": ["benchmark", "id", "op_required", "evidence"],
+      "properties": {
+        "benchmark": {"type": "string"},
+        "id": {"type": "string"},
+        "op_surface": {"type": ["string", "null"], "description": "the benchmark's own task label"},
+        "op_required": {"enum": ["exists", "lookup", "list", "where", "yesno", "relation", "compare", "count", "sum_quantity", "measure", "compute", "check", "edit"]},
+        "aggregation": {"enum": ["none", "or", "and", "sum", "argmax", "set", null]},
+        "n_true": {"type": ["integer", "null"], "minimum": 0},
+        "completeness_required": {"type": ["boolean", "null"]},
+        "printed_total": {"type": ["boolean", "null"]},
+        "steps": {"type": ["integer", "null"], "minimum": 1},
+        "scope": {"enum": ["crop", "view", "sheet", "set", null]},
+        "sheets_needed": {"type": ["integer", "null"], "minimum": 1},
+        "evidence": {"enum": ["text", "table", "symbol", "geometry", "structured", "knowledge"]},
+        "text_tagged": {"type": ["boolean", "null"]},
+        "definition_load": {"enum": ["none", "named", "rules", "legend", "xref", null]},
+        "label_language": {"type": ["string", "null"]},
+        "input_kind": {"enum": ["raster", "vector_pdf", "text_layer_pdf", "ifc", "text_only", null]},
+        "image_px": {"type": ["array", "null"], "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+        "item_px": {"type": ["number", "null"]},
+        "density": {"type": ["number", "null"], "description": "targets per megapixel"},
+        "lookalikes": {"type": ["integer", "null"], "minimum": 0},
+        "occluded": {"type": ["boolean", "null"]},
+        "knowledge": {"enum": ["none", "convention", "code", "method", null]},
+        "knowledge_public": {"type": ["boolean", "null"]},
+        "answer_type": {"enum": ["mc_k", "yesno", "integer", "number_unit", "span", "free_text", "structured", "code", null]},
+        "chance": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "guess_baseline": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "grader": {"enum": ["exact", "tolerance", "llm_judge", "recall_only", "human", null]},
+        "key_flags": {"type": "array", "items": {"enum": ["duplicate", "conflicting_key", "consensus_disagree", "option_missing", "checked_by_eye"]}},
+        "tagger": {"type": ["string", "null"], "description": "who or what filled the hand fields, and whether blind to scores"}
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": ["benchmark", "id", "model"],
+      "properties": {
+        "benchmark": {"type": "string"},
+        "id": {"type": "string"},
+        "model": {"type": "string"},
+        "date": {"type": ["string", "null"]},
+        "prompt_id": {"type": ["string", "null"]},
+        "tools_available": {"type": "array", "items": {"enum": ["none", "text_extract", "ocr", "crop_zoom", "detector", "code", "ifc_query", "retrieval"]}},
+        "tools_used": {"type": "array", "items": {"type": "string"}},
+        "blind": {"type": ["boolean", "null"]},
+        "definition_shown": {"enum": ["none", "text", "text+examples", null]},
+        "crop": {"enum": ["full", "tile_2x2", "tile_4x4", "region", null]},
+        "px_sent": {"type": ["array", "null"], "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+        "prediction": {},
+        "correct": {"type": ["boolean", "null"]},
+        "score": {"type": ["number", "null"]},
+        "signed_error": {"type": ["number", "null"]},
+        "log2_ratio": {"type": ["number", "null"]},
+        "list_precision": {"type": ["number", "null"]},
+        "list_recall": {"type": ["number", "null"]}
+      }
+    }
+  }
+}

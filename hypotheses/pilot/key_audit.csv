@@ -1,0 +1,18 @@
+plan,class,model_consensus,consensus_share,labels_seen,verdict,corrected_key,note
+5000_0001,Bedroom,3,0.61,"MAKUUHUONE x1, HUONE x2",definition_clash,,key counts only the word for bedroom; models also count two plain 'room' labels
+5000_0011,Bedroom,5,0.50,"MH x5 (MH = makuuhuone, bedroom)",key_wrong,5,abbreviation not resolved by the key-maker; MH1 also has a bed drawn
+5000_0012,Bedroom,4,0.79,MAKUUHUONE 1-4,key_wrong,4,four rooms labelled bedroom in Finnish
+5000_0030,Bedroom,2,0.79,MH x2; area note '3H+K+WC+PH',key_wrong,2,key appears to have read '3H' (three rooms incl. living room) instead of the two MH labels; medium confidence
+5000_0031,Bedroom,4,0.50,"MH x5 (2 ground, 3 upper)",models_wrong,,one upper-floor MH label is small and faint
+5000_0033,Bedroom,3,0.93,"HUONE x3, each with a bed drawn",definition_clash,,label rule gives 0; furniture gives 3
+6000-0005,Bedroom,0,0.61,"SHED (one room, bed drawn), BATH, KIT/NET",definition_clash,,here the key counts by furniture; on 5000_0001 and 5000_0033 it does not: the key is inconsistent
+3000-0006,Toilet,2,0.75,BATH x1; unlabelled en-suite in BEDROOM SUITE with tub and toilet,definition_clash,,label rule gives 1; fixtures give 2
+5000_0002,Toilet,3,0.50,"WC x2, PH (washroom)",definition_clash,,rule lists Shower/Douche/Bath; key leaves out the Finnish washroom
+5000_0004,Toilet,2,0.64,"WC, PE (washroom with shower), S (sauna)",definition_clash,,same washroom question
+5000_0005,Toilet,3,0.50,"WC, PH, LOYLYH (sauna)",models_wrong,,labels give WC + PH = 2 as keyed; models probably add the sauna; low confidence
+5000_0006,Toilet,2,0.68,"WC, PESUH (washroom), SAUNA",definition_clash,,same washroom question
+5000_0014,Toilet,3,0.64,"WC x2, PH, SAUNA",definition_clash,,image is upside down in the benchmark
+5000_0015,Toilet,3,0.59,"WC, KH (bathroom, tub and toilet), PH, S",definition_clash,,written rule gives 3 (Bathroom + Shower + WC)
+5000_0019,Toilet,3,0.57,"WC x2, PESUH, SAUNA",definition_clash,,image is mirrored in the benchmark
+5000_0028,Toilet,2,0.50,"PH (holds the toilet), S (sauna)",models_wrong,,image is upside down; models probably count the sauna
+6000-0001,Toilet,2,0.75,WC x2,key_wrong,2,two rooms labelled WC

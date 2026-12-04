@@ -1,0 +1,14 @@
+{
+ "asked": 100,
+ "same_category": 97,
+ "yes_no_flips": 9,
+ "answers_compared": 1200,
+ "max_probability_change": 0.11,
+ "same_category_by_benchmark": {
+  "AECV-Bench": "25/25",
+  "DrawingVQA": "23/25",
+  "MechVQA": "24/25",
+  "AEC-Bench": "15/15",
+  "DesignQA": "10/10"
+ }
+}

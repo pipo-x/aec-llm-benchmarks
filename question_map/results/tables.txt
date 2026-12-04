@@ -1,0 +1,390 @@
+# Question map analysis
+9198 tagged of 9198 pooled; question-set versions {'c91882631229dbbf': 9198}
+benchmarks: ArchSIBench 3000, DrafterBench 1920, DesignQA 1451, IFC-Bench 1026, LLM-BEM-Engineer 378, MechVQA 335, AECV-Bench 312, BlueprintSymVL 200, AEC-Bench 196, CEQuest 164, DrawingVQA 92, CLE 69, RedlineBench 55
+## Check 1: tags against the benchmarks' own labels (bar 85%)
+  AECV counting -> main op count                            120/120   100.0%  ok
+  AECV counting -> symbols                                  120/120   100.0%  ok
+  ArchSIBench Navigation -> trace                           300/300   100.0%  ok
+  ArchSIBench Absolute_Distance -> measure                  200/200   100.0%  ok
+  ArchSIBench Transformation -> spatial_transform           506/650    77.8%  BELOW BAR
+  IFC incomplete information -> answerable no               148/194    76.3%  BELOW BAR
+  IFC-Bench -> model_data                                  1019/1026   99.3%  ok
+  DesignQA retrieval -> external_document                  1192/1192  100.0%  ok
+  DesignQA retrieval -> main op read                       1192/1192  100.0%  ok
+  DrafterBench -> main op write/edit                       1920/1920  100.0%  ok
+  DrafterBench Error -> answerable no                       919/960    95.7%  ok
+  DrafterBench Complete -> answerable yes                   685/960    71.4%  BELOW BAR
+  AEC-Bench cross-reference -> trace or other_sheets         75/75    100.0%  ok
+  MechVQA Geometric Calculation -> arithmetic or measure     41/57     71.9%  BELOW BAR
+  BlueprintSymVL -> main op count                           200/200   100.0%  ok
+  BlueprintSymVL -> symbols                                 200/200   100.0%  ok
+  CEQuest -> nothing to search                              164/164   100.0%  ok
+  (old J8 v2) IFC incomplete information -> answerable no   121/194    62.4%  BELOW BAR
+  (old J8 v2) DrafterBench Error -> answerable no           439/960    45.7%  BELOW BAR
+  (old J8 v2) DrafterBench Complete -> answerable yes       943/960    98.2%  ok
+## Check 2: blind second tagger (a separate LLM agent, not a human), 300 questions
+  main_op        agree 0.80  kappa 0.78
+  breadth        agree 0.76  kappa 0.71
+  knowledge      agree 0.58  kappa 0.42
+  subject        agree 0.89  kappa 0.88
+  discipline     agree 0.93  kappa 0.91
+  contractoros   agree 0.81  kappa 0.72
+  answerable     agree 0.93  kappa 0.56 (no: blind 15, Jev 32; the blind tagger used the v2 wording)
+  answerable_v2  agree 0.98  kappa 0.81 (no: blind 15, Jev 12; the blind tagger used the v2 wording)
+  ev_printed_text        agree 0.71  kappa  0.42  yes: Jev 155 blind 116
+  ev_table               agree 0.92  kappa  0.49  yes: Jev  36 blind  14
+  ev_symbols             agree 0.86  kappa  0.69  yes: Jev 109 blind  84
+  ev_geometry            agree 0.87  kappa  0.69  yes: Jev 105 blind  77
+  ev_sheet_structure     agree 0.79  kappa  0.39  yes: Jev  90 blind  30
+  ev_other_sheets        agree 0.92  kappa  0.47  yes: Jev  31 blind  20
+  ev_external_document   agree 0.96  kappa  0.83  yes: Jev  50 blind  37
+  ev_model_data          agree 1.00  kappa  1.00  yes: Jev  35 blind  35
+  ev_outside_knowledge   agree 0.75  kappa  0.46  yes: Jev 131 blind  69
+  op_read                agree 0.76  kappa  0.51  yes: Jev 147 blind 102
+  op_count               agree 0.88  kappa  0.69  yes: Jev  89 blind  60
+  op_enumerate           agree 0.91  kappa  0.62  yes: Jev  40 blind  46
+  op_measure             agree 0.97  kappa  0.59  yes: Jev  11 blind  12
+  op_arithmetic          agree 0.84  kappa  0.36  yes: Jev  65 blind  20
+  op_compare             agree 0.89  kappa  0.72  yes: Jev  88 blind  60
+  op_trace               agree 0.95  kappa  0.71  yes: Jev  37 blind  23
+  op_rule_check          agree 0.86  kappa  0.42  yes: Jev  59 blind  23
+  op_spatial_transform   agree 0.97  kappa  0.59  yes: Jev  10 blind  13
+  op_write               agree 0.94  kappa  0.84  yes: Jev  90 blind  75
+  item_load      exact 0.65  within one level 0.98
+  steps          exact 0.65  within one level 1.00
+## Check 3: same question asked twice, 100 questions
+  same choice: {'n': 100, 'main_op': 0.99, 'breadth': 0.96, 'knowledge': 0.9, 'subject': 0.98, 'contractoros': 1.0, 'flag_flips_per_100_flags': 0.79}
+questions with 3+ flags in the unsure band 0.3-0.7: 4864 ({'AECV-Bench': 110, 'AEC-Bench': 160, 'DrawingVQA': 71, 'ArchSIBench': 1240, 'MechVQA': 169, 'DesignQA': 225, 'BlueprintSymVL': 5, 'IFC-Bench': 698, 'DrafterBench': 1749, 'CEQuest': 24, 'LLM-BEM-Engineer': 314, 'CLE': 56, 'RedlineBench': 43})
+
+## Grouping 'registered' (registered method, section 4)
+9198 questions, 1297 distinct profiles, features: evidence flags + main_op, breadth, knowledge, answerable, input_group + item load
+silhouette by k: 8:0.315, 9:0.310, 10:0.285, 11:0.285, 12:0.252, 13:0.238, 14:0.224, 15:0.208, 16:0.214, 17:0.222, 18:0.245, 19:0.239, 20:0.237, 21:0.239, 22:0.247, 23:0.245, 24:0.247, 25:0.237, 26:0.251, 27:0.254, 28:0.250, 29:0.252, 30:0.257, 31:0.246, 32:0.242, 33:0.241, 34:0.239, 35:0.236, 36:0.244, 37:0.240, 38:0.236, 39:0.255, 40:0.257
+best k 8 (silhouette 0.315); within 0.01 of it: [8, 9]
+
+8 groups, sorted by benchmark points lost (sum over benchmarks of the points that group costs)
+
+[4] n=937 (equal-weight 400.4), stability 0.986, best-score mean 71.4 on 937, lost 267.9 q / 126.3 benchmark-points
+   op [('count', 0.43), ('read_value', 0.25)] breadth [('one_view', 0.5), ('whole_sheet', 0.33)] know [('drafting_conventions', 0.84), ('none', 0.1)]
+   input [('one drawing image', 0.99), ('drawing set (PDF)', 0.01)] subject [('quantity', 0.44), ('dimension', 0.22)] COS [('counting', 0.42), ('reading_the_sheet', 0.19), ('element_detail', 0.1)]
+   evidence {'printed_text': 0.6, 'symbols': 0.64, 'geometry': 0.55, 'sheet_structure': 0.47, 'outside_knowledge': 0.48} load 1.01 steps 1.65 unanswerable 0.0
+   parts {'RULES': 0.84, 'DET': 0.64, 'TXT': 0.6}
+   benchmarks {'MechVQA': 335, 'AECV-Bench': 311, 'BlueprintSymVL': 200, 'DrawingVQA': 86, 'CLE': 5}
+
+[8] n=321 (equal-weight 298.5), stability 0.967, best-score mean 67.5 on 312, lost 101.5 q / 100.7 benchmark-points, Togal tool 96.4
+   op [('trace_connection', 0.32), ('check_against_rule', 0.22)] breadth [('several_sheets_or_documents', 0.68), ('whole_sheet', 0.13)] know [('drafting_conventions', 0.6), ('technical', 0.26)]
+   input [('drawing set (PDF)', 0.98), ('one drawing image', 0.02)] subject [('system_connection', 0.29), ('requirement', 0.26)] COS [('cross_referencing', 0.54), ('element_detail', 0.1), ('none_of_these', 0.1)]
+   evidence {'printed_text': 0.95, 'table': 0.58, 'symbols': 0.28, 'sheet_structure': 0.82, 'other_sheets': 0.56, 'external_document': 0.24, 'outside_knowledge': 0.26} load 1.21 steps 2.66 unanswerable 0.15
+   parts {'TXT': 0.95, 'SET': 0.78, 'RULES': 0.6, 'TAB': 0.58, 'DET': 0.28, 'DOCS': 0.25}
+   benchmarks {'AEC-Bench': 196, 'CLE': 64, 'RedlineBench': 55, 'DrawingVQA': 5, 'AECV-Bench': 1}
+
+[1] n=1026 (equal-weight 100.0), stability 1.0, best-score mean 56.0 on 1026, lost 451.3 q / 44.0 benchmark-points
+   op [('count', 0.34), ('list_all', 0.26)] breadth [('whole_model', 0.98), ('pointed', 0.01)] know [('technical', 0.86), ('none', 0.12)]
+   input [('IFC model', 1.0)] subject [('quantity', 0.43), ('element_attribute', 0.26)] COS [('none_of_these', 0.92), ('knowing_when_to_stop', 0.07), ('element_detail', 0.0)]
+   evidence {'printed_text': 0.2, 'model_data': 0.99} load 1.7 steps 2.1 unanswerable 0.21
+   parts {'BIM': 1.0, 'KNOW': 0.85, 'CALC': 0.59, 'ENUM': 0.39, 'ABSTAIN': 0.21, 'TXT': 0.2}
+   benchmarks {'IFC-Bench': 1026}
+
+[2] n=165 (equal-weight 101.1), stability 1.0, best-score mean 75.3 on 165, lost 40.8 q / 25.1 benchmark-points
+   op [('recall_knowledge', 0.45), ('compare_or_choose', 0.4)] breadth [('nothing_to_search', 1.0)] know [('technical', 0.62), ('drafting_conventions', 0.32)]
+   input [('text only', 0.99), ('one drawing image', 0.01)] subject [('general_knowledge', 0.76), ('drawing_production', 0.05)] COS [('none_of_these', 0.81), ('reading_the_sheet', 0.1), ('schedules', 0.04)]
+   evidence {'outside_knowledge': 0.96} load 0.39 steps 0.36 unanswerable 0.0
+   parts {'KNOW': 0.58, 'RULES': 0.32}
+   benchmarks {'CEQuest': 164, 'DrawingVQA': 1}
+
+[6] n=2999 (equal-weight 100.0), stability 0.988, best-score mean 77.9 on 2999, lost 662.1 q / 22.1 benchmark-points
+   op [('compare_or_choose', 0.56), ('transform_view', 0.25)] breadth [('one_view', 0.66), ('whole_sheet', 0.26)] know [('drafting_conventions', 0.68), ('everyday', 0.21)]
+   input [('picture (plan/section/photo)', 1.0)] subject [('location_layout', 0.56), ('dimension', 0.25)] COS [('none_of_these', 0.67), ('scale_and_measurement', 0.3), ('cross_referencing', 0.03)]
+   evidence {'printed_text': 0.33, 'symbols': 0.89, 'geometry': 0.97, 'outside_knowledge': 0.21} load 0.93 steps 1.73 unanswerable 0.0
+   parts {'LAYOUT': 0.9, 'DET': 0.89, 'RULES': 0.68, 'TXT': 0.33, 'MEAS': 0.26, 'VIEW3D': 0.25}
+   benchmarks {'ArchSIBench': 2999}
+
+[3] n=2298 (equal-weight 200.0), stability 1.0, best-score mean None on 0, lost 0 q / 0 benchmark-points
+   op [('write_or_edit', 1.0)] breadth [('nothing_to_search', 0.39), ('pointed', 0.29)] know [('technical', 0.48), ('none', 0.31)]
+   input [('text only', 1.0)] subject [('drawing_production', 0.99), ('element_attribute', 0.01)] COS [('none_of_these', 1.0)]
+   evidence {'printed_text': 0.22, 'geometry': 0.31, 'sheet_structure': 0.41, 'other_sheets': 0.3, 'outside_knowledge': 0.86} load 1.79 steps 2.58 unanswerable 0.52
+   parts {'EDIT': 0.84, 'CALC': 0.59, 'ABSTAIN': 0.52, 'KNOW': 0.38, 'SET': 0.3, 'TXT': 0.22}
+   benchmarks {'DrafterBench': 1920, 'LLM-BEM-Engineer': 378}
+
+[5] n=94 (equal-weight 6.4), stability 0.947, best-score mean 98.0 on 1, lost 0.0 q / 0.0 benchmark-points
+   op [('yes_no_check', 0.6), ('interpret_meaning', 0.34)] breadth [('one_view', 1.0)] know [('technical', 0.96), ('everyday', 0.03)]
+   input [('non-drawing document', 0.99), ('picture (plan/section/photo)', 0.01)] subject [('location_layout', 0.65), ('element_attribute', 0.28)] COS [('none_of_these', 1.0)]
+   evidence {'symbols': 1.0, 'geometry': 0.67, 'outside_knowledge': 0.78} load 0.49 steps 1.2 unanswerable 0.0
+   parts {'DET': 1.0, 'KNOW': 0.94, 'LAYOUT': 0.65, 'VIEW3D': 0.54}
+   benchmarks {'DesignQA': 93, 'ArchSIBench': 1}
+
+[7] n=1358 (equal-weight 93.6), stability 1.0, best-score mean None on 0, lost 0 q / 0 benchmark-points
+   op [('read_value', 0.88), ('check_against_rule', 0.1)] breadth [('pointed', 0.92), ('several_sheets_or_documents', 0.08)] know [('named_code_or_standard', 0.59), ('none', 0.37)]
+   input [('non-drawing document', 1.0)] subject [('requirement', 1.0)] COS [('none_of_these', 0.97), ('scale_and_measurement', 0.03)]
+   evidence {'printed_text': 1.0, 'external_document': 1.0} load 0.23 steps 0.62 unanswerable 0.0
+   parts {'TXT': 1.0, 'DOCS': 1.0}
+   benchmarks {'DesignQA': 1358}
+
+## Grouping 'drawing' (POST HOC: drawing-reading questions only, problem features only, input dropped)
+4488 questions, 587 distinct profiles, features: evidence flags + main_op, breadth, knowledge, answerable + item load
+silhouette by k: 12:0.209, 13:0.224, 14:0.225, 15:0.252, 16:0.248, 17:0.264, 18:0.265, 19:0.264, 20:0.257, 21:0.255, 22:0.255, 23:0.256, 24:0.262, 25:0.266, 26:0.283, 27:0.290, 28:0.295, 29:0.292, 30:0.294, 31:0.294, 32:0.278, 33:0.270, 34:0.274, 35:0.274, 36:0.273, 37:0.275, 38:0.282, 39:0.280, 40:0.284
+best k 28 (silhouette 0.295); within 0.01 of it: [27, 28, 29, 30, 31]
+
+28 groups, sorted by benchmark points lost (sum over benchmarks of the points that group costs)
+
+[12] n=1741 (equal-weight 258.7), stability 0.827, best-score mean 72.7 on 1741, lost 476.2 q / 109.4 benchmark-points, Togal tool 96.5
+   op [('compare_or_choose', 0.4), ('count', 0.19)] breadth [('one_view', 1.0)] know [('drafting_conventions', 1.0)]
+   input [('picture (plan/section/photo)', 0.73), ('one drawing image', 0.25)] subject [('location_layout', 0.44), ('dimension', 0.36)] COS [('scale_and_measurement', 0.39), ('none_of_these', 0.38), ('counting', 0.2)]
+   evidence {'printed_text': 0.5, 'symbols': 0.87, 'geometry': 0.97, 'outside_knowledge': 0.25} load 1.13 steps 1.85 unanswerable 0.0
+   parts {'RULES': 1.0, 'DET': 0.87, 'LAYOUT': 0.67, 'TXT': 0.5, 'MEAS': 0.36}
+   benchmarks {'ArchSIBench': 1276, 'BlueprintSymVL': 200, 'AECV-Bench': 186, 'MechVQA': 50, 'CLE': 28, 'DrawingVQA': 1}
+
+[17] n=864 (equal-weight 156.1), stability 0.859, best-score mean 79.7 on 864, lost 175.5 q / 42.9 benchmark-points, Togal tool 97.8
+   op [('transform_view', 0.43), ('compare_or_choose', 0.31)] breadth [('whole_sheet', 1.0)] know [('drafting_conventions', 0.99), ('technical', 0.01)]
+   input [('picture (plan/section/photo)', 0.7), ('one drawing image', 0.27)] subject [('location_layout', 0.6), ('dimension', 0.11)] COS [('none_of_these', 0.42), ('scale_and_measurement', 0.21), ('cross_referencing', 0.13)]
+   evidence {'printed_text': 0.44, 'symbols': 0.88, 'geometry': 0.81, 'sheet_structure': 0.27} load 0.8 steps 1.7 unanswerable 0.0
+   parts {'RULES': 0.99, 'DET': 0.88, 'LAYOUT': 0.76, 'TXT': 0.44, 'VIEW3D': 0.42}
+   benchmarks {'ArchSIBench': 605, 'MechVQA': 100, 'AECV-Bench': 69, 'DrawingVQA': 61, 'AEC-Bench': 26, 'CLE': 3}
+
+[7] n=107 (equal-weight 85.3), stability 0.838, best-score mean 79.7 on 107, lost 21.8 q / 22.0 benchmark-points, Togal tool 94.8
+   op [('trace_connection', 0.75), ('compare_or_choose', 0.17)] breadth [('several_sheets_or_documents', 1.0)] know [('drafting_conventions', 1.0)]
+   input [('drawing set (PDF)', 0.95), ('one drawing image', 0.05)] subject [('system_connection', 0.79), ('element_attribute', 0.07)] COS [('cross_referencing', 0.92), ('scale_and_measurement', 0.03), ('reading_the_sheet', 0.03)]
+   evidence {'printed_text': 0.98, 'table': 0.87, 'sheet_structure': 0.99, 'other_sheets': 0.94} load 0.96 steps 2.72 unanswerable 0.02
+   parts {'RULES': 1.0, 'SET': 1.0, 'TXT': 0.98, 'TAB': 0.87}
+   benchmarks {'AEC-Bench': 79, 'RedlineBench': 17, 'CLE': 6, 'DrawingVQA': 5}
+
+[4] n=37 (equal-weight 21.5), stability 0.824, best-score mean 29.9 on 37, lost 25.9 q / 13.2 benchmark-points
+   op [('check_against_rule', 1.0)] breadth [('several_sheets_or_documents', 1.0)] know [('technical', 1.0)]
+   input [('drawing set (PDF)', 1.0)] subject [('requirement', 0.97), ('element_attribute', 0.03)] COS [('cross_referencing', 0.89), ('none_of_these', 0.11)]
+   evidence {'printed_text': 1.0, 'table': 0.46, 'sheet_structure': 0.41, 'other_sheets': 0.49, 'external_document': 1.0, 'outside_knowledge': 0.22} load 1.54 steps 2.84 unanswerable 0.41
+   parts {'TXT': 1.0, 'SET': 1.0, 'DOCS': 1.0, 'TAB': 0.46, 'ABSTAIN': 0.41}
+   benchmarks {'AEC-Bench': 35, 'RedlineBench': 2}
+
+[24] n=177 (equal-weight 27.7), stability 0.635, best-score mean 76.1 on 177, lost 42.3 q / 9.0 benchmark-points
+   op [('transform_view', 0.85), ('count', 0.06)] breadth [('pointed', 1.0)] know [('drafting_conventions', 1.0)]
+   input [('picture (plan/section/photo)', 0.84), ('one drawing image', 0.12)] subject [('location_layout', 0.84), ('element_attribute', 0.08)] COS [('none_of_these', 0.85), ('element_detail', 0.07), ('counting', 0.05)]
+   evidence {'symbols': 0.92, 'geometry': 0.89} load 1.0 steps 1.93 unanswerable 0.0
+   parts {'RULES': 1.0, 'DET': 0.92, 'LAYOUT': 0.85, 'VIEW3D': 0.84}
+   benchmarks {'ArchSIBench': 148, 'AECV-Bench': 12, 'CLE': 6, 'DrawingVQA': 5, 'MechVQA': 4, 'RedlineBench': 2}
+
+[23] n=95 (equal-weight 37.2), stability 0.437, best-score mean 88.0 on 95, lost 11.4 q / 8.0 benchmark-points
+   op [('read_value', 1.0)] breadth [('pointed', 1.0)] know [('drafting_conventions', 0.55), ('none', 0.44)]
+   input [('one drawing image', 0.96), ('drawing set (PDF)', 0.04)] subject [('dimension', 0.42), ('document_info', 0.25)] COS [('reading_the_sheet', 0.48), ('schedules', 0.36), ('element_detail', 0.14)]
+   evidence {'printed_text': 1.0, 'table': 0.42, 'sheet_structure': 0.72} load 0.44 steps 1.17 unanswerable 0.01
+   parts {'TXT': 1.0, 'RULES': 0.55, 'TAB': 0.42}
+   benchmarks {'MechVQA': 54, 'AECV-Bench': 34, 'DrawingVQA': 3, 'RedlineBench': 3, 'CLE': 1}
+
+[10] n=549 (equal-weight 18.3), stability 0.944, best-score mean 70.1 on 548, lost 163.8 q / 5.5 benchmark-points
+   op [('compare_or_choose', 0.75), ('transform_view', 0.15)] breadth [('one_view', 0.9), ('pointed', 0.1)] know [('everyday', 1.0)]
+   input [('picture (plan/section/photo)', 1.0), ('non-drawing document', 0.0)] subject [('location_layout', 0.47), ('design_judgement', 0.38)] COS [('none_of_these', 0.9), ('scale_and_measurement', 0.1)]
+   evidence {'symbols': 0.87, 'geometry': 1.0, 'outside_knowledge': 0.41} load 0.85 steps 1.51 unanswerable 0.0
+   parts {'LAYOUT': 0.95, 'DET': 0.87, 'VIEW3D': 0.22}
+   benchmarks {'ArchSIBench': 548, 'DesignQA': 1}
+
+[25] n=14 (equal-weight 20.3), stability 1.0, best-score mean 27.6 on 5, lost 3.6 q / 5.2 benchmark-points
+   op [('measure', 0.64), ('count', 0.21)] breadth [('several_sheets_or_documents', 0.93), ('whole_sheet', 0.07)] know [('drafting_conventions', 1.0)]
+   input [('drawing set (PDF)', 1.0)] subject [('quantity', 1.0)] COS [('scale_and_measurement', 0.79), ('counting', 0.21)]
+   evidence {'printed_text': 1.0, 'table': 0.86, 'symbols': 0.71, 'geometry': 0.86, 'sheet_structure': 1.0, 'other_sheets': 0.93} load 2.9 steps 3.0 unanswerable 1.0
+   parts {'TXT': 1.0, 'RULES': 1.0, 'CALC': 1.0, 'ABSTAIN': 1.0, 'SET': 0.93, 'TAB': 0.86, 'MEAS': 0.79, 'DET': 0.71, 'ENUM': 0.21}
+   benchmarks {'CLE': 14}
+
+[3] n=27 (equal-weight 12.7), stability 0.551, best-score mean 73.6 on 15, lost 4.0 q / 4.1 benchmark-points
+   op [('check_against_rule', 0.56), ('write_or_edit', 0.22)] breadth [('pointed', 1.0)] know [('technical', 1.0)]
+   input [('non-drawing document', 0.44), ('drawing set (PDF)', 0.33)] subject [('requirement', 0.74), ('element_attribute', 0.07)] COS [('none_of_these', 0.63), ('element_detail', 0.33), ('schedules', 0.04)]
+   evidence {'printed_text': 0.93, 'sheet_structure': 0.41, 'external_document': 0.59, 'outside_knowledge': 0.81} load 0.82 steps 2.08 unanswerable 0.0
+   parts {'TXT': 0.93, 'DOCS': 0.59, 'KNOW': 0.41, 'SET': 0.22, 'CALC': 0.22}
+   benchmarks {'DesignQA': 12, 'AEC-Bench': 5, 'RedlineBench': 4, 'MechVQA': 3, 'ArchSIBench': 2, 'DrawingVQA': 1}
+
+[19] n=24 (equal-weight 12.2), stability 0.659, best-score mean 78.7 on 24, lost 5.1 q / 3.9 benchmark-points
+   op [('write_or_edit', 0.33), ('read_value', 0.21)] breadth [('whole_sheet', 0.92), ('one_view', 0.04)] know [('technical', 1.0)]
+   input [('one drawing image', 0.58), ('drawing set (PDF)', 0.42)] subject [('requirement', 0.42), ('element_attribute', 0.29)] COS [('element_detail', 0.33), ('none_of_these', 0.29), ('reading_the_sheet', 0.29)]
+   evidence {'printed_text': 0.96, 'table': 0.42, 'symbols': 0.33, 'sheet_structure': 0.83, 'outside_knowledge': 0.96} load 0.7 steps 1.88 unanswerable 0.0
+   parts {'TXT': 0.96, 'KNOW': 0.96, 'TAB': 0.42, 'DET': 0.33}
+   benchmarks {'MechVQA': 12, 'AEC-Bench': 9, 'DrawingVQA': 2, 'RedlineBench': 1}
+
+[11] n=29 (equal-weight 13.4), stability 1.0, best-score mean 78.6 on 29, lost 6.2 q / 3.8 benchmark-points
+   op [('interpret_meaning', 1.0)] breadth [('pointed', 0.48), ('one_view', 0.28)] know [('drafting_conventions', 1.0)]
+   input [('one drawing image', 1.0)] subject [('element_attribute', 0.45), ('dimension', 0.34)] COS [('element_detail', 0.48), ('reading_the_sheet', 0.24), ('none_of_these', 0.17)]
+   evidence {'printed_text': 0.86, 'symbols': 0.62, 'geometry': 0.21, 'sheet_structure': 0.72, 'outside_knowledge': 0.93} load 0.42 steps 1.14 unanswerable 0.0
+   parts {'RULES': 1.0, 'TXT': 0.86, 'DET': 0.62}
+   benchmarks {'MechVQA': 23, 'DrawingVQA': 6}
+
+[26] n=5 (equal-weight 8.0), stability 1.0, best-score mean 65.3 on 5, lost 1.7 q / 3.1 benchmark-points
+   op [('list_all', 1.0)] breadth [('pointed', 1.0)] know [('drafting_conventions', 0.6), ('none', 0.2)]
+   input [('drawing set (PDF)', 1.0)] subject [('element_attribute', 0.8), ('dimension', 0.2)] COS [('element_detail', 0.8), ('scale_and_measurement', 0.2)]
+   evidence {'printed_text': 1.0, 'table': 0.2, 'symbols': 0.2, 'sheet_structure': 0.4} load 0.91 steps 2.41 unanswerable 1.0
+   parts {'TXT': 1.0, 'ABSTAIN': 1.0, 'RULES': 0.6, 'DET': 0.2, 'TAB': 0.2, 'SET': 0.2, 'KNOW': 0.2}
+   benchmarks {'CLE': 3, 'RedlineBench': 2}
+
+[5] n=98 (equal-weight 17.3), stability 0.75, best-score mean 67.6 on 12, lost 3.9 q / 2.2 benchmark-points
+   op [('check_against_rule', 1.0)] breadth [('several_sheets_or_documents', 0.96), ('pointed', 0.04)] know [('named_code_or_standard', 0.57), ('drafting_conventions', 0.38)]
+   input [('non-drawing document', 0.88), ('drawing set (PDF)', 0.12)] subject [('requirement', 1.0)] COS [('none_of_these', 0.5), ('scale_and_measurement', 0.41), ('cross_referencing', 0.07)]
+   evidence {'printed_text': 1.0, 'symbols': 0.32, 'geometry': 0.41, 'external_document': 0.99} load 1.17 steps 2.45 unanswerable 0.04
+   parts {'TXT': 1.0, 'DOCS': 1.0, 'SET': 0.96, 'CALC': 0.87, 'MEAS': 0.41, 'RULES': 0.38, 'VIEW3D': 0.35, 'DET': 0.32}
+   benchmarks {'DesignQA': 86, 'AEC-Bench': 8, 'RedlineBench': 4}
+
+[8] n=34 (equal-weight 34.2), stability 0.667, best-score mean 92.6 on 34, lost 2.5 q / 1.9 benchmark-points
+   op [('compare_or_choose', 0.74), ('write_or_edit', 0.12)] breadth [('several_sheets_or_documents', 1.0)] know [('none', 0.79), ('technical', 0.21)]
+   input [('drawing set (PDF)', 1.0)] subject [('document_info', 0.44), ('requirement', 0.24)] COS [('cross_referencing', 0.88), ('counting', 0.12)]
+   evidence {'printed_text': 1.0, 'table': 0.74, 'sheet_structure': 0.88, 'other_sheets': 0.97, 'external_document': 0.38} load 1.45 steps 2.6 unanswerable 0.0
+   parts {'TXT': 1.0, 'SET': 1.0, 'TAB': 0.74, 'DOCS': 0.38}
+   benchmarks {'AEC-Bench': 20, 'RedlineBench': 10, 'CLE': 4}
+
+[20] n=21 (equal-weight 10.9), stability 0.295, best-score mean 83.9 on 21, lost 3.4 q / 1.8 benchmark-points
+   op [('calculate', 1.0)] breadth [('pointed', 0.38), ('one_view', 0.33)] know [('drafting_conventions', 1.0)]
+   input [('one drawing image', 0.86), ('drawing set (PDF)', 0.14)] subject [('dimension', 1.0)] COS [('scale_and_measurement', 0.38), ('reading_the_sheet', 0.19), ('schedules', 0.19)]
+   evidence {'printed_text': 1.0, 'table': 0.24, 'symbols': 0.29, 'geometry': 0.24, 'sheet_structure': 0.57} load 0.94 steps 1.77 unanswerable 0.05
+   parts {'TXT': 1.0, 'RULES': 1.0, 'CALC': 1.0, 'DET': 0.29, 'TAB': 0.24, 'MEAS': 0.24}
+   benchmarks {'MechVQA': 15, 'AECV-Bench': 2, 'CLE': 2, 'DrawingVQA': 1, 'RedlineBench': 1}
+
+[28] n=3 (equal-weight 5.5), stability 0.667, best-score mean 66.7 on 3, lost 1.0 q / 1.8 benchmark-points
+   op [('trace_connection', 0.33), ('read_value', 0.33)] breadth [('several_sheets_or_documents', 1.0)] know [('technical', 1.0)]
+   input [('drawing set (PDF)', 1.0)] subject [('system_connection', 0.67), ('requirement', 0.33)] COS [('knowing_when_to_stop', 0.67), ('cross_referencing', 0.33)]
+   evidence {'printed_text': 1.0, 'table': 1.0, 'symbols': 0.33, 'sheet_structure': 1.0, 'other_sheets': 1.0, 'outside_knowledge': 0.67} load 0.91 steps 2.16 unanswerable 1.0
+   parts {'TXT': 1.0, 'TAB': 1.0, 'SET': 1.0, 'KNOW': 1.0, 'ABSTAIN': 1.0, 'DET': 0.33}
+   benchmarks {'RedlineBench': 3}
+
+[15] n=27 (equal-weight 12.0), stability 0.4, best-score mean 88.3 on 27, lost 3.2 q / 1.7 benchmark-points
+   op [('read_value', 0.89), ('count', 0.07)] breadth [('whole_sheet', 1.0)] know [('none', 1.0)]
+   input [('one drawing image', 0.93), ('drawing set (PDF)', 0.07)] subject [('requirement', 0.26), ('dimension', 0.26)] COS [('reading_the_sheet', 0.52), ('schedules', 0.41), ('counting', 0.04)]
+   evidence {'printed_text': 0.96, 'table': 0.44, 'sheet_structure': 0.67} load 0.5 steps 1.05 unanswerable 0.0
+   parts {'TXT': 0.96, 'TAB': 0.44}
+   benchmarks {'MechVQA': 19, 'AECV-Bench': 4, 'DrawingVQA': 2, 'CLE': 2}
+
+[18] n=181 (equal-weight 10.0), stability 1.0, best-score mean 94.8 on 181, lost 9.4 q / 1.6 benchmark-points
+   op [('compare_or_choose', 1.0)] breadth [('whole_sheet', 1.0)] know [('technical', 0.73), ('everyday', 0.22)]
+   input [('picture (plan/section/photo)', 0.95), ('one drawing image', 0.05)] subject [('design_judgement', 0.81), ('location_layout', 0.18)] COS [('none_of_these', 0.98), ('sheet_structure', 0.01), ('cross_referencing', 0.01)]
+   evidence {'symbols': 0.79, 'geometry': 0.6} load 1.07 steps 1.83 unanswerable 0.0
+   parts {'DET': 0.79, 'KNOW': 0.73, 'LAYOUT': 0.6}
+   benchmarks {'ArchSIBench': 172, 'MechVQA': 6, 'DrawingVQA': 2, 'AECV-Bench': 1}
+
+[9] n=54 (equal-weight 2.9), stability 1.0, best-score mean 53.6 on 54, lost 25.1 q / 1.3 benchmark-points
+   op [('yes_no_check', 0.65), ('compare_or_choose', 0.31)] breadth [('nothing_to_search', 1.0)] know [('everyday', 0.98), ('drafting_conventions', 0.02)]
+   input [('picture (plan/section/photo)', 0.98), ('one drawing image', 0.02)] subject [('dimension', 0.57), ('location_layout', 0.3)] COS [('none_of_these', 0.57), ('scale_and_measurement', 0.41), ('reading_the_sheet', 0.02)]
+   evidence {'symbols': 0.5, 'geometry': 0.76, 'outside_knowledge': 0.83} load 0.7 steps 1.01 unanswerable 0.0
+   parts {'MEAS': 0.57, 'DET': 0.5, 'LAYOUT': 0.35}
+   benchmarks {'ArchSIBench': 53, 'DrawingVQA': 1}
+
+[14] n=254 (equal-weight 13.1), stability 0.957, best-score mean 84.8 on 162, lost 24.6 q / 1.1 benchmark-points
+   op [('compare_or_choose', 0.61), ('yes_no_check', 0.22)] breadth [('one_view', 1.0)] know [('technical', 0.99), ('everyday', 0.01)]
+   input [('picture (plan/section/photo)', 0.62), ('non-drawing document', 0.36)] subject [('design_judgement', 0.56), ('location_layout', 0.3)] COS [('none_of_these', 1.0), ('scale_and_measurement', 0.0)]
+   evidence {'symbols': 0.99, 'geometry': 0.87, 'outside_knowledge': 0.92} load 0.61 steps 1.54 unanswerable 0.0
+   parts {'DET': 0.99, 'KNOW': 0.98, 'LAYOUT': 0.85, 'VIEW3D': 0.2}
+   benchmarks {'ArchSIBench': 157, 'DesignQA': 92, 'MechVQA': 5}
+
+[2] n=45 (equal-weight 12.3), stability 0.545, best-score mean 87.4 on 7, lost 0.9 q / 1.0 benchmark-points
+   op [('check_against_rule', 0.96), ('interpret_meaning', 0.04)] breadth [('pointed', 1.0)] know [('named_code_or_standard', 1.0)]
+   input [('non-drawing document', 0.84), ('drawing set (PDF)', 0.11)] subject [('requirement', 0.96), ('element_attribute', 0.04)] COS [('none_of_these', 0.91), ('schedules', 0.04), ('element_detail', 0.02)]
+   evidence {'printed_text': 1.0, 'external_document': 0.98} load 0.98 steps 2.16 unanswerable 0.02
+   parts {'TXT': 1.0, 'DOCS': 1.0, 'CALC': 0.84}
+   benchmarks {'DesignQA': 38, 'RedlineBench': 5, 'MechVQA': 2}
+
+[16] n=12 (equal-weight 4.4), stability 0.417, best-score mean 82.4 on 12, lost 2.1 q / 1.0 benchmark-points
+   op [('read_value', 0.67), ('recall_knowledge', 0.08)] breadth [('whole_sheet', 1.0)] know [('named_code_or_standard', 1.0)]
+   input [('one drawing image', 1.0)] subject [('element_attribute', 0.5), ('requirement', 0.25)] COS [('reading_the_sheet', 0.42), ('none_of_these', 0.25), ('element_detail', 0.17)]
+   evidence {'printed_text': 1.0, 'table': 0.42, 'symbols': 0.25, 'sheet_structure': 0.83, 'external_document': 0.33, 'outside_knowledge': 0.5} load 0.68 steps 1.22 unanswerable 0.0
+   parts {'TXT': 1.0, 'DOCS': 1.0, 'TAB': 0.42, 'SET': 0.33, 'DET': 0.25}
+   benchmarks {'MechVQA': 11, 'DrawingVQA': 1}
+
+[21] n=20 (equal-weight 6.0), stability 0.774, best-score mean 82.9 on 20, lost 3.4 q / 1.0 benchmark-points
+   op [('calculate', 1.0)] breadth [('one_view', 0.35), ('whole_sheet', 0.3)] know [('none', 0.95), ('drafting_conventions', 0.05)]
+   input [('one drawing image', 1.0)] subject [('dimension', 1.0)] COS [('scale_and_measurement', 0.4), ('schedules', 0.3), ('element_detail', 0.2)]
+   evidence {'printed_text': 1.0, 'table': 0.35} load 1.05 steps 1.6 unanswerable 0.0
+   parts {'TXT': 1.0, 'CALC': 1.0, 'TAB': 0.35}
+   benchmarks {'MechVQA': 20}
+
+[6] n=12 (equal-weight 7.4), stability 1.0, best-score mean 95.8 on 12, lost 0.5 q / 0.9 benchmark-points
+   op [('list_all', 0.83), ('trace_connection', 0.17)] breadth [('several_sheets_or_documents', 1.0)] know [('technical', 0.75), ('none', 0.25)]
+   input [('drawing set (PDF)', 1.0)] subject [('document_info', 0.58), ('system_connection', 0.33)] COS [('none_of_these', 0.42), ('cross_referencing', 0.25), ('element_detail', 0.25)]
+   evidence {'printed_text': 1.0, 'table': 0.42, 'sheet_structure': 1.0} load 0.5 steps 2.21 unanswerable 0.0
+   parts {'TXT': 1.0, 'SET': 1.0, 'KNOW': 0.75, 'TAB': 0.42}
+   benchmarks {'AEC-Bench': 11, 'RedlineBench': 1}
+
+[1] n=6 (equal-weight 2.6), stability 1.0, best-score mean 78.0 on 6, lost 1.3 q / 0.7 benchmark-points
+   op [('calculate', 0.67), ('compare_or_choose', 0.17)] breadth [('nothing_to_search', 0.83), ('pointed', 0.17)] know [('technical', 1.0)]
+   input [('one drawing image', 1.0)] subject [('dimension', 0.67), ('scope_responsibility', 0.17)] COS [('none_of_these', 0.33), ('schedules', 0.33), ('scope', 0.17)]
+   evidence {'printed_text': 1.0, 'table': 0.33, 'outside_knowledge': 1.0} load 0.88 steps 1.76 unanswerable 0.0
+   parts {'TXT': 1.0, 'KNOW': 1.0, 'CALC': 0.67, 'TAB': 0.33}
+   benchmarks {'MechVQA': 5, 'DrawingVQA': 1}
+
+[27] n=4 (equal-weight 1.8), stability 1.0, best-score mean 63.9 on 4, lost 1.4 q / 0.7 benchmark-points
+   op [('trace_connection', 0.5), ('check_against_rule', 0.25)] breadth [('whole_sheet', 1.0)] know [('technical', 1.0)]
+   input [('drawing set (PDF)', 0.75), ('one drawing image', 0.25)] subject [('document_info', 0.25), ('element_attribute', 0.25)] COS [('sheet_structure', 0.25), ('element_detail', 0.25), ('reading_the_sheet', 0.25)]
+   evidence {'printed_text': 1.0, 'table': 0.25, 'symbols': 1.0, 'geometry': 0.5, 'sheet_structure': 1.0, 'outside_knowledge': 1.0} load 0.85 steps 2.57 unanswerable 1.0
+   parts {'TXT': 1.0, 'DET': 1.0, 'KNOW': 1.0, 'ABSTAIN': 1.0, 'LAYOUT': 0.5, 'SET': 0.5, 'TAB': 0.25, 'CALC': 0.25}
+   benchmarks {'AEC-Bench': 3, 'MechVQA': 1}
+
+[13] n=44 (equal-weight 2.9), stability 1.0, best-score mean 74.5 on 44, lost 11.2 q / 0.4 benchmark-points
+   op [('compare_or_choose', 0.66), ('transform_view', 0.27)] breadth [('one_view', 1.0)] know [('none', 1.0)]
+   input [('picture (plan/section/photo)', 0.89), ('one drawing image', 0.11)] subject [('location_layout', 0.8), ('dimension', 0.16)] COS [('none_of_these', 0.8), ('scale_and_measurement', 0.14), ('counting', 0.05)]
+   evidence {'printed_text': 0.73, 'symbols': 0.82, 'geometry': 1.0} load 1.01 steps 1.73 unanswerable 0.0
+   parts {'LAYOUT': 0.95, 'DET': 0.82, 'TXT': 0.73}
+   benchmarks {'ArchSIBench': 39, 'AECV-Bench': 3, 'MechVQA': 2}
+
+[22] n=4 (equal-weight 1.2), stability 0.333, best-score mean 89.6 on 4, lost 0.4 q / 0.1 benchmark-points
+   op [('compare_or_choose', 0.5), ('count', 0.25)] breadth [('pointed', 1.0)] know [('none', 1.0)]
+   input [('one drawing image', 1.0)] subject [('quantity', 0.5), ('dimension', 0.5)] COS [('schedules', 0.75), ('counting', 0.25)]
+   evidence {'printed_text': 1.0, 'table': 1.0, 'sheet_structure': 0.5} load 1.33 steps 1.46 unanswerable 0.0
+   parts {'TXT': 1.0, 'TAB': 1.0}
+   benchmarks {'MechVQA': 3, 'AECV-Bench': 1}
+
+## Problem types (rule over main operation + evidence; post hoc, see DIMENSIONS.md section 8)
+  Count or list drawn symbols                          n   409 ( 6 bench, core  182) best 54.2 lost   99.7 bp | parts ['DET', 'RULES'] + ['ENUM'] | COS [('counting', 0.95), ('scale_and_measurement', 0.02)] | {'BlueprintSymVL': 200, 'AECV-Bench': 149, 'MechVQA': 27, 'CLE': 23} | Togal tool 96.6
+  Query a BIM model                                    n  1026 ( 1 bench, core    0) best 56.0 lost   44.0 bp | parts ['BIM', 'KNOW', 'CALC'] + ['ENUM', 'ABSTAIN', 'TXT'] | COS [('none_of_these', 0.92), ('knowing_when_to_stop', 0.07)] | {'IFC-Bench': 1026}
+  Read printed text on the sheet                       n   288 ( 7 bench, core  192) best 86.5 lost   25.7 bp | parts ['TXT', 'RULES'] + ['DET'] | COS [('reading_the_sheet', 0.44), ('none_of_these', 0.28)] | {'MechVQA': 96, 'ArchSIBench': 78, 'AECV-Bench': 63, 'DrawingVQA': 38}
+  Recall domain knowledge                              n   168 ( 4 bench, core    3) best 75.0 lost   25.2 bp | parts ['KNOW'] + ['RULES'] | COS [('none_of_these', 0.82), ('reading_the_sheet', 0.1)] | {'CEQuest': 164, 'ArchSIBench': 2, 'DrawingVQA': 1, 'MechVQA': 1}
+  Read a value from a table or schedule                n   121 ( 6 bench, core   60) best 82.8 lost   20.1 bp | parts ['TXT', 'TAB'] + ['RULES', 'SET'] | COS [('schedules', 0.49), ('cross_referencing', 0.27)] | {'MechVQA': 61, 'AEC-Bench': 18, 'RedlineBench': 16, 'DrawingVQA': 11}
+  Check against a code, spec or rule                   n   216 ( 5 bench, core   73) best 56.5 lost   19.5 bp | parts ['TXT', 'DOCS', 'SET', 'CALC'] + ['RULES', 'DET'] | COS [('none_of_these', 0.51), ('cross_referencing', 0.19)] | {'DesignQA': 136, 'AEC-Bench': 59, 'RedlineBench': 13, 'MechVQA': 7}
+  Trace a route or connection on one drawing           n   355 ( 6 bench, core  333) best 77.1 lost   15.6 bp | parts ['DET', 'RULES', 'LAYOUT'] + ['TXT'] | COS [('none_of_these', 0.64), ('scale_and_measurement', 0.25)] | {'ArchSIBench': 294, 'MechVQA': 22, 'AECV-Bench': 15, 'AEC-Bench': 14} | Togal tool 96.8
+  Judge layout and spatial relations                   n  1215 ( 6 bench, core 1151) best 76.6 lost   12.7 bp | parts ['LAYOUT', 'DET'] + ['RULES', 'TXT', 'KNOW'] | COS [('none_of_these', 0.89), ('scale_and_measurement', 0.1)] | {'ArchSIBench': 1120, 'DesignQA': 56, 'AECV-Bench': 28, 'MechVQA': 8}
+  Count or list printed items or rows                  n    61 ( 6 bench, core   58) best 77.7 lost   12.7 bp | parts ['TXT', 'RULES'] + ['TAB', 'SET'] | COS [('counting', 0.31), ('element_detail', 0.21)] | {'CLE': 16, 'AECV-Bench': 14, 'DrawingVQA': 14, 'AEC-Bench': 10} | Togal tool 94.2
+  Measure or compare sizes and distances off the drawi n   798 ( 5 bench, core  786) best 74.1 lost   11.5 bp | parts ['MEAS', 'RULES', 'TXT', 'LAYOUT', 'DET'] + [] | COS [('scale_and_measurement', 0.92), ('none_of_these', 0.07)] | {'ArchSIBench': 745, 'AECV-Bench': 31, 'MechVQA': 12, 'CLE': 9}
+  Match or transform views (2D-3D, drawing-photo)      n   798 ( 7 bench, core  766) best 81.7 lost   10.8 bp | parts ['DET', 'LAYOUT', 'RULES', 'VIEW3D'] + [] | COS [('none_of_these', 0.86), ('cross_referencing', 0.13)] | {'ArchSIBench': 760, 'MechVQA': 26, 'DesignQA': 6, 'AECV-Bench': 2}
+  Trace references across sheets                       n    87 ( 3 bench, core   87) best 85.2 lost    8.4 bp | parts ['TXT', 'SET', 'TAB', 'RULES'] + [] | COS [('cross_referencing', 0.99), ('element_detail', 0.01)] | {'AEC-Bench': 77, 'DrawingVQA': 5, 'RedlineBench': 5}
+  Write a review or report on a drawing set            n    24 ( 3 bench, core   19) best 76.3 lost    4.8 bp | parts ['TXT', 'KNOW'] + ['DET', 'TAB', 'SET'] | COS [('none_of_these', 0.42), ('element_detail', 0.38)] | {'AEC-Bench': 16, 'MechVQA': 5, 'CLE': 3} | Togal tool 96.0
+  Interpret notation, symbols or purpose               n    38 ( 3 bench, core    7) best 79.3 lost    4.3 bp | parts ['TXT', 'RULES', 'DET'] + ['TAB'] | COS [('element_detail', 0.42), ('reading_the_sheet', 0.21)] | {'MechVQA': 31, 'DrawingVQA': 6, 'ArchSIBench': 1}
+  Calculate from values read off the sheet             n    43 ( 4 bench, core    7) best 83.1 lost    3.3 bp | parts ['TXT', 'CALC'] + ['RULES', 'TAB'] | COS [('scale_and_measurement', 0.33), ('schedules', 0.3)] | {'MechVQA': 36, 'CLE': 4, 'AECV-Bench': 2, 'RedlineBench': 1}
+  Edit a drawing by writing code                       n  1920 ( 1 bench, core    0) best None lost      0 bp | parts ['EDIT', 'ABSTAIN', 'CALC'] + ['KNOW', 'SET'] | COS [('none_of_these', 1.0)] | {'DrafterBench': 1920}
+  Look up text in a rules document                     n  1253 ( 1 bench, core    0) best None lost      0 bp | parts ['TXT', 'DOCS'] + [] | COS [('none_of_these', 1.0)] | {'DesignQA': 1253}
+  Write an energy simulation model                     n   378 ( 1 bench, core    0) best None lost      0 bp | parts ['CALC', 'SIM', 'TXT', 'DOCS'] + ['KNOW'] | COS [('none_of_these', 1.0)] | {'LLM-BEM-Engineer': 378}
+  agreement of problem types with the post-hoc drawing clustering (adjusted Rand): 0.15
+
+## Harness parts: questions that need each, and the points lost on them
+  RULES    n  3408 (core 2587) mean best 75.5 lost   749.1 q,  209.5 benchmark-points  ['ArchSIBench', 'DrafterBench', 'AECV-Bench', 'MechVQA', 'BlueprintSymVL']
+  DET      n  3563 (core 2995) mean best 74.7 lost   846.7 q,  171.9 benchmark-points  ['ArchSIBench', 'AECV-Bench', 'BlueprintSymVL', 'MechVQA', 'DesignQA']
+  TXT      n  3940 (core 1557) mean best 74.0 lost   536.8 q,  156.2 benchmark-points  ['DesignQA', 'ArchSIBench', 'LLM-BEM-Engineer', 'MechVQA', 'IFC-Bench']
+  SET      n  1199 (core  379) mean best 73.8 lost   101.3 q,   74.4 benchmark-points  ['DrafterBench', 'AEC-Bench', 'DesignQA', 'ArchSIBench', 'RedlineBench']
+  ENUM     n   624 (core  146) mean best 53.9 lost   274.9 q,   72.2 benchmark-points  ['IFC-Bench', 'AECV-Bench', 'BlueprintSymVL', 'DesignQA', 'CLE']
+  TAB      n   425 (core  243) mean best 75.4 lost    91.0 q,   68.6 benchmark-points  ['AEC-Bench', 'MechVQA', 'DrafterBench', 'RedlineBench', 'DrawingVQA']
+  KNOW     n  2298 (core  324) mean best 65.5 lost   457.5 q,   68.2 benchmark-points  ['IFC-Bench', 'DrafterBench', 'ArchSIBench', 'LLM-BEM-Engineer', 'CEQuest']
+  LAYOUT   n  2895 (core 2796) mean best 78.5 lost   610.1 q,   57.4 benchmark-points  ['ArchSIBench', 'AECV-Bench', 'DesignQA', 'MechVQA', 'CLE']
+  CALC     n  2237 (core   90) mean best 58.2 lost   311.7 q,   49.1 benchmark-points  ['DrafterBench', 'IFC-Bench', 'LLM-BEM-Engineer', 'DesignQA', 'MechVQA']
+  MEAS     n   957 (core  848) mean best 72.0 lost   242.1 q,   46.2 benchmark-points  ['ArchSIBench', 'DrafterBench', 'CLE', 'DesignQA', 'AECV-Bench']
+  BIM      n  1026 (core    0) mean best 56.0 lost   451.3 q,   44.0 benchmark-points  ['IFC-Bench']
+  ABSTAIN  n  1462 (core   48) mean best 56.4 lost   113.9 q,   29.0 benchmark-points  ['DrafterBench', 'IFC-Bench', 'AEC-Bench', 'CLE', 'RedlineBench']
+  DOCS     n  1868 (core   83) mean best 61.3 lost    48.3 q,   25.9 benchmark-points  ['DesignQA', 'LLM-BEM-Engineer', 'DrafterBench', 'AEC-Bench', 'RedlineBench']
+  VIEW3D   n   842 (core  738) mean best 79.7 lost   153.1 q,    7.1 benchmark-points  ['ArchSIBench', 'DesignQA', 'MechVQA', 'AECV-Bench', 'LLM-BEM-Engineer']
+  EDIT     n  1920 (core    0) mean best None lost       0 q,      0 benchmark-points  ['DrafterBench']
+  SIM      n   378 (core    0) mean best None lost       0 q,      0 benchmark-points  ['LLM-BEM-Engineer']
+  most common part sets (core tier): DET+LAYOUT+RULES 484; DET+LAYOUT+RULES+VIEW3D 417; DET+LAYOUT+RULES+TXT 407; DET+LAYOUT 308; DET+LAYOUT+MEAS+RULES+TXT 233; DET+KNOW+LAYOUT 205; LAYOUT+MEAS+RULES+TXT 198; DET+LAYOUT+VIEW3D 104; DET+LAYOUT+RULES+SET+VIEW3D 101; DET+ENUM+RULES 97
+
+## Crosswalk: Jev's ContractorOS category vs the dimensions here
+  reading_the_sheet        n   212 expected-cell 0.59 groups-for-80%  5 symbols 0.32 public best 83.6 | COS raw median 86.2 harness 96.5 | parts {'TXT': 0.92, 'RULES': 0.76, 'DET': 0.32, 'TAB': 0.16, 'SET': 0.1, 'LAYOUT': 0.09}
+  schedules                n    89 expected-cell 0.61 groups-for-80%  6 symbols 0.06 public best 85.9 | COS raw median 76.9 harness 100.0 | parts {'TXT': 0.94, 'TAB': 0.94, 'RULES': 0.35, 'CALC': 0.15, 'KNOW': 0.1, 'SET': 0.08}
+  counting                 n   414 expected-cell 0.95 groups-for-80%  1 symbols 0.95 public best 56.1 | COS raw median 32.4 harness 76.5 | parts {'RULES': 0.99, 'DET': 0.95, 'ENUM': 0.44, 'TXT': 0.16, 'TAB': 0.05, 'CALC': 0.05}
+  element_detail           n   133 expected-cell 0.39 groups-for-80%  8 symbols 0.48 public best 78.9 | COS raw median 81.0 harness 90.5 | parts {'TXT': 0.95, 'RULES': 0.74, 'DET': 0.48, 'SET': 0.22, 'TAB': 0.18, 'KNOW': 0.17}
+  scale_and_measurement    n  1018 expected-cell 0.34 groups-for-80%  2 symbols 0.74 public best 72.4 | COS raw median 18.2 harness 63.6 | parts {'RULES': 0.9, 'MEAS': 0.81, 'TXT': 0.8, 'DET': 0.74, 'LAYOUT': 0.69, 'VIEW3D': 0.14}
+  cross_referencing        n   290 expected-cell 0.91 groups-for-80%  3 symbols 0.40 public best 77.3 | COS raw median 61.5 harness 84.6 | parts {'SET': 0.98, 'RULES': 0.75, 'TXT': 0.66, 'TAB': 0.51, 'DET': 0.4, 'LAYOUT': 0.36}
+  scope                    n     3 expected-cell 1.00 groups-for-80%  3 symbols 0.00 public best 55.8 | COS raw median 83.3 harness 83.3 | parts {'TXT': 0.67, 'KNOW': 0.67, 'TAB': 0.33, 'RULES': 0.33, 'SET': 0.33, 'CALC': 0.33}
+  sheet_structure          n    55 expected-cell 0.96 groups-for-80%  1 symbols 0.56 public best 74.0 | COS raw median 57.1 harness 85.7 | parts {'RULES': 0.93, 'TXT': 0.76, 'DET': 0.56, 'LAYOUT': 0.27, 'TAB': 0.15, 'ENUM': 0.09}
+  knowing_when_to_stop     n    81 expected-cell 0.98 groups-for-80%  1 symbols 0.02 public best 59.0 | COS raw median 100.0 harness 33.3 | parts {'ABSTAIN': 0.98, 'BIM': 0.93, 'KNOW': 0.51, 'DOCS': 0.06, 'TXT': 0.05, 'TAB': 0.05}
+  none_of_these: 6903 ({'ArchSIBench': 2001, 'DrafterBench': 1920, 'DesignQA': 1411, 'IFC-Bench': 948, 'LLM-BEM-Engineer': 378, 'CEQuest': 133})
+
+## Per benchmark: share of its lost points by drawing group (top 3; '-' = not a drawing question) and by part
+  AECV-Bench       lost  24.7 pts of 100; groups [12] 78%, [17] 13%, [24] 8%; parts RULES 100%, DET 87%, ENUM 65%, TXT 29%, LAYOUT 14%
+  AEC-Bench        lost  28.1 pts of 100; groups [4] 47%, [7] 21%, [17] 16%; parts TXT 100%, SET 93%, DOCS 59%, TAB 46%, RULES 33%
+  DrawingVQA       lost  35.2 pts of 100; groups [17] 64%, [11] 8%, [24] 6%; parts TXT 95%, RULES 90%, DET 49%, TAB 36%, SET 27%
+  ArchSIBench      lost  22.1 pts of 100; groups [12] 44%, [10] 25%, [17] 17%; parts DET 89%, LAYOUT 85%, RULES 65%, TXT 38%, MEAS 31%
+  MechVQA          lost  18.1 pts of 100; groups [17] 39%, [12] 13%, [23] 11%; parts TXT 87%, RULES 70%, DET 56%, TAB 24%, LAYOUT 20%
+  DesignQA: no published scores read
+  BlueprintSymVL   lost  49.5 pts of 100; groups [12] 100%; parts DET 100%, RULES 100%, ENUM 24%
+  IFC-Bench        lost  44.0 pts of 100; groups [-] 100%; parts BIM 100%, KNOW 85%, CALC 60%, ENUM 40%, ABSTAIN 20%
+  DrafterBench: no published scores read
+  CEQuest          lost  24.6 pts of 100; groups [-] 100%; parts KNOW 59%, RULES 31%, TAB 7%, DOCS 7%, CALC 6%
+  LLM-BEM-Engineer: no published scores read
+  CLE              lost  48.8 pts of 100; groups [12] 67%, [7] 13%, [25] 12%; parts RULES 98%, MEAS 86%, DET 82%, LAYOUT 65%, ENUM 57%
+  RedlineBench     lost  29.4 pts of 100; groups [7] 30%, [23] 14%, [24] 12%; parts TXT 100%, SET 90%, TAB 65%, RULES 61%, DET 46%

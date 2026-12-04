@@ -1,0 +1,1178 @@
+{
+ "models": [
+  "amazon_nova_2_lite_v1",
+  "claude_fable_5",
+  "claude_opus_45",
+  "claude_opus_46",
+  "claude_opus_47",
+  "claude_opus_48",
+  "claude_sonnet_46",
+  "cohere_command_a_vision",
+  "gemini_31_pro",
+  "gemini_35_flash",
+  "gemini_3_pro_preview",
+  "gemma_4_31b_it",
+  "glm_46v",
+  "grok_41_fast",
+  "grok_43",
+  "kimi_k26",
+  "minimax_m3",
+  "mistral_large_2512",
+  "nvidia_nemotron_nano_12b_v2_vl",
+  "openai_gpt_4_vision",
+  "openai_gpt_52",
+  "openai_gpt_53",
+  "openai_gpt_54",
+  "openai_gpt_55",
+  "qwen3_vl_8b_instruct",
+  "qwen_35_plus",
+  "qwen_37_plus",
+  "stepfun_step_37_flash"
+ ],
+ "n_models": 28,
+ "n_plans": 120,
+ "no_prediction_cells": 30,
+ "key_metadata_mismatch": 0,
+ "T1_acc_by_class_n": {
+  "Door": {
+   "0": {
+    "plans": 1,
+    "acc": 0.643
+   },
+   "1": {
+    "plans": 2,
+    "acc": 0.607
+   },
+   "2": {
+    "plans": 7,
+    "acc": 0.357
+   },
+   "3": {
+    "plans": 9,
+    "acc": 0.214
+   },
+   "4": {
+    "plans": 6,
+    "acc": 0.333
+   },
+   "5-6": {
+    "plans": 17,
+    "acc": 0.238
+   },
+   "7-9": {
+    "plans": 23,
+    "acc": 0.214
+   },
+   "10-12": {
+    "plans": 30,
+    "acc": 0.16
+   },
+   "13-17": {
+    "plans": 13,
+    "acc": 0.099
+   },
+   "18-99": {
+    "plans": 12,
+    "acc": 0.066
+   }
+  },
+  "Window": {
+   "1": {
+    "plans": 3,
+    "acc": 0.464
+   },
+   "2": {
+    "plans": 4,
+    "acc": 0.259
+   },
+   "3": {
+    "plans": 5,
+    "acc": 0.428
+   },
+   "4": {
+    "plans": 7,
+    "acc": 0.385
+   },
+   "5-6": {
+    "plans": 24,
+    "acc": 0.237
+   },
+   "7-9": {
+    "plans": 25,
+    "acc": 0.138
+   },
+   "10-12": {
+    "plans": 26,
+    "acc": 0.094
+   },
+   "13-17": {
+    "plans": 16,
+    "acc": 0.051
+   },
+   "18-99": {
+    "plans": 10,
+    "acc": 0.05
+   }
+  },
+  "Space": {
+   "1": {
+    "plans": 2,
+    "acc": 0.429
+   },
+   "2": {
+    "plans": 1,
+    "acc": 0.893
+   },
+   "3": {
+    "plans": 3,
+    "acc": 0.476
+   },
+   "4": {
+    "plans": 9,
+    "acc": 0.131
+   },
+   "5-6": {
+    "plans": 24,
+    "acc": 0.177
+   },
+   "7-9": {
+    "plans": 26,
+    "acc": 0.219
+   },
+   "10-12": {
+    "plans": 26,
+    "acc": 0.163
+   },
+   "13-17": {
+    "plans": 13,
+    "acc": 0.099
+   },
+   "18-99": {
+    "plans": 16,
+    "acc": 0.072
+   }
+  },
+  "Bedroom": {
+   "0": {
+    "plans": 11,
+    "acc": 0.671
+   },
+   "1": {
+    "plans": 32,
+    "acc": 0.89
+   },
+   "2": {
+    "plans": 32,
+    "acc": 0.919
+   },
+   "3": {
+    "plans": 33,
+    "acc": 0.859
+   },
+   "4": {
+    "plans": 7,
+    "acc": 0.67
+   },
+   "5-6": {
+    "plans": 6,
+    "acc": 0.625
+   }
+  },
+  "Toilet": {
+   "0": {
+    "plans": 4,
+    "acc": 0.929
+   },
+   "1": {
+    "plans": 59,
+    "acc": 0.787
+   },
+   "2": {
+    "plans": 46,
+    "acc": 0.725
+   },
+   "3": {
+    "plans": 9,
+    "acc": 0.542
+   },
+   "4": {
+    "plans": 2,
+    "acc": 0.554
+   }
+  }
+ },
+ "T2_matched_n": {
+  "1": {
+   "Window": {
+    "plans": 3,
+    "acc": 0.464
+   },
+   "Bedroom": {
+    "plans": 31,
+    "acc": 0.89
+   },
+   "Toilet": {
+    "plans": 58,
+    "acc": 0.787
+   }
+  },
+  "2": {
+   "Door": {
+    "plans": 7,
+    "acc": 0.357
+   },
+   "Window": {
+    "plans": 4,
+    "acc": 0.259
+   },
+   "Bedroom": {
+    "plans": 30,
+    "acc": 0.919
+   },
+   "Toilet": {
+    "plans": 45,
+    "acc": 0.725
+   }
+  },
+  "3": {
+   "Door": {
+    "plans": 9,
+    "acc": 0.214
+   },
+   "Window": {
+    "plans": 4,
+    "acc": 0.428
+   },
+   "Space": {
+    "plans": 3,
+    "acc": 0.476
+   },
+   "Bedroom": {
+    "plans": 32,
+    "acc": 0.859
+   },
+   "Toilet": {
+    "plans": 8,
+    "acc": 0.542
+   }
+  },
+  "4": {
+   "Door": {
+    "plans": 6,
+    "acc": 0.333
+   },
+   "Window": {
+    "plans": 6,
+    "acc": 0.385
+   },
+   "Space": {
+    "plans": 9,
+    "acc": 0.131
+   },
+   "Bedroom": {
+    "plans": 6,
+    "acc": 0.67
+   }
+  }
+ },
+ "T2_per_model_door_vs_label_n1to4": {
+  "amazon_nova_2_lite_v1": [
+   0.0,
+   0.712,
+   24,
+   219
+  ],
+  "claude_fable_5": [
+   0.5,
+   0.886,
+   24,
+   219
+  ],
+  "claude_opus_45": [
+   0.167,
+   0.845,
+   24,
+   219
+  ],
+  "claude_opus_46": [
+   0.292,
+   0.822,
+   24,
+   219
+  ],
+  "claude_opus_47": [
+   0.375,
+   0.858,
+   24,
+   219
+  ],
+  "claude_opus_48": [
+   0.375,
+   0.831,
+   24,
+   219
+  ],
+  "claude_sonnet_46": [
+   0.208,
+   0.731,
+   24,
+   219
+  ],
+  "cohere_command_a_vision": [
+   0.042,
+   0.584,
+   24,
+   219
+  ],
+  "gemini_31_pro": [
+   0.583,
+   0.877,
+   24,
+   219
+  ],
+  "gemini_35_flash": [
+   0.75,
+   0.881,
+   24,
+   219
+  ],
+  "gemini_3_pro_preview": [
+   0.625,
+   0.872,
+   24,
+   219
+  ],
+  "gemma_4_31b_it": [
+   0.25,
+   0.79,
+   24,
+   219
+  ],
+  "glm_46v": [
+   0.25,
+   0.813,
+   24,
+   219
+  ],
+  "grok_41_fast": [
+   0.125,
+   0.712,
+   24,
+   219
+  ],
+  "grok_43": [
+   0.375,
+   0.68,
+   24,
+   219
+  ],
+  "kimi_k26": [
+   0.333,
+   0.864,
+   24,
+   198
+  ],
+  "minimax_m3": [
+   0.25,
+   0.9,
+   24,
+   219
+  ],
+  "mistral_large_2512": [
+   0.083,
+   0.626,
+   24,
+   219
+  ],
+  "nvidia_nemotron_nano_12b_v2_vl": [
+   0.333,
+   0.719,
+   24,
+   217
+  ],
+  "openai_gpt_4_vision": [
+   0.208,
+   0.826,
+   24,
+   219
+  ],
+  "openai_gpt_52": [
+   0.292,
+   0.84,
+   24,
+   219
+  ],
+  "openai_gpt_53": [
+   0.125,
+   0.836,
+   24,
+   219
+  ],
+  "openai_gpt_54": [
+   0.417,
+   0.813,
+   24,
+   219
+  ],
+  "openai_gpt_55": [
+   0.583,
+   0.854,
+   24,
+   219
+  ],
+  "qwen3_vl_8b_instruct": [
+   0.292,
+   0.804,
+   24,
+   219
+  ],
+  "qwen_35_plus": [
+   0.375,
+   0.817,
+   24,
+   219
+  ],
+  "qwen_37_plus": [
+   0.375,
+   0.877,
+   24,
+   219
+  ],
+  "stepfun_step_37_flash": [
+   0.333,
+   0.808,
+   24,
+   219
+  ]
+ },
+ "T2_models_label_beats_door": "28/28",
+ "T2b_same_plans_few_doors": {
+  "plans": 24,
+  "by_class": {
+   "Door": {
+    "cells": 672,
+    "acc": 0.318
+   },
+   "Window": {
+    "cells": 308,
+    "acc": 0.416
+   },
+   "Space": {
+    "cells": 308,
+    "acc": 0.383
+   },
+   "Bedroom": {
+    "cells": 560,
+    "acc": 0.95
+   },
+   "Toilet": {
+    "cells": 588,
+    "acc": 0.889
+   }
+  }
+ },
+ "T3_signed": {
+  "Door": {
+   "1-4": {
+    "cells": 671,
+    "under": 0.191,
+    "exact": 0.319,
+    "over": 0.49
+   },
+   "5-9": {
+    "cells": 1113,
+    "under": 0.485,
+    "exact": 0.225,
+    "over": 0.29
+   },
+   "10-99": {
+    "cells": 1530,
+    "under": 0.706,
+    "exact": 0.125,
+    "over": 0.169
+   }
+  },
+  "Window": {
+   "1-4": {
+    "cells": 527,
+    "under": 0.194,
+    "exact": 0.383,
+    "over": 0.423
+   },
+   "5-9": {
+    "cells": 1364,
+    "under": 0.529,
+    "exact": 0.187,
+    "over": 0.284
+   },
+   "10-99": {
+    "cells": 1451,
+    "under": 0.81,
+    "exact": 0.072,
+    "over": 0.117
+   }
+  },
+  "Space": {
+   "1-4": {
+    "cells": 419,
+    "under": 0.067,
+    "exact": 0.291,
+    "over": 0.642
+   },
+   "5-9": {
+    "cells": 1392,
+    "under": 0.136,
+    "exact": 0.199,
+    "over": 0.665
+   },
+   "10-99": {
+    "cells": 1531,
+    "under": 0.499,
+    "exact": 0.121,
+    "over": 0.379
+   }
+  },
+  "Bedroom": {
+   "0-0": {
+    "cells": 306,
+    "under": 0.0,
+    "exact": 0.673,
+    "over": 0.327
+   },
+   "1-4": {
+    "cells": 2868,
+    "under": 0.074,
+    "exact": 0.876,
+    "over": 0.051
+   },
+   "5-9": {
+    "cells": 168,
+    "under": 0.327,
+    "exact": 0.625,
+    "over": 0.048
+   }
+  },
+  "Toilet": {
+   "0-0": {
+    "cells": 111,
+    "under": 0.0,
+    "exact": 0.937,
+    "over": 0.063
+   },
+   "1-4": {
+    "cells": 3231,
+    "under": 0.054,
+    "exact": 0.74,
+    "over": 0.206
+   }
+  }
+ },
+ "T3b_linear_fit": {
+  "Door": {
+   "intercept_median": 1.71,
+   "slope_median": 0.7,
+   "without_consensus_wrong_plans": {
+    "dropped": 6,
+    "intercept_median": 1.84,
+    "slope_median": 0.69
+   },
+   "models_intercept_gt_0": 27,
+   "models_slope_lt_1": 28,
+   "crossover_n_from_medians": 5.7
+  },
+  "Window": {
+   "intercept_median": 1.91,
+   "slope_median": 0.54,
+   "without_consensus_wrong_plans": {
+    "dropped": 1,
+    "intercept_median": 1.91,
+    "slope_median": 0.54
+   },
+   "models_intercept_gt_0": 28,
+   "models_slope_lt_1": 28,
+   "crossover_n_from_medians": 4.1
+  },
+  "Space": {
+   "intercept_median": 3.73,
+   "slope_median": 0.67,
+   "without_consensus_wrong_plans": {
+    "dropped": 11,
+    "intercept_median": 4.03,
+    "slope_median": 0.66
+   },
+   "models_intercept_gt_0": 28,
+   "models_slope_lt_1": 27,
+   "crossover_n_from_medians": 11.3
+  }
+ },
+ "T4b_residual_growth_exponent": {
+  "Door": {
+   "models": 28,
+   "beta_p25": 0.14,
+   "beta_median": 0.25,
+   "beta_p75": 0.32
+  },
+  "Window": {
+   "models": 28,
+   "beta_p25": 0.37,
+   "beta_median": 0.48,
+   "beta_p75": 0.68
+  },
+  "Space": {
+   "models": 28,
+   "beta_p25": 0.11,
+   "beta_median": 0.19,
+   "beta_p75": 0.29
+  }
+ },
+ "T4_error_growth_exponent": {
+  "Door": {
+   "models": 28,
+   "beta_p25": 0.3,
+   "beta_median": 0.41,
+   "beta_p75": 0.62
+  },
+  "Window": {
+   "models": 28,
+   "beta_p25": 0.62,
+   "beta_median": 0.8,
+   "beta_p75": 1.01
+  },
+  "Space": {
+   "models": 28,
+   "beta_p25": 0.21,
+   "beta_median": 0.41,
+   "beta_p75": 0.67
+  }
+ },
+ "T5_constant_guess": {
+  "Door": {
+   "constant_guess": 0.117,
+   "mode": [
+    10,
+    14
+   ],
+   "model_median": 0.171,
+   "model_best": 0.433,
+   "models_below_guess": 6
+  },
+  "Window": {
+   "constant_guess": 0.0,
+   "mode": [
+    8,
+    14
+   ],
+   "model_median": 0.142,
+   "model_best": 0.392,
+   "models_below_guess": 0
+  },
+  "Space": {
+   "constant_guess": 0.142,
+   "mode": [
+    5,
+    17
+   ],
+   "model_median": 0.171,
+   "model_best": 0.267,
+   "models_below_guess": 11
+  },
+  "Bedroom": {
+   "constant_guess": 0.275,
+   "mode": [
+    3,
+    33
+   ],
+   "model_median": 0.879,
+   "model_best": 0.933,
+   "models_below_guess": 0
+  },
+  "Toilet": {
+   "constant_guess": 0.492,
+   "mode": [
+    1,
+    59
+   ],
+   "model_median": 0.762,
+   "model_best": 0.842,
+   "models_below_guess": 1
+  }
+ },
+ "T6_plan_vs_model": {
+  "Door": {
+   "var_share_plan": 0.457,
+   "var_share_model": 0.137,
+   "consensus_wrong_plans": 6,
+   "consensus_wrong": [
+    {
+     "plan": "5000_0029",
+     "share": 0.71
+    },
+    {
+     "plan": "6000-0020",
+     "share": 0.54
+    },
+    {
+     "plan": "6000-0021",
+     "share": 0.5
+    },
+    {
+     "plan": "6000-0032",
+     "share": 0.54
+    },
+    {
+     "plan": "6000-0033",
+     "share": 0.61
+    },
+    {
+     "plan": "6000-0039",
+     "share": 0.54
+    }
+   ]
+  },
+  "Window": {
+   "var_share_plan": 0.526,
+   "var_share_model": 0.155,
+   "consensus_wrong_plans": 1,
+   "consensus_wrong": [
+    {
+     "plan": "0000-0003",
+     "share": 0.54
+    }
+   ]
+  },
+  "Space": {
+   "var_share_plan": 0.578,
+   "var_share_model": 0.115,
+   "consensus_wrong_plans": 11,
+   "consensus_wrong": [
+    {
+     "plan": "3000-0004",
+     "share": 0.5
+    },
+    {
+     "plan": "3000-0008",
+     "share": 0.54
+    },
+    {
+     "plan": "4000-0010",
+     "share": 0.5
+    },
+    {
+     "plan": "5000_0004",
+     "share": 0.61
+    },
+    {
+     "plan": "5000_0030",
+     "share": 0.54
+    },
+    {
+     "plan": "6000-0005",
+     "share": 0.54
+    },
+    {
+     "plan": "6000-0011",
+     "share": 0.57
+    },
+    {
+     "plan": "6000-0025",
+     "share": 0.61
+    },
+    {
+     "plan": "6000-0032",
+     "share": 0.57
+    },
+    {
+     "plan": "6000-0035",
+     "share": 0.68
+    },
+    {
+     "plan": "6000-0040",
+     "share": 0.86
+    }
+   ]
+  },
+  "Bedroom": {
+   "var_share_plan": 0.556,
+   "var_share_model": 0.039,
+   "consensus_wrong_plans": 7,
+   "consensus_wrong": [
+    {
+     "plan": "5000_0001",
+     "share": 0.61
+    },
+    {
+     "plan": "5000_0011",
+     "share": 0.5
+    },
+    {
+     "plan": "5000_0012",
+     "share": 0.79
+    },
+    {
+     "plan": "5000_0030",
+     "share": 0.79
+    },
+    {
+     "plan": "5000_0031",
+     "share": 0.5
+    },
+    {
+     "plan": "5000_0033",
+     "share": 0.93
+    },
+    {
+     "plan": "6000-0005",
+     "share": 0.61
+    }
+   ]
+  },
+  "Toilet": {
+   "var_share_plan": 0.277,
+   "var_share_model": 0.11,
+   "consensus_wrong_plans": 10,
+   "consensus_wrong": [
+    {
+     "plan": "3000-0006",
+     "share": 0.75
+    },
+    {
+     "plan": "5000_0002",
+     "share": 0.5
+    },
+    {
+     "plan": "5000_0004",
+     "share": 0.64
+    },
+    {
+     "plan": "5000_0005",
+     "share": 0.5
+    },
+    {
+     "plan": "5000_0006",
+     "share": 0.68
+    },
+    {
+     "plan": "5000_0014",
+     "share": 0.64
+    },
+    {
+     "plan": "5000_0015",
+     "share": 0.59
+    },
+    {
+     "plan": "5000_0019",
+     "share": 0.57
+    },
+    {
+     "plan": "5000_0028",
+     "share": 0.5
+    },
+    {
+     "plan": "6000-0001",
+     "share": 0.75
+    }
+   ]
+  }
+ },
+ "image_megapixels": {
+  "min": 0.22,
+  "median": 1.24,
+  "max": 11.26
+ },
+ "image_long_side_px": {
+  "min": 517,
+  "median": 1285.0,
+  "max": 3840
+ },
+ "T7_pixels": {
+  "Door": {
+   "within_n_bigger_vs_smaller_images": [
+    [
+     "1-4",
+     24,
+     0.342,
+     0.295
+    ],
+    [
+     "5-8",
+     32,
+     0.26,
+     0.197
+    ],
+    [
+     "9-12",
+     38,
+     0.192,
+     0.148
+    ],
+    [
+     "13-99",
+     25,
+     0.069,
+     0.097
+    ]
+   ],
+   "plans_used": 119,
+   "spearman_acc_megapixels": [
+    -0.046,
+    0.6192
+   ],
+   "spearman_acc_n": [
+    -0.49,
+    0.0
+   ],
+   "spearman_acc_megapixels_per_item": [
+    0.251,
+    0.0057
+   ]
+  },
+  "Window": {
+   "within_n_bigger_vs_smaller_images": [
+    [
+     "1-4",
+     19,
+     0.331,
+     0.428
+    ],
+    [
+     "5-8",
+     47,
+     0.212,
+     0.173
+    ],
+    [
+     "9-12",
+     28,
+     0.097,
+     0.084
+    ],
+    [
+     "13-99",
+     26,
+     0.049,
+     0.052
+    ]
+   ],
+   "plans_used": 120,
+   "spearman_acc_megapixels": [
+    -0.326,
+    0.0003
+   ],
+   "spearman_acc_n": [
+    -0.725,
+    0.0
+   ],
+   "spearman_acc_megapixels_per_item": [
+    0.087,
+    0.3442
+   ]
+  },
+  "Space": {
+   "within_n_bigger_vs_smaller_images": [
+    [
+     "1-4",
+     15,
+     0.398,
+     0.196
+    ],
+    [
+     "5-8",
+     40,
+     0.17,
+     0.206
+    ],
+    [
+     "9-12",
+     36,
+     0.205,
+     0.166
+    ],
+    [
+     "13-99",
+     29,
+     0.089,
+     0.079
+    ]
+   ],
+   "plans_used": 120,
+   "spearman_acc_megapixels": [
+    -0.086,
+    0.3511
+   ],
+   "spearman_acc_n": [
+    -0.181,
+    0.0483
+   ],
+   "spearman_acc_megapixels_per_item": [
+    0.001,
+    0.9936
+   ]
+  }
+ },
+ "T8_source_group": {
+  "0000": {
+   "plans": 5,
+   "mp_median": 2.2,
+   "Door": 0.288,
+   "Door_n_median": 10,
+   "Window": 0.115,
+   "Window_n_median": 10,
+   "Space": 0.108,
+   "Space_n_median": 12,
+   "Bedroom": 0.964,
+   "Bedroom_n_median": 3,
+   "Toilet": 0.849,
+   "Toilet_n_median": 2
+  },
+  "2000": {
+   "plans": 15,
+   "mp_median": 0.73,
+   "Door": 0.141,
+   "Door_n_median": 10,
+   "Window": 0.175,
+   "Window_n_median": 6,
+   "Space": 0.149,
+   "Space_n_median": 9,
+   "Bedroom": 0.974,
+   "Bedroom_n_median": 2,
+   "Toilet": 0.88,
+   "Toilet_n_median": 1
+  },
+  "3000": {
+   "plans": 8,
+   "mp_median": 0.79,
+   "Door": 0.185,
+   "Door_n_median": 7.0,
+   "Window": 0.126,
+   "Window_n_median": 8.0,
+   "Space": 0.239,
+   "Space_n_median": 6.5,
+   "Bedroom": 0.919,
+   "Bedroom_n_median": 1.5,
+   "Toilet": 0.847,
+   "Toilet_n_median": 1.0
+  },
+  "4000": {
+   "plans": 17,
+   "mp_median": 8.7,
+   "Door": 0.221,
+   "Door_n_median": 10,
+   "Window": 0.132,
+   "Window_n_median": 10,
+   "Space": 0.225,
+   "Space_n_median": 11,
+   "Bedroom": 0.958,
+   "Bedroom_n_median": 3,
+   "Toilet": 0.908,
+   "Toilet_n_median": 2
+  },
+  "5000": {
+   "plans": 35,
+   "mp_median": 3.14,
+   "Door": 0.154,
+   "Door_n_median": 14,
+   "Window": 0.124,
+   "Window_n_median": 14,
+   "Space": 0.133,
+   "Space_n_median": 17,
+   "Bedroom": 0.569,
+   "Bedroom_n_median": 3,
+   "Toilet": 0.452,
+   "Toilet_n_median": 2
+  },
+  "6000": {
+   "plans": 40,
+   "mp_median": 0.81,
+   "Door": 0.25,
+   "Door_n_median": 4.0,
+   "Window": 0.233,
+   "Window_n_median": 6.0,
+   "Space": 0.195,
+   "Space_n_median": 5.0,
+   "Bedroom": 0.954,
+   "Bedroom_n_median": 1.0,
+   "Toilet": 0.85,
+   "Toilet_n_median": 1.0
+  }
+ },
+ "T9_metric": {
+  "Door": {
+   "1-4": {
+    "cells": 654,
+    "exact": 0.327,
+    "within_1": 0.664,
+    "median_abs_log2": 0.415
+   },
+   "5-8": {
+    "cells": 872,
+    "exact": 0.234,
+    "within_1": 0.597,
+    "median_abs_log2": 0.263
+   },
+   "9-12": {
+    "cells": 1028,
+    "exact": 0.175,
+    "within_1": 0.398,
+    "median_abs_log2": 0.29
+   },
+   "13-99": {
+    "cells": 682,
+    "exact": 0.085,
+    "within_1": 0.211,
+    "median_abs_log2": 0.363
+   }
+  },
+  "Window": {
+   "1-4": {
+    "cells": 509,
+    "exact": 0.397,
+    "within_1": 0.695,
+    "median_abs_log2": 0.415
+   },
+   "5-8": {
+    "cells": 1262,
+    "exact": 0.2,
+    "within_1": 0.481,
+    "median_abs_log2": 0.322
+   },
+   "9-12": {
+    "cells": 756,
+    "exact": 0.094,
+    "within_1": 0.263,
+    "median_abs_log2": 0.459
+   },
+   "13-99": {
+    "cells": 703,
+    "exact": 0.053,
+    "within_1": 0.101,
+    "median_abs_log2": 0.637
+   }
+  },
+  "Space": {
+   "1-4": {
+    "cells": 418,
+    "exact": 0.292,
+    "within_1": 0.531,
+    "median_abs_log2": 0.585
+   },
+   "5-8": {
+    "cells": 1099,
+    "exact": 0.19,
+    "within_1": 0.487,
+    "median_abs_log2": 0.322
+   },
+   "9-12": {
+    "cells": 989,
+    "exact": 0.188,
+    "within_1": 0.506,
+    "median_abs_log2": 0.17
+   },
+   "13-99": {
+    "cells": 791,
+    "exact": 0.086,
+    "within_1": 0.245,
+    "median_abs_log2": 0.263
+   }
+  }
+ }
+}

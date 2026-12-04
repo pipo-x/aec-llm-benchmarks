@@ -1,0 +1,823 @@
+{
+ "benchmarks": {
+  "AECV counting": 600,
+  "AECV QA": 192,
+  "AEC-Bench": 196,
+  "AECBench": 7241,
+  "CEQuest": 164,
+  "IFC-Bench": 1026,
+  "MechVQA": 1185,
+  "ArchSIBench": 3000,
+  "BlueprintSymVL": 200,
+  "DesignQA": 1451,
+  "DrafterBench": 1920,
+  "LLM-BEM-Engineer": 378,
+  "DrawingVQA": 92
+ },
+ "best_of_now": {
+  "AECV counting": 57.3,
+  "AECV QA": 86.5,
+  "AEC-Bench": 71.9,
+  "AECBench": 80.1,
+  "CEQuest": 75.4,
+  "IFC-Bench": 56.0,
+  "MechVQA": 81.8,
+  "ArchSIBench": 77.9,
+  "BlueprintSymVL": 50.5,
+  "DrawingVQA": 64.8
+ },
+ "components": {
+  "TAB": {
+   "what": "table reader: a schedule/code table turned into rows and cells",
+   "fix_low": 0.5,
+   "fix_high": 0.95,
+   "evidence_grade": "A",
+   "evidence": "AECBench Table 3: code-table questions 45->99 with an expert text rewrite (oracle), 45->73 with an automatic table-to-HTML step",
+   "reach": 550,
+   "failures": 248.3,
+   "recovered_low": 124.1,
+   "recovered_high": 235.9,
+   "benchmarks": {
+    "AECV QA": {
+     "families": [
+      "count table rows"
+     ],
+     "reach": 4,
+     "failures": 2.0,
+     "points_low": 0.5,
+     "points_high": 1.0
+    },
+    "AECBench": {
+     "families": [
+      "2-3 code tables",
+      "3-3 design decisions (tables)",
+      "5-1-4 brand compliance (list all deviations)"
+     ],
+     "reach": 533,
+     "failures": 242.7,
+     "points_low": 1.7,
+     "points_high": 3.2
+    },
+    "DrawingVQA": {
+     "families": [
+      "table reading"
+     ],
+     "reach": 13,
+     "failures": 3.6,
+     "points_low": 2.0,
+     "points_high": 3.7
+    }
+   }
+  },
+  "DET": {
+   "what": "symbol detector (CV) that lists each door/window/fixture; the count is computed, not guessed",
+   "fix_low": 0.4,
+   "fix_high": 0.8,
+   "evidence_grade": "A",
+   "evidence": "own unpublished experiment (2026-11-03): YOLO doors+windows F1 0.79-0.83 vs best VLM ~0.36-0.46 lower; PIDQA: detector F1 0.998 + graph -> counting 0.995; TakeoffBench: orchestrated vision system doors/windows 88 vs 69",
+   "reach": 546,
+   "failures": 275.8,
+   "recovered_low": 110.3,
+   "recovered_high": 220.6,
+   "benchmarks": {
+    "AECV counting": {
+     "families": [
+      "Door",
+      "Window"
+     ],
+     "reach": 240,
+     "failures": 141.0,
+     "points_low": 9.4,
+     "points_high": 18.8
+    },
+    "AECV QA": {
+     "families": [
+      "count drawn symbols",
+      "compare drawn symbols"
+     ],
+     "reach": 25,
+     "failures": 10.0,
+     "points_low": 2.1,
+     "points_high": 4.2
+    },
+    "AEC-Bench": {
+     "families": [
+      "note-callout-accuracy"
+     ],
+     "reach": 14,
+     "failures": 8.0,
+     "points_low": 1.6,
+     "points_high": 3.3
+    },
+    "MechVQA": {
+     "families": [
+      "Identification & Counting"
+     ],
+     "reach": 41,
+     "failures": 4.8,
+     "points_low": 0.2,
+     "points_high": 0.3
+    },
+    "BlueprintSymVL": {
+     "families": [
+      "count one symbol (one example given)"
+     ],
+     "reach": 200,
+     "failures": 99.0,
+     "points_low": 19.8,
+     "points_high": 39.6
+    },
+    "DrawingVQA": {
+     "families": [
+      "element identification",
+      "quantity takeoff"
+     ],
+     "reach": 26,
+     "failures": 13.0,
+     "points_low": 5.7,
+     "points_high": 11.3
+    }
+   }
+  },
+  "TXT": {
+   "what": "text reader: PDF text layer or OCR, with positions",
+   "fix_low": 0.3,
+   "fix_high": 0.7,
+   "evidence_grade": "A",
+   "evidence": "AEC-Bench: parsed layout text +32.2 on detail review, text-catchable callouts 100% vs visual 5%",
+   "reach": 177,
+   "failures": 30.6,
+   "recovered_low": 9.2,
+   "recovered_high": 21.4,
+   "benchmarks": {
+    "AECV QA": {
+     "families": [
+      "lookup in printed text",
+      "list every printed item"
+     ],
+     "reach": 61,
+     "failures": 2.0,
+     "points_low": 0.3,
+     "points_high": 0.7
+    },
+    "AEC-Bench": {
+     "families": [
+      "detail-technical-review"
+     ],
+     "reach": 14,
+     "failures": 2.0,
+     "points_low": 0.3,
+     "points_high": 0.7
+    },
+    "AECBench": {
+     "families": [
+      "5-1-5 information extraction"
+     ],
+     "reach": 90,
+     "failures": 24.1,
+     "points_low": 0.1,
+     "points_high": 0.2
+    },
+    "DrawingVQA": {
+     "families": [
+      "drawing language"
+     ],
+     "reach": 12,
+     "failures": 2.5,
+     "points_low": 0.8,
+     "points_high": 1.9
+    }
+   }
+  },
+  "SET": {
+   "what": "sheet and reference graph: sheet index, callouts -> target sheets/details, spec sections",
+   "fix_low": 0.2,
+   "fix_high": 0.6,
+   "evidence_grade": "A",
+   "evidence": "AEC-Bench H+ (parse + reference links): navigation +18.75, spec-drawing sync +20.8; cross-reference tasks ~0 (-2.4, -0.5)",
+   "reach": 106,
+   "failures": 17.1,
+   "recovered_low": 3.4,
+   "recovered_high": 10.3,
+   "benchmarks": {
+    "AEC-Bench": {
+     "families": [
+      "cross-reference-resolution",
+      "cross-reference-tracing",
+      "spec-drawing-sync",
+      "detail-title-accuracy"
+     ],
+     "reach": 106,
+     "failures": 17.1,
+     "points_low": 1.7,
+     "points_high": 5.2
+    }
+   }
+  },
+  "ROOM": {
+   "what": "room graph: rooms (name, polygon, area), doors/openings, adjacency, as a queryable graph",
+   "fix_low": 0.3,
+   "fix_high": 0.7,
+   "evidence_grade": "B",
+   "evidence": "PIDQA: spatial connections 0.975 once a graph holds them; ArchSIBench topological depth 64 (model) vs 93 (human); DrawingVQA: raw vector text without structure did not help ('disjointed lists')",
+   "reach": 954,
+   "failures": 264.1,
+   "recovered_low": 79.2,
+   "recovered_high": 184.9,
+   "benchmarks": {
+    "AECV counting": {
+     "families": [
+      "Space"
+     ],
+     "reach": 120,
+     "failures": 88.0,
+     "points_low": 4.4,
+     "points_high": 10.3
+    },
+    "AECV QA": {
+     "families": [
+      "compare by layout",
+      "relation by layout",
+      "count by layout",
+      "relation via printed text"
+     ],
+     "reach": 34,
+     "failures": 8.0,
+     "points_low": 1.2,
+     "points_high": 2.9
+    },
+    "ArchSIBench": {
+     "families": [
+      "Relative_Position",
+      "Room_to_Room",
+      "Route_Planning",
+      "Optimizing_Spatial_Use",
+      "Topological_Depth"
+     ],
+     "reach": 800,
+     "failures": 168.2,
+     "points_low": 1.7,
+     "points_high": 3.9
+    }
+   }
+  },
+  "MEAS": {
+   "what": "scale and measurement tool: scale bar/notes, dimension strings, lengths and areas from geometry",
+   "fix_low": 0.3,
+   "fix_high": 0.65,
+   "evidence_grade": "B",
+   "evidence": "TakeoffBench (vendor paper): orchestrated system vs best general agent on measured trades, framing 82 vs 54, drywall 85 vs 56, concrete 72 vs 54",
+   "reach": 1841,
+   "failures": 445.0,
+   "recovered_low": 133.5,
+   "recovered_high": 289.2,
+   "benchmarks": {
+    "MechVQA": {
+     "families": [
+      "Dimension & Annotation"
+     ],
+     "reach": 445,
+     "failures": 54.6,
+     "points_low": 1.4,
+     "points_high": 3.0
+    },
+    "ArchSIBench": {
+     "families": [
+      "Relative_Size",
+      "Relative_Distance",
+      "Absolute_Distance",
+      "Spatial_Scale"
+     ],
+     "reach": 1250,
+     "failures": 382.0,
+     "points_low": 3.8,
+     "points_high": 8.3
+    },
+    "DesignQA": {
+     "families": [
+      "rule compliance: dimension"
+     ],
+     "reach": 120,
+     "failures": 0.0,
+     "points_low": 0.0,
+     "points_high": 0.0
+    },
+    "DrawingVQA": {
+     "families": [
+      "dimensions & relationships"
+     ],
+     "reach": 26,
+     "failures": 8.4,
+     "points_low": 2.7,
+     "points_high": 5.9
+    }
+   }
+  },
+  "DEF": {
+   "what": "definition resolver: counting rules + multilingual label glossary (makuuhuone = bedroom, PH = washroom)",
+   "fix_low": 0.3,
+   "fix_high": 0.8,
+   "evidence_grade": "B",
+   "evidence": "PIDQA: schema + examples 0.127 -> 0.995 (all of it mapping words to the data's terms); the AECV key audit in hypotheses/: 10 of 17 disputed cells were definitions",
+   "reach": 240,
+   "failures": 27.0,
+   "recovered_low": 8.1,
+   "recovered_high": 21.6,
+   "benchmarks": {
+    "AECV counting": {
+     "families": [
+      "Bedroom",
+      "Toilet"
+     ],
+     "reach": 240,
+     "failures": 27.0,
+     "points_low": 1.4,
+     "points_high": 3.6
+    }
+   }
+  },
+  "REG": {
+   "what": "sheet-region detector: where the title block, legend, notes, schedules are",
+   "fix_low": 0.3,
+   "fix_high": 0.7,
+   "evidence_grade": "B",
+   "evidence": "a fine-tuned sheet-region detector exists (DocLayout-YOLO); no published ablation on 'where' questions",
+   "reach": 14,
+   "failures": 3.0,
+   "recovered_low": 0.9,
+   "recovered_high": 2.1,
+   "benchmarks": {
+    "AECV QA": {
+     "families": [
+      "where on the sheet"
+     ],
+     "reach": 14,
+     "failures": 3.0,
+     "points_low": 0.5,
+     "points_high": 1.1
+    }
+   }
+  },
+  "CALC": {
+   "what": "calculator / code sandbox for arithmetic and units",
+   "fix_low": 0.2,
+   "fix_high": 0.5,
+   "evidence_grade": "B",
+   "evidence": "IFC-Bench: iterative code +61 points on computation vs one-shot; AECBench: calc tasks fail on multi-step computation",
+   "reach": 775,
+   "failures": 162.1,
+   "recovered_low": 32.4,
+   "recovered_high": 81.1,
+   "benchmarks": {
+    "AECBench": {
+     "families": [
+      "4-1 calc architecture",
+      "4-3 calc construction",
+      "4-4 calc economics"
+     ],
+     "reach": 552,
+     "failures": 126.8,
+     "points_low": 0.4,
+     "points_high": 0.9
+    },
+    "MechVQA": {
+     "families": [
+      "Geometric Calculation"
+     ],
+     "reach": 207,
+     "failures": 35.3,
+     "points_low": 0.6,
+     "points_high": 1.5
+    },
+    "DesignQA": {
+     "families": [
+      "functional performance"
+     ],
+     "reach": 16,
+     "failures": 0.0,
+     "points_low": 0.0,
+     "points_high": 0.0
+    }
+   }
+  },
+  "BIM": {
+   "what": "IFC/BIM query layer: flattened properties and materials, list-completeness check",
+   "fix_low": 0.2,
+   "fix_high": 0.5,
+   "evidence_grade": "C",
+   "evidence": "IFC-Bench authors' failure analysis: nested materials (42%) and exhaustive lists; no ablation",
+   "reach": 832,
+   "failures": 369.5,
+   "recovered_low": 73.9,
+   "recovered_high": 184.7,
+   "benchmarks": {
+    "IFC-Bench": {
+     "families": [
+      "direct retrieval",
+      "aggregation",
+      "geometry"
+     ],
+     "reach": 832,
+     "failures": 369.5,
+     "points_low": 7.2,
+     "points_high": 18.0
+    }
+   }
+  },
+  "CODE": {
+   "what": "code and standards retrieval (RAG over clauses)",
+   "fix_low": 0.15,
+   "fix_high": 0.4,
+   "evidence_grade": "C",
+   "evidence": "no AEC retrieval ablation read; AECBench says its creation failures are 'an application deficit', not missing knowledge",
+   "reach": 6492,
+   "failures": 992.7,
+   "recovered_low": 148.9,
+   "recovered_high": 397.1,
+   "benchmarks": {
+    "AECV QA": {
+     "families": [
+      "knowledge judgement"
+     ],
+     "reach": 2,
+     "failures": 1.0,
+     "points_low": 0.1,
+     "points_high": 0.2
+    },
+    "AECBench": {
+     "families": [
+      "1-1 code memorization",
+      "1-3 abbreviations",
+      "2-1 code clause interpretation",
+      "2-2 design knowledge QA",
+      "3-1 design decisions",
+      "5-1-3 compliance review",
+      "5-3-1 design scheme recommendation",
+      "5-3-2 report generation",
+      "5-3-3 tender verification"
+     ],
+     "reach": 5098,
+     "failures": 948.7,
+     "points_low": 2.0,
+     "points_high": 5.2
+    },
+    "CEQuest": {
+     "families": [
+      "all (MC + true/false)"
+     ],
+     "reach": 164,
+     "failures": 40.4,
+     "points_low": 3.7,
+     "points_high": 9.9
+    },
+    "DesignQA": {
+     "families": [
+      "rule retrieval",
+      "rule compilation"
+     ],
+     "reach": 1222,
+     "failures": 0.0,
+     "points_low": 0.0,
+     "points_high": 0.0
+    },
+    "DrawingVQA": {
+     "families": [
+      "compliance"
+     ],
+     "reach": 6,
+     "failures": 2.6,
+     "points_low": 0.4,
+     "points_high": 1.1
+    }
+   }
+  },
+  "FT": {
+   "what": "fine-tuning a vision model on drawings (spatial, localisation, judgement)",
+   "fix_low": 0.2,
+   "fix_high": 0.5,
+   "evidence_grade": "B",
+   "evidence": "MechVQA: 4B fine-tune beats the best general model, item localisation 82 vs 64, assembly 84 vs 62; but in the same unpublished experiment VLM SFT/GRPO stayed far below a detector for finding doors/windows",
+   "reach": 1039,
+   "failures": 252.4,
+   "recovered_low": 50.5,
+   "recovered_high": 126.2,
+   "benchmarks": {
+    "AECBench": {
+     "families": [
+      "5-2-1 architecture evaluation",
+      "5-2-2 structural evaluation"
+     ],
+     "reach": 90,
+     "failures": 39.9,
+     "points_low": 0.1,
+     "points_high": 0.3
+    },
+    "MechVQA": {
+     "families": [
+      "Anomaly Detection",
+      "Item Localization",
+      "Consistency Judgment",
+      "Projection & Multi-view",
+      "Structure Understanding",
+      "Assembly Relationship"
+     ],
+     "reach": 449,
+     "failures": 119.5,
+     "points_low": 2.0,
+     "points_high": 5.0
+    },
+    "ArchSIBench": {
+     "families": [
+      "Drawing_to_Real_Scene",
+      "Composition_Completion",
+      "Same_Dimensional",
+      "Different_Dimensional"
+     ],
+     "reach": 500,
+     "failures": 92.9,
+     "points_low": 0.6,
+     "points_high": 1.5
+    }
+   }
+  },
+  "ZOOM": {
+   "what": "crop/zoom search over the sheet",
+   "fix_low": 0.05,
+   "fix_high": 0.4,
+   "evidence_grade": "B",
+   "evidence": "ZoomEye: single small object +12 to +28, counting +0.5 to +2.6; DrawingVQA: 25x fewer pixels costs only ~5 points",
+   "reach": 102,
+   "failures": 2.2,
+   "recovered_low": 0.1,
+   "recovered_high": 0.9,
+   "benchmarks": {
+    "DesignQA": {
+     "families": [
+      "rule presence / definition"
+     ],
+     "reach": 93,
+     "failures": 0.0,
+     "points_low": 0.0,
+     "points_high": 0.0
+    },
+    "DrawingVQA": {
+     "families": [
+      "general / semantic"
+     ],
+     "reach": 9,
+     "failures": 2.2,
+     "points_low": 0.1,
+     "points_high": 1.0
+    }
+   }
+  },
+  "GUARD": {
+   "what": "precision guard: verify each claimed item / finding, calibrated abstention",
+   "fix_low": 0.1,
+   "fix_high": 0.3,
+   "evidence_grade": "C",
+   "evidence": "no direct ablation; motivated by BlueprintSymVL (precision < recall) and AEC-Bench submittal over-generation",
+   "reach": 230,
+   "failures": 109.6,
+   "recovered_low": 11.0,
+   "recovered_high": 32.9,
+   "benchmarks": {
+    "AEC-Bench": {
+     "families": [
+      "submittal-review"
+     ],
+     "reach": 36,
+     "failures": 27.7,
+     "points_low": 1.4,
+     "points_high": 4.2
+    },
+    "IFC-Bench": {
+     "families": [
+      "missing information"
+     ],
+     "reach": 194,
+     "failures": 81.9,
+     "points_low": 0.8,
+     "points_high": 2.4
+    }
+   }
+  }
+ },
+ "stack": {
+  "AECV counting": {
+   "best_of_now": 57.3,
+   "scored_questions": 600,
+   "with_all_low": 80.7,
+   "with_all_high": 97.9,
+   "main_components": [
+    [
+     "DET",
+     9.4,
+     18.8
+    ],
+    [
+     "ROOM",
+     4.4,
+     10.3
+    ],
+    [
+     "DEF",
+     1.3,
+     3.6
+    ]
+   ]
+  },
+  "AECV QA": {
+   "best_of_now": 86.5,
+   "scored_questions": 192,
+   "with_all_low": 91.5,
+   "with_all_high": 96.9,
+   "main_components": [
+    [
+     "DET",
+     2.1,
+     4.2
+    ],
+    [
+     "ROOM",
+     1.2,
+     2.9
+    ],
+    [
+     "REG",
+     0.5,
+     1.1
+    ]
+   ]
+  },
+  "AEC-Bench": {
+   "best_of_now": 71.9,
+   "scored_questions": 196,
+   "with_all_low": 79.7,
+   "with_all_high": 90.4,
+   "main_components": [
+    [
+     "SET",
+     1.7,
+     5.2
+    ],
+    [
+     "GUARD",
+     1.4,
+     4.2
+    ],
+    [
+     "DET",
+     1.6,
+     3.3
+    ]
+   ]
+  },
+  "AECBench": {
+   "best_of_now": 80.1,
+   "scored_questions": 7241,
+   "with_all_low": 85.0,
+   "with_all_high": 91.0,
+   "main_components": [
+    [
+     "CODE",
+     2.0,
+     5.2
+    ],
+    [
+     "TAB",
+     1.7,
+     3.2
+    ],
+    [
+     "CALC",
+     0.4,
+     0.9
+    ]
+   ]
+  },
+  "CEQuest": {
+   "best_of_now": 75.4,
+   "scored_questions": 164,
+   "with_all_low": 83.3,
+   "with_all_high": 92.6,
+   "main_components": [
+    [
+     "CODE",
+     3.7,
+     9.9
+    ]
+   ]
+  },
+  "IFC-Bench": {
+   "best_of_now": 56.0,
+   "scored_questions": 1026,
+   "with_all_low": 69.0,
+   "with_all_high": 84.0,
+   "main_components": [
+    [
+     "BIM",
+     7.2,
+     18.0
+    ],
+    [
+     "GUARD",
+     0.8,
+     2.4
+    ]
+   ]
+  },
+  "MechVQA": {
+   "best_of_now": 81.8,
+   "scored_questions": 1185,
+   "with_all_low": 87.9,
+   "with_all_high": 94.6,
+   "main_components": [
+    [
+     "FT",
+     2.0,
+     5.0
+    ],
+    [
+     "MEAS",
+     1.4,
+     3.0
+    ],
+    [
+     "CALC",
+     0.6,
+     1.5
+    ]
+   ]
+  },
+  "ArchSIBench": {
+   "best_of_now": 77.9,
+   "scored_questions": 3000,
+   "with_all_low": 85.5,
+   "with_all_high": 93.4,
+   "main_components": [
+    [
+     "MEAS",
+     3.8,
+     8.3
+    ],
+    [
+     "ROOM",
+     1.7,
+     3.9
+    ],
+    [
+     "FT",
+     0.6,
+     1.5
+    ]
+   ]
+  },
+  "BlueprintSymVL": {
+   "best_of_now": 50.5,
+   "scored_questions": 200,
+   "with_all_low": 73.3,
+   "with_all_high": 93.1,
+   "main_components": [
+    [
+     "DET",
+     19.8,
+     39.6
+    ]
+   ]
+  },
+  "DrawingVQA": {
+   "best_of_now": 64.8,
+   "scored_questions": 92,
+   "with_all_low": 79.0,
+   "with_all_high": 93.2,
+   "main_components": [
+    [
+     "DET",
+     5.7,
+     11.3
+    ],
+    [
+     "MEAS",
+     2.7,
+     5.9
+    ],
+    [
+     "TAB",
+     1.9,
+     3.7
+    ]
+   ]
+  }
+ },
+ "evidence": {
+  "symbol": 645,
+  "geometry": 3681,
+  "text": 4496,
+  "table": 588,
+  "knowledge": 7042,
+  "text+symbol": 75,
+  "structured": 1026,
+  "(DrawingVQA mixed)": 92
+ }
+}

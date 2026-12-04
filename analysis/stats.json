@@ -1,0 +1,844 @@
+{
+ "benchmarks": {
+  "AEC-Bench": {
+   "questions": 196,
+   "given": "PDF sets + specs",
+   "setup": "agent",
+   "languages": {
+    "en": 196
+   },
+   "tasks": 9,
+   "answer_types": {
+    "structured (JSON)": 196
+   },
+   "auto_gradable_share": 1.0,
+   "length": {
+    "en words": {
+     "median": 236.0,
+     "p90": 533,
+     "max": 604
+    }
+   },
+   "instruction_share": 0.0,
+   "format_rule_share": 1.0,
+   "options": {
+    "questions": 0,
+    "mean_options": null,
+    "chance": null
+   },
+   "answer_letters": {},
+   "top_letter_share": null,
+   "multi_letter_answers": 0,
+   "distinct_skeleton_share": 0.52,
+   "commonest_skeleton": {
+    "count": 50
+   },
+   "duplicates": 0,
+   "conflicting_duplicates": 0,
+   "repeats_by_task": {},
+   "answer_letter_beyond_options": 0,
+   "with_inputs": 196
+  },
+  "AECBench": {
+   "questions": 7241,
+   "given": "text",
+   "setup": "LLM",
+   "languages": {
+    "zh": 7241
+   },
+   "tasks": 23,
+   "answer_types": {
+    "option letter": 6361,
+    "short text": 254,
+    "long text": 311,
+    "number": 90,
+    "structured (JSON)": 225
+   },
+   "auto_gradable_share": 0.922,
+   "length": {
+    "zh chars": {
+     "median": 77,
+     "p90": 186,
+     "max": 17202
+    }
+   },
+   "instruction_share": 1.0,
+   "format_rule_share": 0.981,
+   "options": {
+    "questions": 6361,
+    "mean_options": 4,
+    "chance": 0.25
+   },
+   "answer_letters": {
+    "A": 1607,
+    "B": 1731,
+    "C": 1682,
+    "D": 1341
+   },
+   "top_letter_share": 0.272,
+   "multi_letter_answers": 0,
+   "distinct_skeleton_share": 0.637,
+   "commonest_skeleton": {
+    "count": 30
+   },
+   "duplicates": 2546,
+   "conflicting_duplicates": 5,
+   "repeats_by_task": {
+    "code clause interpretation": 1638,
+    "design decision making": 346,
+    "calculation in architectural design": 212,
+    "general design knowledge QA": 167,
+    "calculation in engineering economics": 61,
+    "calculation in MEP design": 59,
+    "brand compliance verification": 29,
+    "calculation in construction": 26,
+    "building type classification": 6,
+    "text error correction": 1,
+    "tender information verification": 1
+   },
+   "answer_letter_beyond_options": 0,
+   "with_inputs": 0
+  },
+  "AECV-Bench": {
+   "questions": 312,
+   "given": "drawing image",
+   "setup": "LLM",
+   "languages": {
+    "en": 312
+   },
+   "tasks": 125,
+   "answer_types": {
+    "structured (JSON)": 120,
+    "number": 47,
+    "short text": 139,
+    "long text": 5,
+    "yes / no": 1
+   },
+   "auto_gradable_share": 0.538,
+   "length": {
+    "en words": {
+     "median": 12.0,
+     "p90": 13,
+     "max": 23
+    }
+   },
+   "instruction_share": 0.385,
+   "format_rule_share": 0.385,
+   "options": {
+    "questions": 0,
+    "mean_options": null,
+    "chance": null
+   },
+   "answer_letters": {},
+   "top_letter_share": null,
+   "multi_letter_answers": 0,
+   "distinct_skeleton_share": 0.551,
+   "commonest_skeleton": {
+    "count": 120
+   },
+   "duplicates": 0,
+   "conflicting_duplicates": 0,
+   "repeats_by_task": {},
+   "answer_letter_beyond_options": 0,
+   "with_inputs": 312
+  },
+  "ArchSIBench": {
+   "questions": 3000,
+   "given": "drawing / render image",
+   "setup": "LLM",
+   "languages": {
+    "en": 3000
+   },
+   "tasks": 17,
+   "answer_types": {
+    "option letter": 3000
+   },
+   "auto_gradable_share": 1.0,
+   "length": {
+    "en words": {
+     "median": 24.0,
+     "p90": 30,
+     "max": 111
+    }
+   },
+   "instruction_share": 0.0,
+   "format_rule_share": 0.0,
+   "options": {
+    "questions": 3000,
+    "mean_options": 3.87,
+    "chance": 0.265
+   },
+   "answer_letters": {
+    "A": 840,
+    "B": 828,
+    "C": 681,
+    "D": 651
+   },
+   "top_letter_share": 0.28,
+   "multi_letter_answers": 0,
+   "distinct_skeleton_share": 0.172,
+   "commonest_skeleton": {
+    "count": 200
+   },
+   "duplicates": 0,
+   "conflicting_duplicates": 0,
+   "repeats_by_task": {},
+   "answer_letter_beyond_options": 0,
+   "with_inputs": 2750
+  },
+  "CEQuest": {
+   "questions": 164,
+   "given": "text",
+   "setup": "LLM",
+   "languages": {
+    "en": 164
+   },
+   "tasks": 2,
+   "answer_types": {
+    "option letter": 101,
+    "yes / no": 63
+   },
+   "auto_gradable_share": 1.0,
+   "length": {
+    "en words": {
+     "median": 13.0,
+     "p90": 20,
+     "max": 67
+    }
+   },
+   "instruction_share": 0.0,
+   "format_rule_share": 0.0,
+   "options": {
+    "questions": 101,
+    "mean_options": 3,
+    "chance": 0.333
+   },
+   "answer_letters": {
+    "A": 17,
+    "B": 27,
+    "C": 27,
+    "D": 23,
+    "E": 7
+   },
+   "top_letter_share": 0.267,
+   "multi_letter_answers": 0,
+   "distinct_skeleton_share": 1.0,
+   "commonest_skeleton": {
+    "count": 1
+   },
+   "duplicates": 0,
+   "conflicting_duplicates": 0,
+   "repeats_by_task": {},
+   "answer_letter_beyond_options": 30,
+   "with_inputs": 0
+  },
+  "DesignQA": {
+   "questions": 1451,
+   "given": "rules PDF + CAD image",
+   "setup": "LLM",
+   "languages": {
+    "en": 1451
+   },
+   "tasks": 7,
+   "answer_types": {
+    "long text": 1036,
+    "short text": 217,
+    "yes / no": 198
+   },
+   "auto_gradable_share": 0.136,
+   "length": {
+    "en words": {
+     "median": 37,
+     "p90": 135,
+     "max": 209
+    }
+   },
+   "instruction_share": 0.0,
+   "format_rule_share": 0.864,
+   "options": {
+    "questions": 0,
+    "mean_options": null,
+    "chance": null
+   },
+   "answer_letters": {},
+   "top_letter_share": null,
+   "multi_letter_answers": 0,
+   "distinct_skeleton_share": 0.08,
+   "commonest_skeleton": {
+    "count": 230
+   },
+   "duplicates": 0,
+   "conflicting_duplicates": 0,
+   "repeats_by_task": {},
+   "answer_letter_beyond_options": 0,
+   "with_inputs": 229
+  },
+  "DrafterBench": {
+   "questions": 1920,
+   "given": "text (PDF edit as code)",
+   "setup": "agent (tool calls)",
+   "languages": {
+    "en": 1920
+   },
+   "tasks": 12,
+   "answer_types": {
+    "code": 1920
+   },
+   "auto_gradable_share": 0.0,
+   "length": {
+    "en words": {
+     "median": 69.0,
+     "p90": 146,
+     "max": 420
+    }
+   },
+   "instruction_share": 0.0,
+   "format_rule_share": 0.0,
+   "options": {
+    "questions": 0,
+    "mean_options": null,
+    "chance": null
+   },
+   "answer_letters": {},
+   "top_letter_share": null,
+   "multi_letter_answers": 0,
+   "distinct_skeleton_share": 0.99,
+   "commonest_skeleton": {
+    "count": 5
+   },
+   "duplicates": 1,
+   "conflicting_duplicates": 0,
+   "repeats_by_task": {
+    "add_vector": 1
+   },
+   "answer_letter_beyond_options": 0,
+   "with_inputs": 0
+  },
+  "DrawingVQA": {
+   "questions": 92,
+   "given": "drawing image (private)",
+   "setup": "LLM",
+   "languages": {
+    "en": 92
+   },
+   "tasks": 4,
+   "answer_types": {
+    "number": 2,
+    "option letter": 90
+   },
+   "auto_gradable_share": 1.0,
+   "length": {
+    "en words": {
+     "median": 12.0,
+     "p90": 21,
+     "max": 44
+    }
+   },
+   "instruction_share": 0.0,
+   "format_rule_share": 0.0,
+   "options": {
+    "questions": 90,
+    "mean_options": 3.73,
+    "chance": 0.287
+   },
+   "answer_letters": {
+    "A": 25,
+    "B": 20,
+    "C": 27,
+    "D": 15,
+    "E": 3
+   },
+   "top_letter_share": 0.3,
+   "multi_letter_answers": 0,
+   "distinct_skeleton_share": 0.957,
+   "commonest_skeleton": {
+    "count": 3
+   },
+   "duplicates": 0,
+   "conflicting_duplicates": 0,
+   "repeats_by_task": {},
+   "answer_letter_beyond_options": 0,
+   "with_inputs": 0
+  },
+  "IFC-Bench": {
+   "questions": 1026,
+   "given": "IFC model",
+   "setup": "LLM or agent",
+   "languages": {
+    "en": 1026
+   },
+   "tasks": 4,
+   "answer_types": {
+    "long text": 795,
+    "short text": 231
+   },
+   "auto_gradable_share": 0.0,
+   "length": {
+    "en words": {
+     "median": 11.0,
+     "p90": 20,
+     "max": 37
+    }
+   },
+   "instruction_share": 0.0,
+   "format_rule_share": 0.0,
+   "options": {
+    "questions": 0,
+    "mean_options": null,
+    "chance": null
+   },
+   "answer_letters": {},
+   "top_letter_share": null,
+   "multi_letter_answers": 0,
+   "distinct_skeleton_share": 0.812,
+   "commonest_skeleton": {
+    "count": 23
+   },
+   "duplicates": 0,
+   "conflicting_duplicates": 0,
+   "repeats_by_task": {},
+   "answer_letter_beyond_options": 0,
+   "with_inputs": 1026
+  },
+  "LLM-BEM-Engineer": {
+   "questions": 378,
+   "given": "text",
+   "setup": "LLM",
+   "languages": {
+    "en": 378
+   },
+   "tasks": 2,
+   "answer_types": {
+    "none": 378
+   },
+   "auto_gradable_share": 0.0,
+   "length": {
+    "en words": {
+     "median": 39.0,
+     "p90": 1124,
+     "max": 1376
+    }
+   },
+   "instruction_share": 0.0,
+   "format_rule_share": 0.0,
+   "options": {
+    "questions": 0,
+    "mean_options": null,
+    "chance": null
+   },
+   "answer_letters": {},
+   "top_letter_share": null,
+   "multi_letter_answers": 0,
+   "distinct_skeleton_share": 0.894,
+   "commonest_skeleton": {
+    "count": 2
+   },
+   "duplicates": 0,
+   "conflicting_duplicates": 0,
+   "repeats_by_task": {},
+   "answer_letter_beyond_options": 0,
+   "with_inputs": 0
+  },
+  "MechVQA": {
+   "questions": 1185,
+   "given": "mechanical drawing image",
+   "setup": "LLM",
+   "languages": {
+    "zh": 850,
+    "en": 335
+   },
+   "tasks": 11,
+   "answer_types": {
+    "long text": 1020,
+    "short text": 140,
+    "number": 25
+   },
+   "auto_gradable_share": 0.021,
+   "length": {
+    "zh chars": {
+     "median": 26.0,
+     "p90": 46,
+     "max": 89
+    },
+    "en words": {
+     "median": 16,
+     "p90": 29,
+     "max": 51
+    }
+   },
+   "instruction_share": 0.0,
+   "format_rule_share": 0.0,
+   "options": {
+    "questions": 0,
+    "mean_options": null,
+    "chance": null
+   },
+   "answer_letters": {},
+   "top_letter_share": null,
+   "multi_letter_answers": 0,
+   "distinct_skeleton_share": 0.884,
+   "commonest_skeleton": {
+    "count": 11
+   },
+   "duplicates": 9,
+   "conflicting_duplicates": 6,
+   "repeats_by_task": {
+    "Judging/Anomaly Detection": 6,
+    "Recognition/Dimension & Annotation": 3
+   },
+   "answer_letter_beyond_options": 0,
+   "with_inputs": 1185
+  }
+ },
+ "capability_by_benchmark": {
+  "AEC-Bench": {
+   "cross-reference": 146,
+   "check (rules, errors)": 50
+  },
+  "AECBench": {
+   "knowledge": 4503,
+   "design judgement": 1312,
+   "calculate": 670,
+   "generate / edit": 225,
+   "check (rules, errors)": 351,
+   "read text": 90,
+   "cross-reference": 90
+  },
+  "AECV-Bench": {
+   "find / count elements": 151,
+   "read text": 76,
+   "spatial": 85
+  },
+  "ArchSIBench": {
+   "spatial": 2500,
+   "design judgement": 500
+  },
+  "CEQuest": {
+   "knowledge": 153,
+   "calculate": 11
+  },
+  "DesignQA": {
+   "read text": 1222,
+   "find / count elements": 93,
+   "check (rules, errors)": 136
+  },
+  "DrafterBench": {
+   "generate / edit": 1920
+  },
+  "DrawingVQA": {
+   "find / count elements": 38,
+   "read text": 11,
+   "interpret": 8,
+   "calculate": 12,
+   "spatial": 16,
+   "check (rules, errors)": 7
+  },
+  "IFC-Bench": {
+   "query a BIM model": 1026
+  },
+  "LLM-BEM-Engineer": {
+   "generate / edit": 378
+  },
+  "MechVQA": {
+   "interpret": 51,
+   "read text": 488,
+   "find / count elements": 154,
+   "calculate": 207,
+   "spatial": 33,
+   "check (rules, errors)": 252
+  }
+ },
+ "drawing_focus": {
+  "AEC-Bench": {
+   "english_questions": 196,
+   "names_an_element": 123,
+   "asks_to_count": 86,
+   "asks_where": 132,
+   "gives_a_location_hint": 90,
+   "answer_is_a_box": 0,
+   "find_count_capability": 0
+  },
+  "AECV-Bench": {
+   "english_questions": 312,
+   "names_an_element": 180,
+   "asks_to_count": 162,
+   "asks_where": 21,
+   "gives_a_location_hint": 27,
+   "answer_is_a_box": 0,
+   "find_count_capability": 151
+  },
+  "ArchSIBench": {
+   "english_questions": 3000,
+   "names_an_element": 532,
+   "asks_to_count": 100,
+   "asks_where": 582,
+   "gives_a_location_hint": 140,
+   "answer_is_a_box": 0,
+   "find_count_capability": 0
+  },
+  "DesignQA": {
+   "english_questions": 1451,
+   "names_an_element": 6,
+   "asks_to_count": 0,
+   "asks_where": 5,
+   "gives_a_location_hint": 0,
+   "answer_is_a_box": 0,
+   "find_count_capability": 93
+  },
+  "DrawingVQA": {
+   "english_questions": 92,
+   "names_an_element": 25,
+   "asks_to_count": 24,
+   "asks_where": 2,
+   "gives_a_location_hint": 10,
+   "answer_is_a_box": 0,
+   "find_count_capability": 38
+  },
+  "MechVQA": {
+   "english_questions": 335,
+   "names_an_element": 16,
+   "asks_to_count": 27,
+   "asks_where": 39,
+   "gives_a_location_hint": 20,
+   "answer_is_a_box": 0,
+   "find_count_capability": 154
+  }
+ },
+ "trades": {
+  "AEC-Bench": {
+   "architectural": 121,
+   "structural": 79,
+   "mechanical / HVAC": 49,
+   "electrical": 20,
+   "plumbing / hydraulic": 7,
+   "fire": 9,
+   "site / civil / landscape": 13,
+   "english_questions": 196
+  },
+  "AECV-Bench": {
+   "architectural": 223,
+   "structural": 12,
+   "mechanical / HVAC": 2,
+   "electrical": 1,
+   "plumbing / hydraulic": 0,
+   "fire": 1,
+   "site / civil / landscape": 7,
+   "english_questions": 312
+  },
+  "ArchSIBench": {
+   "architectural": 1777,
+   "structural": 51,
+   "mechanical / HVAC": 2,
+   "electrical": 12,
+   "plumbing / hydraulic": 0,
+   "fire": 0,
+   "site / civil / landscape": 5,
+   "english_questions": 3000
+  },
+  "DesignQA": {
+   "architectural": 0,
+   "structural": 36,
+   "mechanical / HVAC": 2,
+   "electrical": 1,
+   "plumbing / hydraulic": 0,
+   "fire": 0,
+   "site / civil / landscape": 0,
+   "english_questions": 1451
+  },
+  "DrawingVQA": {
+   "architectural": 4,
+   "structural": 30,
+   "mechanical / HVAC": 0,
+   "electrical": 0,
+   "plumbing / hydraulic": 1,
+   "fire": 0,
+   "site / civil / landscape": 0,
+   "english_questions": 92
+  },
+  "MechVQA": {
+   "architectural": 0,
+   "structural": 16,
+   "mechanical / HVAC": 23,
+   "electrical": 0,
+   "plumbing / hydraulic": 0,
+   "fire": 0,
+   "site / civil / landscape": 0,
+   "english_questions": 335
+  }
+ },
+ "aec_bench_defects": {
+  "target_sheet_missing": 27,
+  "detail_number_wrong": 22,
+  "title_mislabel": 13,
+  "sheet_index_finding": 12,
+  "content_mismatch": 11,
+  "manual_replacement": 10,
+  "callout_mismatch": 8,
+  "constructability": 7,
+  "frame_material_mismatch": 6,
+  "material_thickness_mismatch": 5,
+  "system_type_mismatch": 5,
+  "performance": 5,
+  "callout_swap": 5,
+  "material_type_mismatch": 2,
+  "missing_page": 1,
+  "glazing_type_mismatch": 1,
+  "frame_type_mismatch": 1,
+  "panel_width_exceeds_spec": 1,
+  "insulation_material_mismatch": 1,
+  "fastener_system_mismatch": 1,
+  "door_thickness_mismatch": 1,
+  "fire_rating_material_mismatch": 1,
+  "glass_fire_rating_insufficient": 1,
+  "enclosure_type_mismatch": 1,
+  "sccr_below_minimum": 1
+ },
+ "examples_of_problems": {
+  "AECBench": [
+   {
+    "kind": "same question, different answers",
+    "ids": [
+     "2-1-0078",
+     "2-1-1214",
+     "2-1-1547",
+     "2-1-2683"
+    ]
+   },
+   {
+    "kind": "same question, different answers",
+    "ids": [
+     "2-1-0928",
+     "2-1-1056",
+     "2-1-2397",
+     "2-1-2525"
+    ]
+   },
+   {
+    "kind": "same question, different answers",
+    "ids": [
+     "2-1-1234",
+     "2-1-1236",
+     "2-1-2703",
+     "2-1-2705"
+    ]
+   }
+  ],
+  "CEQuest": [
+   {
+    "kind": "answer letter beyond the options",
+    "ids": [
+     "10003"
+    ]
+   },
+   {
+    "kind": "answer letter beyond the options",
+    "ids": [
+     "10004"
+    ]
+   },
+   {
+    "kind": "answer letter beyond the options",
+    "ids": [
+     "10005"
+    ]
+   },
+   {
+    "kind": "answer letter beyond the options",
+    "ids": [
+     "10006"
+    ]
+   },
+   {
+    "kind": "answer letter beyond the options",
+    "ids": [
+     "50008"
+    ]
+   }
+  ],
+  "MechVQA": [
+   {
+    "kind": "same question, different answers",
+    "ids": [
+     "0512",
+     "0513"
+    ]
+   },
+   {
+    "kind": "same question, different answers",
+    "ids": [
+     "0529",
+     "0531"
+    ]
+   },
+   {
+    "kind": "same question, different answers",
+    "ids": [
+     "0563",
+     "0568"
+    ]
+   }
+  ]
+ },
+ "aec_bench_difficulty": {
+  "hard": 43,
+  "easy": 95,
+  "medium": 58
+ },
+ "aecv_bbox": {
+  "ocr_questions_with_bbox_field": 46,
+  "placeholders": 45
+ },
+ "aecv_counts": {
+  "Door": {
+   "min": 0,
+   "median": 9.0,
+   "max": 34,
+   "not_numeric": 0
+  },
+  "Window": {
+   "min": 1,
+   "median": 8.0,
+   "max": 34,
+   "not_numeric": 0
+  },
+  "Space": {
+   "min": 1,
+   "median": 9.0,
+   "max": 39,
+   "not_numeric": 0
+  },
+  "Bedroom": {
+   "min": 0,
+   "median": 2.0,
+   "max": 6,
+   "not_numeric": 0
+  },
+  "Toilet": {
+   "min": 0,
+   "median": 1.0,
+   "max": 4,
+   "not_numeric": 0
+  }
+ },
+ "drawingvqa_levels": {
+  "level1": 30,
+  "level2": 35,
+  "level3": 27
+ },
+ "drawingvqa_placeholder": 91,
+ "archsibench_image_option_questions": 550,
+ "capability_total": {
+  "cross-reference": 236,
+  "check (rules, errors)": 796,
+  "knowledge": 4656,
+  "design judgement": 1812,
+  "calculate": 900,
+  "generate / edit": 2523,
+  "read text": 1887,
+  "find / count elements": 436,
+  "spatial": 2634,
+  "interpret": 59,
+  "query a BIM model": 1026
+ },
+ "total_questions": 16965
+}

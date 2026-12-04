@@ -1,0 +1,309 @@
+{
+ "oracle": [
+  {
+   "rule": "AECV counting -> main op count",
+   "n": 120,
+   "agree": 120,
+   "pct": 100.0
+  },
+  {
+   "rule": "AECV counting -> symbols",
+   "n": 120,
+   "agree": 120,
+   "pct": 100.0
+  },
+  {
+   "rule": "ArchSIBench Navigation -> trace",
+   "n": 300,
+   "agree": 300,
+   "pct": 100.0
+  },
+  {
+   "rule": "ArchSIBench Absolute_Distance -> measure",
+   "n": 200,
+   "agree": 200,
+   "pct": 100.0
+  },
+  {
+   "rule": "ArchSIBench Transformation -> spatial_transform",
+   "n": 650,
+   "agree": 506,
+   "pct": 77.8
+  },
+  {
+   "rule": "IFC incomplete information -> answerable no",
+   "n": 194,
+   "agree": 148,
+   "pct": 76.3
+  },
+  {
+   "rule": "IFC-Bench -> model_data",
+   "n": 1026,
+   "agree": 1019,
+   "pct": 99.3
+  },
+  {
+   "rule": "DesignQA retrieval -> external_document",
+   "n": 1192,
+   "agree": 1192,
+   "pct": 100.0
+  },
+  {
+   "rule": "DesignQA retrieval -> main op read",
+   "n": 1192,
+   "agree": 1192,
+   "pct": 100.0
+  },
+  {
+   "rule": "DrafterBench -> main op write/edit",
+   "n": 1920,
+   "agree": 1920,
+   "pct": 100.0
+  },
+  {
+   "rule": "DrafterBench Error -> answerable no",
+   "n": 960,
+   "agree": 919,
+   "pct": 95.7
+  },
+  {
+   "rule": "DrafterBench Complete -> answerable yes",
+   "n": 960,
+   "agree": 685,
+   "pct": 71.4
+  },
+  {
+   "rule": "AEC-Bench cross-reference -> trace or other_sheets",
+   "n": 75,
+   "agree": 75,
+   "pct": 100.0
+  },
+  {
+   "rule": "MechVQA Geometric Calculation -> arithmetic or measure",
+   "n": 57,
+   "agree": 41,
+   "pct": 71.9
+  },
+  {
+   "rule": "BlueprintSymVL -> main op count",
+   "n": 200,
+   "agree": 200,
+   "pct": 100.0
+  },
+  {
+   "rule": "BlueprintSymVL -> symbols",
+   "n": 200,
+   "agree": 200,
+   "pct": 100.0
+  },
+  {
+   "rule": "CEQuest -> nothing to search",
+   "n": 164,
+   "agree": 164,
+   "pct": 100.0
+  },
+  {
+   "rule": "(old J8 v2) IFC incomplete information -> answerable no",
+   "n": 194,
+   "agree": 121,
+   "pct": 62.4
+  },
+  {
+   "rule": "(old J8 v2) DrafterBench Error -> answerable no",
+   "n": 960,
+   "agree": 439,
+   "pct": 45.7
+  },
+  {
+   "rule": "(old J8 v2) DrafterBench Complete -> answerable yes",
+   "n": 960,
+   "agree": 943,
+   "pct": 98.2
+  }
+ ],
+ "blind": {
+  "n": 300,
+  "main_op": {
+   "agree": 0.803,
+   "kappa": 0.777
+  },
+  "breadth": {
+   "agree": 0.76,
+   "kappa": 0.709
+  },
+  "knowledge": {
+   "agree": 0.577,
+   "kappa": 0.419
+  },
+  "subject": {
+   "agree": 0.893,
+   "kappa": 0.879
+  },
+  "discipline": {
+   "agree": 0.93,
+   "kappa": 0.912
+  },
+  "contractoros": {
+   "agree": 0.813,
+   "kappa": 0.724
+  },
+  "answerable": {
+   "agree": 0.933,
+   "kappa": 0.565,
+   "blind_no": 15,
+   "jev_no": 32
+  },
+  "answerable_v2": {
+   "agree": 0.982,
+   "kappa": 0.806,
+   "blind_no": 15,
+   "jev_no": 12
+  },
+  "ev_printed_text": {
+   "agree": 0.71,
+   "kappa": 0.424,
+   "jev_yes": 155,
+   "blind_yes": 116
+  },
+  "ev_table": {
+   "agree": 0.92,
+   "kappa": 0.485,
+   "jev_yes": 36,
+   "blind_yes": 14
+  },
+  "ev_symbols": {
+   "agree": 0.863,
+   "kappa": 0.689,
+   "jev_yes": 109,
+   "blind_yes": 84
+  },
+  "ev_geometry": {
+   "agree": 0.867,
+   "kappa": 0.688,
+   "jev_yes": 105,
+   "blind_yes": 77
+  },
+  "ev_sheet_structure": {
+   "agree": 0.793,
+   "kappa": 0.392,
+   "jev_yes": 90,
+   "blind_yes": 30
+  },
+  "ev_other_sheets": {
+   "agree": 0.917,
+   "kappa": 0.467,
+   "jev_yes": 31,
+   "blind_yes": 20
+  },
+  "ev_external_document": {
+   "agree": 0.957,
+   "kappa": 0.826,
+   "jev_yes": 50,
+   "blind_yes": 37
+  },
+  "ev_model_data": {
+   "agree": 1.0,
+   "kappa": 1.0,
+   "jev_yes": 35,
+   "blind_yes": 35
+  },
+  "ev_outside_knowledge": {
+   "agree": 0.747,
+   "kappa": 0.456,
+   "jev_yes": 131,
+   "blind_yes": 69
+  },
+  "op_read": {
+   "agree": 0.757,
+   "kappa": 0.51,
+   "jev_yes": 147,
+   "blind_yes": 102
+  },
+  "op_count": {
+   "agree": 0.883,
+   "kappa": 0.691,
+   "jev_yes": 89,
+   "blind_yes": 60
+  },
+  "op_enumerate": {
+   "agree": 0.907,
+   "kappa": 0.62,
+   "jev_yes": 40,
+   "blind_yes": 46
+  },
+  "op_measure": {
+   "agree": 0.97,
+   "kappa": 0.593,
+   "jev_yes": 11,
+   "blind_yes": 12
+  },
+  "op_arithmetic": {
+   "agree": 0.837,
+   "kappa": 0.358,
+   "jev_yes": 65,
+   "blind_yes": 20
+  },
+  "op_compare": {
+   "agree": 0.893,
+   "kappa": 0.716,
+   "jev_yes": 88,
+   "blind_yes": 60
+  },
+  "op_trace": {
+   "agree": 0.947,
+   "kappa": 0.705,
+   "jev_yes": 37,
+   "blind_yes": 23
+  },
+  "op_rule_check": {
+   "agree": 0.86,
+   "kappa": 0.424,
+   "jev_yes": 59,
+   "blind_yes": 23
+  },
+  "op_spatial_transform": {
+   "agree": 0.97,
+   "kappa": 0.593,
+   "jev_yes": 10,
+   "blind_yes": 13
+  },
+  "op_write": {
+   "agree": 0.937,
+   "kappa": 0.842,
+   "jev_yes": 90,
+   "blind_yes": 75
+  },
+  "item_load": {
+   "exact": 0.653,
+   "within_1": 0.977
+  },
+  "steps": {
+   "exact": 0.647,
+   "within_1": 0.997
+  }
+ },
+ "reask": {
+  "n": 100,
+  "main_op": 0.99,
+  "breadth": 0.96,
+  "knowledge": 0.9,
+  "subject": 0.98,
+  "contractoros": 1.0,
+  "flag_flips_per_100_flags": 0.79
+ },
+ "unsure_3plus_flags": {
+  "AECV-Bench": 110,
+  "AEC-Bench": 160,
+  "DrawingVQA": 71,
+  "ArchSIBench": 1240,
+  "MechVQA": 169,
+  "DesignQA": 225,
+  "BlueprintSymVL": 5,
+  "IFC-Bench": 698,
+  "DrafterBench": 1749,
+  "CEQuest": 24,
+  "LLM-BEM-Engineer": 314,
+  "CLE": 56,
+  "RedlineBench": 43
+ }
+}

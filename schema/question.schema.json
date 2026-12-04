@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One benchmark question in the common layout",
+  "description": "Each line of questions/<benchmark>.jsonl. Written by scripts/convert.py, scripts/convert_drawings.py and question_map/scripts/convert_new.py. The files in count_find/ add the four optional fields at the end.",
+  "type": "object",
+  "required": ["benchmark", "id", "task", "question", "instruction", "options", "answer", "inputs", "language", "meta"],
+  "properties": {
+    "benchmark": {"type": "string", "description": "The benchmark's name, the same for every line of a file."},
+    "id": {"type": "string", "description": "The question's id inside its benchmark. Unique within the file. Taken from the benchmark where it has ids, otherwise built from the task and the row number."},
+    "task": {"type": "string", "description": "The benchmark's own task family for this question."},
+    "question": {"type": "string", "description": "The text the model is asked, as the benchmark wrote it. Never translated or edited."},
+    "instruction": {"type": ["string", "null"], "description": "The benchmark's own prompt around the question, when it has one."},
+    "options": {
+      "description": "Multiple-choice options when the benchmark stores them apart from the question. Plain strings, or objects where an option is itself an image (ArchSIBench).",
+      "oneOf": [
+        {"type": "null"},
+        {"type": "array", "items": {"oneOf": [
+          {"type": "string"},
+          {"type": "object", "required": ["label", "type", "content"],
+           "properties": {"label": {"type": "string"}, "type": {"type": "string"}, "content": {"type": "string"}}}
+        ]}}
+      ]
+    },
+    "answer": {"description": "The reference answer exactly as the benchmark stores it: text, a letter, a number, a JSON object, code, or null when the benchmark has no key."},
+    "inputs": {"type": "array", "items": {"type": "string"}, "description": "Links to the files the question needs: a drawing image, a PDF set, an IFC model. Links only; the files are not downloaded."},
+    "language": {"type": "string", "description": "en or zh."},
+    "meta": {"type": "object", "description": "Everything else the source row carries: level, difficulty, split, image ids, and so on."},
+    "ask": {"enum": ["count", "count with a condition", "find"], "description": "count_find/ only."},
+    "asset": {"type": "string", "description": "count_find/ only: what is counted or found, as the benchmark names it."},
+    "exemplar": {"type": ["object", "null"], "description": "count_find/ only: the picture of the symbol the model is shown, if any."},
+    "inputs_public": {"type": "boolean", "description": "count_find/ only: whether the drawing itself can be downloaded."}
+  },
+  "additionalProperties": false
+}

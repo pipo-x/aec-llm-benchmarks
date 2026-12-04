@@ -1,0 +1,417 @@
+{
+ "counting": {
+  "amazon_nova_2_lite_v1": {
+   "plans": 120,
+   "Door": 0.075,
+   "Window": 0.058,
+   "Space": 0.117,
+   "Bedroom": 0.7,
+   "Toilet": 0.725,
+   "mean": 0.335
+  },
+  "claude_fable_5": {
+   "plans": 120,
+   "Door": 0.358,
+   "Window": 0.292,
+   "Space": 0.167,
+   "Bedroom": 0.933,
+   "Toilet": 0.825,
+   "mean": 0.515
+  },
+  "claude_opus_45": {
+   "plans": 120,
+   "Door": 0.158,
+   "Window": 0.158,
+   "Space": 0.133,
+   "Bedroom": 0.908,
+   "Toilet": 0.758,
+   "mean": 0.423
+  },
+  "claude_opus_46": {
+   "plans": 120,
+   "Door": 0.217,
+   "Window": 0.167,
+   "Space": 0.183,
+   "Bedroom": 0.875,
+   "Toilet": 0.758,
+   "mean": 0.44
+  },
+  "claude_opus_47": {
+   "plans": 120,
+   "Door": 0.133,
+   "Window": 0.142,
+   "Space": 0.15,
+   "Bedroom": 0.933,
+   "Toilet": 0.783,
+   "mean": 0.428
+  },
+  "claude_opus_48": {
+   "plans": 120,
+   "Door": 0.15,
+   "Window": 0.15,
+   "Space": 0.208,
+   "Bedroom": 0.883,
+   "Toilet": 0.767,
+   "mean": 0.432
+  },
+  "claude_sonnet_46": {
+   "plans": 120,
+   "Door": 0.208,
+   "Window": 0.125,
+   "Space": 0.217,
+   "Bedroom": 0.742,
+   "Toilet": 0.717,
+   "mean": 0.402
+  },
+  "cohere_command_a_vision": {
+   "plans": 120,
+   "Door": 0.1,
+   "Window": 0.083,
+   "Space": 0.117,
+   "Bedroom": 0.6,
+   "Toilet": 0.55,
+   "mean": 0.29
+  },
+  "gemini_31_pro": {
+   "plans": 120,
+   "Door": 0.342,
+   "Window": 0.333,
+   "Space": 0.15,
+   "Bedroom": 0.908,
+   "Toilet": 0.825,
+   "mean": 0.512
+  },
+  "gemini_35_flash": {
+   "plans": 120,
+   "Door": 0.433,
+   "Window": 0.392,
+   "Space": 0.142,
+   "Bedroom": 0.933,
+   "Toilet": 0.817,
+   "mean": 0.543
+  },
+  "gemini_3_pro_preview": {
+   "plans": 120,
+   "Door": 0.4,
+   "Window": 0.342,
+   "Space": 0.142,
+   "Bedroom": 0.892,
+   "Toilet": 0.833,
+   "mean": 0.522
+  },
+  "gemma_4_31b_it": {
+   "plans": 120,
+   "Door": 0.217,
+   "Window": 0.133,
+   "Space": 0.133,
+   "Bedroom": 0.8,
+   "Toilet": 0.775,
+   "mean": 0.412
+  },
+  "glm_46v": {
+   "plans": 120,
+   "Door": 0.092,
+   "Window": 0.025,
+   "Space": 0.225,
+   "Bedroom": 0.783,
+   "Toilet": 0.808,
+   "mean": 0.387
+  },
+  "grok_41_fast": {
+   "plans": 120,
+   "Door": 0.092,
+   "Window": 0.175,
+   "Space": 0.175,
+   "Bedroom": 0.725,
+   "Toilet": 0.675,
+   "mean": 0.368
+  },
+  "grok_43": {
+   "plans": 120,
+   "Door": 0.175,
+   "Window": 0.108,
+   "Space": 0.133,
+   "Bedroom": 0.825,
+   "Toilet": 0.55,
+   "mean": 0.358
+  },
+  "kimi_k26": {
+   "plans": 109,
+   "Door": 0.211,
+   "Window": 0.156,
+   "Space": 0.147,
+   "Bedroom": 0.927,
+   "Toilet": 0.78,
+   "mean": 0.444
+  },
+  "minimax_m3": {
+   "plans": 120,
+   "Door": 0.233,
+   "Window": 0.167,
+   "Space": 0.208,
+   "Bedroom": 0.917,
+   "Toilet": 0.842,
+   "mean": 0.473
+  },
+  "mistral_large_2512": {
+   "plans": 120,
+   "Door": 0.1,
+   "Window": 0.092,
+   "Space": 0.192,
+   "Bedroom": 0.742,
+   "Toilet": 0.458,
+   "mean": 0.317
+  },
+  "nvidia_nemotron_3_nano_omni_30b": {
+   "plans": 26,
+   "Door": 0.038,
+   "Window": 0.038,
+   "Space": 0.038,
+   "Bedroom": 0.308,
+   "Toilet": 0.192,
+   "mean": 0.123
+  },
+  "nvidia_nemotron_nano_12b_v2_vl": {
+   "plans": 119,
+   "Door": 0.126,
+   "Window": 0.16,
+   "Space": 0.109,
+   "Bedroom": 0.681,
+   "Toilet": 0.723,
+   "mean": 0.36
+  },
+  "openai_gpt_4_vision": {
+   "plans": 120,
+   "Door": 0.158,
+   "Window": 0.117,
+   "Space": 0.225,
+   "Bedroom": 0.867,
+   "Toilet": 0.767,
+   "mean": 0.427
+  },
+  "openai_gpt_52": {
+   "plans": 120,
+   "Door": 0.275,
+   "Window": 0.267,
+   "Space": 0.225,
+   "Bedroom": 0.908,
+   "Toilet": 0.758,
+   "mean": 0.487
+  },
+  "openai_gpt_53": {
+   "plans": 120,
+   "Door": 0.183,
+   "Window": 0.175,
+   "Space": 0.108,
+   "Bedroom": 0.925,
+   "Toilet": 0.742,
+   "mean": 0.427
+  },
+  "openai_gpt_54": {
+   "plans": 120,
+   "Door": 0.325,
+   "Window": 0.133,
+   "Space": 0.225,
+   "Bedroom": 0.9,
+   "Toilet": 0.717,
+   "mean": 0.46
+  },
+  "openai_gpt_55": {
+   "plans": 120,
+   "Door": 0.3,
+   "Window": 0.283,
+   "Space": 0.142,
+   "Bedroom": 0.925,
+   "Toilet": 0.767,
+   "mean": 0.483
+  },
+  "qwen3_vl_8b_instruct": {
+   "plans": 120,
+   "Door": 0.092,
+   "Window": 0.1,
+   "Space": 0.183,
+   "Bedroom": 0.758,
+   "Toilet": 0.808,
+   "mean": 0.388
+  },
+  "qwen_35_plus": {
+   "plans": 120,
+   "Door": 0.167,
+   "Window": 0.117,
+   "Space": 0.267,
+   "Bedroom": 0.883,
+   "Toilet": 0.742,
+   "mean": 0.435
+  },
+  "qwen_37_plus": {
+   "plans": 120,
+   "Door": 0.158,
+   "Window": 0.142,
+   "Space": 0.267,
+   "Bedroom": 0.892,
+   "Toilet": 0.842,
+   "mean": 0.46
+  },
+  "stepfun_step_37_flash": {
+   "plans": 120,
+   "Door": 0.158,
+   "Window": 0.108,
+   "Space": 0.2,
+   "Bedroom": 0.842,
+   "Toilet": 0.767,
+   "mean": 0.415
+  }
+ },
+ "qa": {
+  "amazon_nova_2_lite_v1": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.573
+  },
+  "claude_fable_5": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.901
+  },
+  "claude_opus_45": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.719
+  },
+  "claude_opus_46": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.724
+  },
+  "claude_opus_47": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.854
+  },
+  "claude_opus_48": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.839
+  },
+  "claude_sonnet_46": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.729
+  },
+  "cohere_command_a_vision": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.557
+  },
+  "complete": {
+   "questions": 3264,
+   "scored": 3264,
+   "accuracy": 0.677
+  },
+  "gemini_31_pro": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.865
+  },
+  "gemini_35_flash": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.885
+  },
+  "gemini_3_pro_preview": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.839
+  },
+  "gemma_4_31b_it": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.531
+  },
+  "glm_46v": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.714
+  },
+  "grok_41_fast": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.297
+  },
+  "grok_43": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.719
+  },
+  "kimi_k26": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.792
+  },
+  "minimax_m3": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.755
+  },
+  "mistral_large_2512": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.594
+  },
+  "nvidia_nemotron_3_nano_omni_30b": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.573
+  },
+  "nvidia_nemotron_nano_12b_v2_vl": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.568
+  },
+  "openai_gpt_4_vision": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.568
+  },
+  "openai_gpt_52": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.797
+  },
+  "openai_gpt_53": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.734
+  },
+  "openai_gpt_54": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.812
+  },
+  "openai_gpt_55": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.87
+  },
+  "qwen3_vl_8b_instruct": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.604
+  },
+  "qwen_35_plus": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.823
+  },
+  "qwen_37_plus": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.818
+  },
+  "stepfun_step_37_flash": {
+   "questions": 192,
+   "scored": 192,
+   "accuracy": 0.693
+  }
+ }
+}

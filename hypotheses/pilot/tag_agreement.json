@@ -1,0 +1,88 @@
+{
+ "op_required": {
+  "agreement": 0.953,
+  "kappa": 0.939,
+  "disagreements": 9,
+  "confusions": [
+   [
+    "relation",
+    "where",
+    5
+   ],
+   [
+    "lookup",
+    "relation",
+    3
+   ],
+   [
+    "compare",
+    "relation",
+    1
+   ]
+  ]
+ },
+ "evidence": {
+  "agreement": 0.88,
+  "kappa": 0.82,
+  "disagreements": 23,
+  "confusions": [
+   [
+    "geometry",
+    "text",
+    8
+   ],
+   [
+    "geometry",
+    "symbol",
+    5
+   ],
+   [
+    "text",
+    "geometry",
+    3
+   ],
+   [
+    "symbol",
+    "geometry",
+    3
+   ],
+   [
+    "symbol",
+    "text",
+    2
+   ],
+   [
+    "text",
+    "symbol",
+    1
+   ],
+   [
+    "text",
+    "table",
+    1
+   ]
+  ]
+ },
+ "n_disagreements": [
+  [
+   "0000-0004/sp1",
+   "<=4",
+   ""
+  ],
+  [
+   "2000-0002/sp1",
+   "<=4",
+   ""
+  ],
+  [
+   "Apple-headquarter-plan-15-page-07/cnt1",
+   ">4",
+   ""
+  ],
+  [
+   "Apple-headquarter-plan-15-page-07/cnt2",
+   ">4",
+   ""
+  ]
+ ]
+}

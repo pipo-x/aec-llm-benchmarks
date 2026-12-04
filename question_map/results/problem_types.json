@@ -1,0 +1,975 @@
+{
+ "types": [
+  {
+   "type": "Count or list drawn symbols",
+   "n": 409,
+   "benchmarks": {
+    "BlueprintSymVL": 200,
+    "AECV-Bench": 149,
+    "MechVQA": 27,
+    "CLE": 23,
+    "DrawingVQA": 9,
+    "RedlineBench": 1
+   },
+   "n_benchmarks": 6,
+   "tier_core": 182,
+   "parts_core": [
+    "DET",
+    "RULES"
+   ],
+   "parts_some": [
+    "ENUM"
+   ],
+   "contractoros": [
+    [
+     "counting",
+     0.95
+    ],
+    [
+     "scale_and_measurement",
+     0.02
+    ],
+    [
+     "none_of_these",
+     0.01
+    ]
+   ],
+   "scored": 408,
+   "mean_best_score": 54.2,
+   "best_by_benchmark": {
+    "AECV-Bench": 58.9,
+    "DrawingVQA": 52.7,
+    "MechVQA": 78.9,
+    "BlueprintSymVL": 50.5,
+    "CLE": 27.6,
+    "RedlineBench": 33.3
+   },
+   "questions_lost": 186.7,
+   "benchmark_points_lost": 99.7,
+   "missing_info_share": 0.01,
+   "item_load_mean": 1.5,
+   "steps_mean": 2.05,
+   "togal_tool_mean": 96.6
+  },
+  {
+   "type": "Query a BIM model",
+   "n": 1026,
+   "benchmarks": {
+    "IFC-Bench": 1026
+   },
+   "n_benchmarks": 1,
+   "tier_core": 0,
+   "parts_core": [
+    "BIM",
+    "KNOW",
+    "CALC"
+   ],
+   "parts_some": [
+    "ENUM",
+    "ABSTAIN",
+    "TXT"
+   ],
+   "contractoros": [
+    [
+     "none_of_these",
+     0.92
+    ],
+    [
+     "knowing_when_to_stop",
+     0.07
+    ],
+    [
+     "element_detail",
+     0.0
+    ]
+   ],
+   "scored": 1026,
+   "mean_best_score": 56.0,
+   "best_by_benchmark": {
+    "IFC-Bench": 56.0
+   },
+   "questions_lost": 451.3,
+   "benchmark_points_lost": 44.0,
+   "missing_info_share": 0.21,
+   "item_load_mean": 1.7,
+   "steps_mean": 2.1,
+   "togal_tool_mean": null
+  },
+  {
+   "type": "Read printed text on the sheet",
+   "n": 288,
+   "benchmarks": {
+    "MechVQA": 96,
+    "ArchSIBench": 78,
+    "AECV-Bench": 63,
+    "DrawingVQA": 38,
+    "RedlineBench": 11,
+    "AEC-Bench": 1,
+    "CLE": 1
+   },
+   "n_benchmarks": 7,
+   "tier_core": 192,
+   "parts_core": [
+    "TXT",
+    "RULES"
+   ],
+   "parts_some": [
+    "DET"
+   ],
+   "contractoros": [
+    [
+     "reading_the_sheet",
+     0.44
+    ],
+    [
+     "none_of_these",
+     0.28
+    ],
+    [
+     "element_detail",
+     0.19
+    ]
+   ],
+   "scored": 288,
+   "mean_best_score": 86.5,
+   "best_by_benchmark": {
+    "AECV-Bench": 96.8,
+    "AEC-Bench": 71.8,
+    "DrawingVQA": 66.3,
+    "ArchSIBench": 92.3,
+    "MechVQA": 85.1,
+    "CLE": 85.7,
+    "RedlineBench": 68.2
+   },
+   "questions_lost": 39.0,
+   "benchmark_points_lost": 25.7,
+   "missing_info_share": 0.0,
+   "item_load_mean": 0.6,
+   "steps_mean": 1.33,
+   "togal_tool_mean": null
+  },
+  {
+   "type": "Recall domain knowledge",
+   "n": 168,
+   "benchmarks": {
+    "CEQuest": 164,
+    "ArchSIBench": 2,
+    "DrawingVQA": 1,
+    "MechVQA": 1
+   },
+   "n_benchmarks": 4,
+   "tier_core": 3,
+   "parts_core": [
+    "KNOW"
+   ],
+   "parts_some": [
+    "RULES"
+   ],
+   "contractoros": [
+    [
+     "none_of_these",
+     0.82
+    ],
+    [
+     "reading_the_sheet",
+     0.1
+    ],
+    [
+     "schedules",
+     0.04
+    ]
+   ],
+   "scored": 168,
+   "mean_best_score": 75.0,
+   "best_by_benchmark": {
+    "DrawingVQA": 57.1,
+    "ArchSIBench": 53.5,
+    "MechVQA": 79.2,
+    "CEQuest": 75.4
+   },
+   "questions_lost": 42.0,
+   "benchmark_points_lost": 25.2,
+   "missing_info_share": 0.0,
+   "item_load_mean": 0.4,
+   "steps_mean": 0.38,
+   "togal_tool_mean": null
+  },
+  {
+   "type": "Read a value from a table or schedule",
+   "n": 121,
+   "benchmarks": {
+    "MechVQA": 61,
+    "AEC-Bench": 18,
+    "RedlineBench": 16,
+    "DrawingVQA": 11,
+    "AECV-Bench": 8,
+    "CLE": 7
+   },
+   "n_benchmarks": 6,
+   "tier_core": 60,
+   "parts_core": [
+    "TXT",
+    "TAB"
+   ],
+   "parts_some": [
+    "RULES",
+    "SET"
+   ],
+   "contractoros": [
+    [
+     "schedules",
+     0.49
+    ],
+    [
+     "cross_referencing",
+     0.27
+    ],
+    [
+     "reading_the_sheet",
+     0.15
+    ]
+   ],
+   "scored": 121,
+   "mean_best_score": 82.8,
+   "best_by_benchmark": {
+    "AECV-Bench": 100.0,
+    "AEC-Bench": 86.1,
+    "DrawingVQA": 64.3,
+    "MechVQA": 88.2,
+    "CLE": 73.5,
+    "RedlineBench": 66.7
+   },
+   "questions_lost": 20.8,
+   "benchmark_points_lost": 20.1,
+   "missing_info_share": 0.01,
+   "item_load_mean": 0.84,
+   "steps_mean": 1.63,
+   "togal_tool_mean": null
+  },
+  {
+   "type": "Check against a code, spec or rule",
+   "n": 216,
+   "benchmarks": {
+    "DesignQA": 136,
+    "AEC-Bench": 59,
+    "RedlineBench": 13,
+    "MechVQA": 7,
+    "DrawingVQA": 1
+   },
+   "n_benchmarks": 5,
+   "tier_core": 73,
+   "parts_core": [
+    "TXT",
+    "DOCS",
+    "SET",
+    "CALC"
+   ],
+   "parts_some": [
+    "RULES",
+    "DET"
+   ],
+   "contractoros": [
+    [
+     "none_of_these",
+     0.51
+    ],
+    [
+     "cross_referencing",
+     0.19
+    ],
+    [
+     "scale_and_measurement",
+     0.19
+    ]
+   ],
+   "scored": 80,
+   "mean_best_score": 56.5,
+   "best_by_benchmark": {
+    "AEC-Bench": 46.1,
+    "DrawingVQA": 57.1,
+    "MechVQA": 82.7,
+    "RedlineBench": 89.7
+   },
+   "questions_lost": 34.8,
+   "benchmark_points_lost": 19.5,
+   "missing_info_share": 0.1,
+   "item_load_mean": 1.13,
+   "steps_mean": 2.44,
+   "togal_tool_mean": null
+  },
+  {
+   "type": "Trace a route or connection on one drawing",
+   "n": 355,
+   "benchmarks": {
+    "ArchSIBench": 294,
+    "MechVQA": 22,
+    "AECV-Bench": 15,
+    "AEC-Bench": 14,
+    "CLE": 6,
+    "DrawingVQA": 4
+   },
+   "n_benchmarks": 6,
+   "tier_core": 333,
+   "parts_core": [
+    "DET",
+    "RULES",
+    "LAYOUT"
+   ],
+   "parts_some": [
+    "TXT"
+   ],
+   "contractoros": [
+    [
+     "none_of_these",
+     0.64
+    ],
+    [
+     "scale_and_measurement",
+     0.25
+    ],
+    [
+     "reading_the_sheet",
+     0.06
+    ]
+   ],
+   "scored": 355,
+   "mean_best_score": 77.1,
+   "best_by_benchmark": {
+    "AECV-Bench": 93.3,
+    "AEC-Bench": 42.9,
+    "DrawingVQA": 65.0,
+    "ArchSIBench": 79.4,
+    "MechVQA": 71.1,
+    "CLE": 33.8
+   },
+   "questions_lost": 81.2,
+   "benchmark_points_lost": 15.6,
+   "missing_info_share": 0.01,
+   "item_load_mean": 1.06,
+   "steps_mean": 1.91,
+   "togal_tool_mean": 96.8
+  },
+  {
+   "type": "Judge layout and spatial relations",
+   "n": 1215,
+   "benchmarks": {
+    "ArchSIBench": 1120,
+    "DesignQA": 56,
+    "AECV-Bench": 28,
+    "MechVQA": 8,
+    "RedlineBench": 2,
+    "DrawingVQA": 1
+   },
+   "n_benchmarks": 6,
+   "tier_core": 1151,
+   "parts_core": [
+    "LAYOUT",
+    "DET"
+   ],
+   "parts_some": [
+    "RULES",
+    "TXT",
+    "KNOW"
+   ],
+   "contractoros": [
+    [
+     "none_of_these",
+     0.89
+    ],
+    [
+     "scale_and_measurement",
+     0.1
+    ],
+    [
+     "counting",
+     0.01
+    ]
+   ],
+   "scored": 1159,
+   "mean_best_score": 76.6,
+   "best_by_benchmark": {
+    "AECV-Bench": 89.3,
+    "DrawingVQA": 67.7,
+    "ArchSIBench": 76.4,
+    "MechVQA": 70.1,
+    "RedlineBench": 50.0
+   },
+   "questions_lost": 271.0,
+   "benchmark_points_lost": 12.7,
+   "missing_info_share": 0.0,
+   "item_load_mean": 0.89,
+   "steps_mean": 1.69,
+   "togal_tool_mean": null
+  },
+  {
+   "type": "Count or list printed items or rows",
+   "n": 61,
+   "benchmarks": {
+    "CLE": 16,
+    "AECV-Bench": 14,
+    "DrawingVQA": 14,
+    "AEC-Bench": 10,
+    "RedlineBench": 4,
+    "MechVQA": 3
+   },
+   "n_benchmarks": 6,
+   "tier_core": 58,
+   "parts_core": [
+    "TXT",
+    "RULES"
+   ],
+   "parts_some": [
+    "TAB",
+    "SET"
+   ],
+   "contractoros": [
+    [
+     "counting",
+     0.31
+    ],
+    [
+     "element_detail",
+     0.21
+    ],
+    [
+     "sheet_structure",
+     0.18
+    ]
+   ],
+   "scored": 61,
+   "mean_best_score": 77.7,
+   "best_by_benchmark": {
+    "AECV-Bench": 64.3,
+    "AEC-Bench": 100.0,
+    "DrawingVQA": 73.0,
+    "MechVQA": 81.5,
+    "CLE": 83.8,
+    "RedlineBench": 58.3
+   },
+   "questions_lost": 13.6,
+   "benchmark_points_lost": 12.7,
+   "missing_info_share": 0.08,
+   "item_load_mean": 1.27,
+   "steps_mean": 2.02,
+   "togal_tool_mean": 94.2
+  },
+  {
+   "type": "Measure or compare sizes and distances off the drawing",
+   "n": 798,
+   "benchmarks": {
+    "ArchSIBench": 745,
+    "AECV-Bench": 31,
+    "MechVQA": 12,
+    "CLE": 9,
+    "DrawingVQA": 1
+   },
+   "n_benchmarks": 5,
+   "tier_core": 786,
+   "parts_core": [
+    "MEAS",
+    "RULES",
+    "TXT",
+    "LAYOUT",
+    "DET"
+   ],
+   "parts_some": [],
+   "contractoros": [
+    [
+     "scale_and_measurement",
+     0.92
+    ],
+    [
+     "none_of_these",
+     0.07
+    ],
+    [
+     "sheet_structure",
+     0.0
+    ]
+   ],
+   "scored": 791,
+   "mean_best_score": 74.1,
+   "best_by_benchmark": {
+    "AECV-Bench": 83.9,
+    "DrawingVQA": 41.7,
+    "ArchSIBench": 73.8,
+    "MechVQA": 81.0,
+    "CLE": 27.6
+   },
+   "questions_lost": 204.7,
+   "benchmark_points_lost": 11.5,
+   "missing_info_share": 0.01,
+   "item_load_mean": 1.01,
+   "steps_mean": 1.69,
+   "togal_tool_mean": null
+  },
+  {
+   "type": "Match or transform views (2D-3D, drawing-photo)",
+   "n": 798,
+   "benchmarks": {
+    "ArchSIBench": 760,
+    "MechVQA": 26,
+    "DesignQA": 6,
+    "AECV-Bench": 2,
+    "RedlineBench": 2,
+    "AEC-Bench": 1,
+    "DrawingVQA": 1
+   },
+   "n_benchmarks": 7,
+   "tier_core": 766,
+   "parts_core": [
+    "DET",
+    "LAYOUT",
+    "RULES",
+    "VIEW3D"
+   ],
+   "parts_some": [],
+   "contractoros": [
+    [
+     "none_of_these",
+     0.86
+    ],
+    [
+     "cross_referencing",
+     0.13
+    ],
+    [
+     "sheet_structure",
+     0.01
+    ]
+   ],
+   "scored": 792,
+   "mean_best_score": 81.7,
+   "best_by_benchmark": {
+    "AECV-Bench": 100.0,
+    "AEC-Bench": 86.7,
+    "DrawingVQA": 67.7,
+    "ArchSIBench": 82.2,
+    "MechVQA": 71.2,
+    "RedlineBench": 0.0
+   },
+   "questions_lost": 145.0,
+   "benchmark_points_lost": 10.8,
+   "missing_info_share": 0.0,
+   "item_load_mean": 0.81,
+   "steps_mean": 1.76,
+   "togal_tool_mean": null
+  },
+  {
+   "type": "Trace references across sheets",
+   "n": 87,
+   "benchmarks": {
+    "AEC-Bench": 77,
+    "DrawingVQA": 5,
+    "RedlineBench": 5
+   },
+   "n_benchmarks": 3,
+   "tier_core": 87,
+   "parts_core": [
+    "TXT",
+    "SET",
+    "TAB",
+    "RULES"
+   ],
+   "parts_some": [],
+   "contractoros": [
+    [
+     "cross_referencing",
+     0.99
+    ],
+    [
+     "element_detail",
+     0.01
+    ]
+   ],
+   "scored": 87,
+   "mean_best_score": 85.2,
+   "best_by_benchmark": {
+    "AEC-Bench": 86.2,
+    "DrawingVQA": 67.7,
+    "RedlineBench": 86.7
+   },
+   "questions_lost": 12.9,
+   "benchmark_points_lost": 8.4,
+   "missing_info_share": 0.03,
+   "item_load_mean": 0.91,
+   "steps_mean": 2.81,
+   "togal_tool_mean": null
+  },
+  {
+   "type": "Write a review or report on a drawing set",
+   "n": 24,
+   "benchmarks": {
+    "AEC-Bench": 16,
+    "MechVQA": 5,
+    "CLE": 3
+   },
+   "n_benchmarks": 3,
+   "tier_core": 19,
+   "parts_core": [
+    "TXT",
+    "KNOW"
+   ],
+   "parts_some": [
+    "DET",
+    "TAB",
+    "SET"
+   ],
+   "contractoros": [
+    [
+     "none_of_these",
+     0.42
+    ],
+    [
+     "element_detail",
+     0.38
+    ],
+    [
+     "cross_referencing",
+     0.17
+    ]
+   ],
+   "scored": 24,
+   "mean_best_score": 76.3,
+   "best_by_benchmark": {
+    "AEC-Bench": 88.7,
+    "MechVQA": 68.9,
+    "CLE": 22.5
+   },
+   "questions_lost": 5.7,
+   "benchmark_points_lost": 4.8,
+   "missing_info_share": 0.0,
+   "item_load_mean": 1.17,
+   "steps_mean": 2.5,
+   "togal_tool_mean": 96.0
+  },
+  {
+   "type": "Interpret notation, symbols or purpose",
+   "n": 38,
+   "benchmarks": {
+    "MechVQA": 31,
+    "DrawingVQA": 6,
+    "ArchSIBench": 1
+   },
+   "n_benchmarks": 3,
+   "tier_core": 7,
+   "parts_core": [
+    "TXT",
+    "RULES",
+    "DET"
+   ],
+   "parts_some": [
+    "TAB"
+   ],
+   "contractoros": [
+    [
+     "element_detail",
+     0.42
+    ],
+    [
+     "reading_the_sheet",
+     0.21
+    ],
+    [
+     "none_of_these",
+     0.21
+    ]
+   ],
+   "scored": 38,
+   "mean_best_score": 79.3,
+   "best_by_benchmark": {
+    "DrawingVQA": 58.6,
+    "ArchSIBench": 98.0,
+    "MechVQA": 82.7
+   },
+   "questions_lost": 7.9,
+   "benchmark_points_lost": 4.3,
+   "missing_info_share": 0.0,
+   "item_load_mean": 0.55,
+   "steps_mean": 1.29,
+   "togal_tool_mean": null
+  },
+  {
+   "type": "Calculate from values read off the sheet",
+   "n": 43,
+   "benchmarks": {
+    "MechVQA": 36,
+    "CLE": 4,
+    "AECV-Bench": 2,
+    "RedlineBench": 1
+   },
+   "n_benchmarks": 4,
+   "tier_core": 7,
+   "parts_core": [
+    "TXT",
+    "CALC"
+   ],
+   "parts_some": [
+    "RULES",
+    "TAB"
+   ],
+   "contractoros": [
+    [
+     "scale_and_measurement",
+     0.33
+    ],
+    [
+     "schedules",
+     0.3
+    ],
+    [
+     "element_detail",
+     0.21
+    ]
+   ],
+   "scored": 42,
+   "mean_best_score": 83.1,
+   "best_by_benchmark": {
+    "AECV-Bench": 100.0,
+    "MechVQA": 83.0,
+    "CLE": 66.3,
+    "RedlineBench": 100.0
+   },
+   "questions_lost": 7.1,
+   "benchmark_points_lost": 3.3,
+   "missing_info_share": 0.07,
+   "item_load_mean": 1.06,
+   "steps_mean": 1.76,
+   "togal_tool_mean": null
+  },
+  {
+   "type": "Edit a drawing by writing code",
+   "n": 1920,
+   "benchmarks": {
+    "DrafterBench": 1920
+   },
+   "n_benchmarks": 1,
+   "tier_core": 0,
+   "parts_core": [
+    "EDIT",
+    "ABSTAIN",
+    "CALC"
+   ],
+   "parts_some": [
+    "KNOW",
+    "SET"
+   ],
+   "contractoros": [
+    [
+     "none_of_these",
+     1.0
+    ]
+   ],
+   "scored": 0,
+   "mean_best_score": null,
+   "best_by_benchmark": {},
+   "questions_lost": 0,
+   "benchmark_points_lost": 0,
+   "missing_info_share": 0.62,
+   "item_load_mean": 1.62,
+   "steps_mean": 2.5,
+   "togal_tool_mean": null
+  },
+  {
+   "type": "Look up text in a rules document",
+   "n": 1253,
+   "benchmarks": {
+    "DesignQA": 1253
+   },
+   "n_benchmarks": 1,
+   "tier_core": 0,
+   "parts_core": [
+    "TXT",
+    "DOCS"
+   ],
+   "parts_some": [],
+   "contractoros": [
+    [
+     "none_of_these",
+     1.0
+    ]
+   ],
+   "scored": 0,
+   "mean_best_score": null,
+   "best_by_benchmark": {},
+   "questions_lost": 0,
+   "benchmark_points_lost": 0,
+   "missing_info_share": 0.0,
+   "item_load_mean": 0.14,
+   "steps_mean": 0.44,
+   "togal_tool_mean": null
+  },
+  {
+   "type": "Write an energy simulation model",
+   "n": 378,
+   "benchmarks": {
+    "LLM-BEM-Engineer": 378
+   },
+   "n_benchmarks": 1,
+   "tier_core": 0,
+   "parts_core": [
+    "CALC",
+    "SIM",
+    "TXT",
+    "DOCS"
+   ],
+   "parts_some": [
+    "KNOW"
+   ],
+   "contractoros": [
+    [
+     "none_of_these",
+     1.0
+    ]
+   ],
+   "scored": 0,
+   "mean_best_score": null,
+   "best_by_benchmark": {},
+   "questions_lost": 0,
+   "benchmark_points_lost": 0,
+   "missing_info_share": 0.0,
+   "item_load_mean": 2.66,
+   "steps_mean": 2.98,
+   "togal_tool_mean": null
+  }
+ ],
+ "contractoros_categories": {
+  "Reading the sheet": {
+   "n": 29,
+   "raw_median": 86.2,
+   "raw_best": 96.5,
+   "raw_q25": 81.925,
+   "harness_median": 96.5,
+   "harness_best": 100.0,
+   "definition": "Finding a fact the drawing states outright, in the title block, the general notes or the legend."
+  },
+  "Schedules": {
+   "n": 13,
+   "raw_median": 76.9,
+   "raw_best": 100.0,
+   "raw_q25": 59.575,
+   "harness_median": 100.0,
+   "harness_best": 100.0,
+   "definition": "Pulling one value out of a table such as a door schedule, panel schedule or equipment list. Easy to get wrong when the table runs across half a sheet."
+  },
+  "Counting": {
+   "n": 34,
+   "raw_median": 32.4,
+   "raw_best": 82.3,
+   "raw_q25": 20.6,
+   "harness_median": 76.5,
+   "harness_best": 91.2,
+   "definition": "Counting tagged items on a plan, like fittings or outlets. This is the core takeoff skill."
+  },
+  "Element detail": {
+   "n": 21,
+   "raw_median": 81.0,
+   "raw_best": 95.2,
+   "raw_q25": 70.22500000000001,
+   "harness_median": 90.5,
+   "harness_best": 100.0,
+   "definition": "The size, type or material of a named element, like a beam size, a pipe material or a cable size."
+  },
+  "Scale and measurement": {
+   "n": 11,
+   "raw_median": 18.2,
+   "raw_best": 45.5,
+   "raw_q25": 9.1,
+   "harness_median": 63.6,
+   "harness_best": 90.9,
+   "definition": "Distances, areas and volumes the model has to measure off the drawing at scale, because the number isn't printed anywhere."
+  },
+  "Cross-referencing": {
+   "n": 13,
+   "raw_median": 61.5,
+   "raw_best": 92.3,
+   "raw_q25": 38.5,
+   "harness_median": 84.6,
+   "harness_best": 92.3,
+   "definition": "Answers that need more than one sheet, or tracing a single line diagram through."
+  },
+  "Scope": {
+   "n": 6,
+   "raw_median": 83.3,
+   "raw_best": 100.0,
+   "raw_q25": 79.14999999999999,
+   "harness_median": 83.3,
+   "harness_best": 100.0,
+   "definition": "What's in and what's out: new or existing, who supplies it, and whether it's in this package or another one."
+  },
+  "Sheet structure": {
+   "n": 7,
+   "raw_median": 57.1,
+   "raw_best": 100.0,
+   "raw_q25": 41.099999999999994,
+   "harness_median": 85.7,
+   "harness_best": 100.0,
+   "definition": "Reading the sheet itself: how many details or grid lines it has, and what revision it's at."
+  },
+  "Knowing when to stop": {
+   "n": 3,
+   "raw_median": 100.0,
+   "raw_best": 100.0,
+   "raw_q25": 100.0,
+   "harness_median": 33.3,
+   "harness_best": 100.0,
+   "definition": "Questions the drawings don't answer, where the right answer is to say so."
+  }
+ },
+ "contractoros_gain": {
+  "Reading the sheet": {
+   "median": 3.4000000000000057,
+   "mean": 5.03529411764706,
+   "up": 12,
+   "down": 1
+  },
+  "Schedules": {
+   "median": 7.700000000000003,
+   "mean": 7.247058823529409,
+   "up": 11,
+   "down": 4
+  },
+  "Counting": {
+   "median": 26.4,
+   "mean": 27.505882352941175,
+   "up": 16,
+   "down": 1
+  },
+  "Element detail": {
+   "median": 9.5,
+   "mean": 10.076470588235292,
+   "up": 14,
+   "down": 1
+  },
+  "Scale and measurement": {
+   "median": 27.3,
+   "mean": 34.71764705882353,
+   "up": 17,
+   "down": 0
+  },
+  "Cross-referencing": {
+   "median": 7.700000000000003,
+   "mean": 12.676470588235292,
+   "up": 12,
+   "down": 2
+  },
+  "Scope": {
+   "median": 0.0,
+   "mean": -0.9882352941176478,
+   "up": 4,
+   "down": 6
+  },
+  "Sheet structure": {
+   "median": 0.0,
+   "mean": -0.0058823529411753004,
+   "up": 3,
+   "down": 6
+  },
+  "Knowing when to stop": {
+   "median": -66.7,
+   "mean": -47.076470588235296,
+   "up": 0,
+   "down": 12
+  }
+ }
+}

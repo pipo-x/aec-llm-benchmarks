@@ -1,0 +1,218 @@
+{
+ "reading_the_sheet": {
+  "n": 212,
+  "in_expected_cell": 0.59,
+  "groups_for_80pct": 5,
+  "benchmarks": {
+   "MechVQA": 82,
+   "AECV-Bench": 74,
+   "DrawingVQA": 20,
+   "CEQuest": 16,
+   "AEC-Bench": 10,
+   "CLE": 7
+  },
+  "parts": {
+   "TXT": 0.92,
+   "RULES": 0.76,
+   "DET": 0.32,
+   "TAB": 0.16,
+   "SET": 0.1,
+   "LAYOUT": 0.09
+  },
+  "symbols_share": 0.32,
+  "mean_best_score_public": 83.6,
+  "contractoros_raw_median": 86.2,
+  "contractoros_harness_median": 96.5
+ },
+ "schedules": {
+  "n": 89,
+  "in_expected_cell": 0.61,
+  "groups_for_80pct": 6,
+  "benchmarks": {
+   "MechVQA": 70,
+   "CEQuest": 6,
+   "AECV-Bench": 4,
+   "DrawingVQA": 4,
+   "CLE": 3,
+   "AEC-Bench": 1
+  },
+  "parts": {
+   "TXT": 0.94,
+   "TAB": 0.94,
+   "RULES": 0.35,
+   "CALC": 0.15,
+   "KNOW": 0.1,
+   "SET": 0.08
+  },
+  "symbols_share": 0.06,
+  "mean_best_score_public": 85.9,
+  "contractoros_raw_median": 76.9,
+  "contractoros_harness_median": 100.0
+ },
+ "counting": {
+  "n": 414,
+  "in_expected_cell": 0.95,
+  "groups_for_80pct": 1,
+  "benchmarks": {
+   "BlueprintSymVL": 200,
+   "AECV-Bench": 167,
+   "CLE": 19,
+   "MechVQA": 18,
+   "DrawingVQA": 10
+  },
+  "parts": {
+   "RULES": 0.99,
+   "DET": 0.95,
+   "ENUM": 0.44,
+   "TXT": 0.16,
+   "TAB": 0.05,
+   "CALC": 0.05
+  },
+  "symbols_share": 0.95,
+  "mean_best_score_public": 56.1,
+  "contractoros_raw_median": 32.4,
+  "contractoros_harness_median": 76.5
+ },
+ "element_detail": {
+  "n": 133,
+  "in_expected_cell": 0.39,
+  "groups_for_80pct": 8,
+  "benchmarks": {
+   "MechVQA": 69,
+   "DrawingVQA": 21,
+   "AEC-Bench": 17,
+   "CLE": 9,
+   "AECV-Bench": 6,
+   "RedlineBench": 6
+  },
+  "parts": {
+   "TXT": 0.95,
+   "RULES": 0.74,
+   "DET": 0.48,
+   "SET": 0.22,
+   "TAB": 0.18,
+   "KNOW": 0.17
+  },
+  "symbols_share": 0.48,
+  "mean_best_score_public": 78.9,
+  "contractoros_raw_median": 81.0,
+  "contractoros_harness_median": 90.5
+ },
+ "scale_and_measurement": {
+  "n": 1018,
+  "in_expected_cell": 0.34,
+  "groups_for_80pct": 2,
+  "benchmarks": {
+   "ArchSIBench": 899,
+   "DesignQA": 40,
+   "AECV-Bench": 28,
+   "MechVQA": 22,
+   "CLE": 22,
+   "DrawingVQA": 3
+  },
+  "parts": {
+   "RULES": 0.9,
+   "MEAS": 0.81,
+   "TXT": 0.8,
+   "DET": 0.74,
+   "LAYOUT": 0.69,
+   "VIEW3D": 0.14
+  },
+  "symbols_share": 0.74,
+  "mean_best_score_public": 72.4,
+  "contractoros_raw_median": 18.2,
+  "contractoros_harness_median": 63.6
+ },
+ "cross_referencing": {
+  "n": 290,
+  "in_expected_cell": 0.91,
+  "groups_for_80pct": 3,
+  "benchmarks": {
+   "AEC-Bench": 138,
+   "ArchSIBench": 100,
+   "RedlineBench": 32,
+   "DrawingVQA": 14,
+   "MechVQA": 3,
+   "AECV-Bench": 2
+  },
+  "parts": {
+   "SET": 0.98,
+   "RULES": 0.75,
+   "TXT": 0.66,
+   "TAB": 0.51,
+   "DET": 0.4,
+   "LAYOUT": 0.36
+  },
+  "symbols_share": 0.4,
+  "mean_best_score_public": 77.3,
+  "contractoros_raw_median": 61.5,
+  "contractoros_harness_median": 84.6
+ },
+ "scope": {
+  "n": 3,
+  "in_expected_cell": 1.0,
+  "groups_for_80pct": 3,
+  "benchmarks": {
+   "DrawingVQA": 2,
+   "IFC-Bench": 1
+  },
+  "parts": {
+   "TXT": 0.67,
+   "KNOW": 0.67,
+   "TAB": 0.33,
+   "RULES": 0.33,
+   "SET": 0.33,
+   "CALC": 0.33
+  },
+  "symbols_share": 0.0,
+  "mean_best_score_public": 55.8,
+  "contractoros_raw_median": 83.3,
+  "contractoros_harness_median": 83.3
+ },
+ "sheet_structure": {
+  "n": 55,
+  "in_expected_cell": 0.96,
+  "groups_for_80pct": 1,
+  "benchmarks": {
+   "DrawingVQA": 16,
+   "AEC-Bench": 15,
+   "MechVQA": 15,
+   "AECV-Bench": 8,
+   "CEQuest": 1
+  },
+  "parts": {
+   "RULES": 0.93,
+   "TXT": 0.76,
+   "DET": 0.56,
+   "LAYOUT": 0.27,
+   "TAB": 0.15,
+   "ENUM": 0.09
+  },
+  "symbols_share": 0.56,
+  "mean_best_score_public": 74.0,
+  "contractoros_raw_median": 57.1,
+  "contractoros_harness_median": 85.7
+ },
+ "knowing_when_to_stop": {
+  "n": 81,
+  "in_expected_cell": 0.98,
+  "groups_for_80pct": 1,
+  "benchmarks": {
+   "IFC-Bench": 75,
+   "RedlineBench": 4,
+   "CEQuest": 2
+  },
+  "parts": {
+   "ABSTAIN": 0.98,
+   "BIM": 0.93,
+   "KNOW": 0.51,
+   "DOCS": 0.06,
+   "TXT": 0.05,
+   "TAB": 0.05
+  },
+  "symbols_share": 0.02,
+  "mean_best_score_public": 59.0,
+  "contractoros_raw_median": 100.0,
+  "contractoros_harness_median": 33.3
+ }
+}

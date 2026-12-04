@@ -1,0 +1,57 @@
+tags: blind_tags.csv
+model files 29, questions with scores 192, tagged 192
+models per question: [29]
+
+accuracy by operation required (question mean over models; questions, sheets)
+  lookup    0.83  (64 q, 21 sheets)
+  where     0.79  (16 q, 11 sheets)
+  compare   0.70  (42 q, 21 sheets)
+  list      0.67  (2 q, 2 sheets)
+  relation  0.66  (27 q, 13 sheets)
+  yesno     0.55  (3 q, 3 sheets)
+  count     0.55  (38 q, 20 sheets)
+accuracy by evidence
+  text      0.85  (93 q, 21 sheets)
+  geometry  0.69  (48 q, 19 sheets)
+  symbol    0.52  (37 q, 18 sheets)
+  knowledge 0.43  (2 q, 1 sheets)
+  table     0.40  (12 q, 4 sheets)
+
+operation x evidence (accuracy, questions)
+                     text         table      geometry        symbol     knowledge
+  lookup       0.86 ( 59)    0.50 (  5)                                          
+  list         0.67 (  2)                                                        
+  where        0.86 (  2)                  0.78 ( 14)                            
+  yesno                                    0.55 (  3)                            
+  relation     0.79 (  3)                  0.63 ( 12)    0.66 ( 12)              
+  compare      0.83 ( 15)    0.41 (  3)    0.76 ( 15)    0.53 (  7)    0.43 (  2)
+  count        0.87 ( 12)    0.28 (  4)    0.40 (  4)    0.43 ( 18)              
+
+share of variance in question accuracy explained: op 0.15, evidence 0.31, both 0.36
+  evidence added to op: +0.20 (permutation p 0.0005)
+  op added to evidence: +0.04 (permutation p 0.096)
+  without the 0 '?' tags: op 0.15, evidence 0.31, both 0.36; evidence on top +0.20 p 0.0005, op on top +0.04 p 0.087
+
+AECV's own label vs the operation actually required (accuracy, questions)
+  comparison_qa  -> compare   0.70 (42)
+  comparison_qa  -> relation  0.86 (1)
+  comparison_qa  -> yesno     0.86 (1)
+  counting_qa    -> count     0.55 (38)
+  counting_qa    -> list      0.52 (1)
+  counting_qa    -> lookup    0.90 (3)
+  ocr_qa         -> list      0.83 (1)
+  ocr_qa         -> lookup    0.83 (61)
+  ocr_qa         -> relation  0.71 (3)
+  spatial_qa     -> relation  0.64 (23)
+  spatial_qa     -> where     0.79 (16)
+  spatial_qa     -> yesno     0.40 (2)
+
+count questions: evidence, true n, accuracy, task
+  geometry  n<=4: 0.44 (2 q)   n>4: 0.35 (2 q)
+  symbol    n<=4: 0.53 (14 q)   n>4: 0.08 (4 q)
+  table     n<=4: none           n>4: 0.28 (4 q)
+  text      n<=4: 0.92 (9 q)   n>4: 0.73 (3 q)
+
+two-option questions (chance 0.50): 11 q, accuracy 0.84
+
+wrote qa_blind_tags.json

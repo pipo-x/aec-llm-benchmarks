@@ -1,0 +1,30 @@
+# Benchmark data is downloaded and converted locally. None of it belongs in this repo.
+/raw/
+/questions/
+/count_find/
+
+# Intermediate files that carry question text, answers or third-party scores
+/analysis/region_needs/inputs.jsonl
+/question_map/data/pool.jsonl
+/question_map/data/jev_raw.jsonl
+/question_map/data/jev_reask.jsonl
+/question_map/data/jev_pilot_*.jsonl
+/question_map/data/jev_missing_v3.jsonl
+/question_map/data/tags_raw.jsonl
+/question_map/data/tags_pilot_*.jsonl
+/question_map/data/blind_sample_*.jsonl
+/question_map/data/question_scores.jsonl
+/question_map/data/scores_*.csv
+/question_map/results/per_question.jsonl
+/question_map/results/groups_*.json
+/question_map/contractoros/contractoros.json
+/question_map/contractoros/tables.txt
+/harness/proofs/aecv_counts_result_*.json
+
+# Python and editors
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store

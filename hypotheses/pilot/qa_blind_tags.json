@@ -1,0 +1,500 @@
+{
+ "model_files": 29,
+ "models_per_question": [
+  29
+ ],
+ "questions": 192,
+ "by_op": {
+  "compare": {
+   "questions": 42,
+   "sheets": 21,
+   "acc": 0.704
+  },
+  "count": {
+   "questions": 38,
+   "sheets": 20,
+   "acc": 0.551
+  },
+  "list": {
+   "questions": 2,
+   "sheets": 2,
+   "acc": 0.672
+  },
+  "lookup": {
+   "questions": 64,
+   "sheets": 21,
+   "acc": 0.834
+  },
+  "relation": {
+   "questions": 27,
+   "sheets": 13,
+   "acc": 0.659
+  },
+  "where": {
+   "questions": 16,
+   "sheets": 11,
+   "acc": 0.793
+  },
+  "yesno": {
+   "questions": 3,
+   "sheets": 3,
+   "acc": 0.552
+  }
+ },
+ "by_evidence": {
+  "geometry": {
+   "questions": 48,
+   "sheets": 19,
+   "acc": 0.69
+  },
+  "knowledge": {
+   "questions": 2,
+   "sheets": 1,
+   "acc": 0.431
+  },
+  "symbol": {
+   "questions": 37,
+   "sheets": 18,
+   "acc": 0.524
+  },
+  "table": {
+   "questions": 12,
+   "sheets": 4,
+   "acc": 0.402
+  },
+  "text": {
+   "questions": 93,
+   "sheets": 21,
+   "acc": 0.851
+  }
+ },
+ "op_x_evidence": {
+  "compare|geometry": {
+   "q": 15,
+   "acc": 0.759
+  },
+  "compare|knowledge": {
+   "q": 2,
+   "acc": 0.431
+  },
+  "compare|symbol": {
+   "q": 7,
+   "acc": 0.532
+  },
+  "compare|table": {
+   "q": 3,
+   "acc": 0.414
+  },
+  "compare|text": {
+   "q": 15,
+   "acc": 0.825
+  },
+  "count|geometry": {
+   "q": 4,
+   "acc": 0.397
+  },
+  "count|symbol": {
+   "q": 18,
+   "acc": 0.431
+  },
+  "count|table": {
+   "q": 4,
+   "acc": 0.276
+  },
+  "count|text": {
+   "q": 12,
+   "acc": 0.874
+  },
+  "list|text": {
+   "q": 2,
+   "acc": 0.672
+  },
+  "lookup|table": {
+   "q": 5,
+   "acc": 0.497
+  },
+  "lookup|text": {
+   "q": 59,
+   "acc": 0.862
+  },
+  "relation|geometry": {
+   "q": 12,
+   "acc": 0.626
+  },
+  "relation|symbol": {
+   "q": 12,
+   "acc": 0.658
+  },
+  "relation|text": {
+   "q": 3,
+   "acc": 0.793
+  },
+  "where|geometry": {
+   "q": 14,
+   "acc": 0.783
+  },
+  "where|text": {
+   "q": 2,
+   "acc": 0.862
+  },
+  "yesno|geometry": {
+   "q": 3,
+   "acc": 0.552
+  }
+ },
+ "variance_explained": {
+  "n": 192,
+  "r2_op": 0.155,
+  "r2_evidence": 0.314,
+  "r2_both": 0.356,
+  "evidence_on_top_of_op": [
+   0.201,
+   0.0005
+  ],
+  "op_on_top_of_evidence": [
+   0.042,
+   0.096
+  ]
+ },
+ "variance_explained_without_guessed_tags": {
+  "n": 192,
+  "r2_op": 0.155,
+  "r2_evidence": 0.314,
+  "r2_both": 0.356,
+  "evidence_on_top_of_op": [
+   0.201,
+   0.0005
+  ],
+  "op_on_top_of_evidence": [
+   0.042,
+   0.087
+  ]
+ },
+ "surface_vs_required": {
+  "comparison_qa|compare": {
+   "q": 42,
+   "acc": 0.704
+  },
+  "comparison_qa|relation": {
+   "q": 1,
+   "acc": 0.862
+  },
+  "comparison_qa|yesno": {
+   "q": 1,
+   "acc": 0.862
+  },
+  "counting_qa|count": {
+   "q": 38,
+   "acc": 0.551
+  },
+  "counting_qa|list": {
+   "q": 1,
+   "acc": 0.517
+  },
+  "counting_qa|lookup": {
+   "q": 3,
+   "acc": 0.897
+  },
+  "ocr_qa|list": {
+   "q": 1,
+   "acc": 0.828
+  },
+  "ocr_qa|lookup": {
+   "q": 61,
+   "acc": 0.83
+  },
+  "ocr_qa|relation": {
+   "q": 3,
+   "acc": 0.713
+  },
+  "spatial_qa|relation": {
+   "q": 23,
+   "acc": 0.643
+  },
+  "spatial_qa|where": {
+   "q": 16,
+   "acc": 0.793
+  },
+  "spatial_qa|yesno": {
+   "q": 2,
+   "acc": 0.397
+  }
+ },
+ "count_questions": [
+  [
+   "geometry",
+   "<=4",
+   0.41,
+   "gable_roof_count"
+  ],
+  [
+   "geometry",
+   "<=4",
+   0.48,
+   "count_abbreviations"
+  ],
+  [
+   "geometry",
+   ">4",
+   0.03,
+   "count_radial_paths"
+  ],
+  [
+   "geometry",
+   ">4",
+   0.66,
+   "count_radial_dividers"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.41,
+   "count_windows"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.03,
+   "access_doors"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.45,
+   "count_window"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.83,
+   "count_windows"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.24,
+   "count_windows"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.34,
+   "count_windows"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.69,
+   "count_window"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.55,
+   "count_section_callouts"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.72,
+   "staircase_windows"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.72,
+   "front_windows"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.69,
+   "rear_windows"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.72,
+   "right_elevation_windows"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.62,
+   "left_elevation_windows"
+  ],
+  [
+   "symbol",
+   "<=4",
+   0.38,
+   "elevator_shaft"
+  ],
+  [
+   "symbol",
+   ">4",
+   0.03,
+   "dinning_chairs"
+  ],
+  [
+   "symbol",
+   ">4",
+   0.21,
+   "access_to_degt"
+  ],
+  [
+   "symbol",
+   ">4",
+   0.07,
+   "count_access_cores"
+  ],
+  [
+   "symbol",
+   ">4",
+   0.03,
+   "count_access_cores"
+  ],
+  [
+   "table",
+   ">4",
+   0.28,
+   "window_schedule_count"
+  ],
+  [
+   "table",
+   ">4",
+   0.21,
+   "door_schedule_count"
+  ],
+  [
+   "table",
+   ">4",
+   0.52,
+   "sheet_count"
+  ],
+  [
+   "table",
+   ">4",
+   0.1,
+   "footing_typology"
+  ],
+  [
+   "text",
+   "<=4",
+   0.97,
+   "count_bedrooms"
+  ],
+  [
+   "text",
+   "<=4",
+   0.97,
+   "count_bedrooms"
+  ],
+  [
+   "text",
+   "<=4",
+   0.97,
+   "count_bedrooms"
+  ],
+  [
+   "text",
+   "<=4",
+   0.9,
+   "count_toilet"
+  ],
+  [
+   "text",
+   "<=4",
+   0.97,
+   "count_consultants"
+  ],
+  [
+   "text",
+   "<=4",
+   0.69,
+   "identify_vertical_elements"
+  ],
+  [
+   "text",
+   "<=4",
+   0.93,
+   "parking_levels"
+  ],
+  [
+   "text",
+   "<=4",
+   0.93,
+   "bedroom_distribution"
+  ],
+  [
+   "text",
+   "<=4",
+   0.97,
+   "elevation_count"
+  ],
+  [
+   "text",
+   ">4",
+   0.79,
+   "count_consultants"
+  ],
+  [
+   "text",
+   ">4",
+   0.62,
+   "count_lobby_levels"
+  ],
+  [
+   "text",
+   ">4",
+   0.79,
+   "count_consultants"
+  ]
+ ],
+ "count_by_evidence_and_size": {
+  "geometry": {
+   "n<=4": [
+    0.445,
+    2
+   ],
+   "n>4": [
+    0.345,
+    2
+   ]
+  },
+  "symbol": {
+   "n<=4": [
+    0.528,
+    14
+   ],
+   "n>4": [
+    0.085,
+    4
+   ]
+  },
+  "table": {
+   "n<=4": [
+    null,
+    0
+   ],
+   "n>4": [
+    0.278,
+    4
+   ]
+  },
+  "text": {
+   "n<=4": [
+    0.922,
+    9
+   ],
+   "n>4": [
+    0.733,
+    3
+   ]
+  }
+ },
+ "two_option_questions": {
+  "q": 11,
+  "acc": 0.843
+ },
+ "tags_file": "blind_tags.csv"
+}

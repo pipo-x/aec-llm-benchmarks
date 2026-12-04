@@ -1,0 +1,41 @@
+{
+ "verdicts": {
+  "key_wrong": 4,
+  "definition_clash": 10,
+  "models_wrong": 3
+ },
+ "Bedroom": {
+  "original": {
+   "median": 0.883,
+   "best": 0.933,
+   "models": 28
+  },
+  "fixed": {
+   "median": 0.896,
+   "best": 0.958,
+   "models": 28
+  },
+  "either": {
+   "median": 0.912,
+   "best": 0.983,
+   "models": 28
+  }
+ },
+ "Toilet": {
+  "original": {
+   "median": 0.767,
+   "best": 0.842,
+   "models": 28
+  },
+  "fixed": {
+   "median": 0.771,
+   "best": 0.85,
+   "models": 28
+  },
+  "either": {
+   "median": 0.817,
+   "best": 0.9,
+   "models": 28
+  }
+ }
+}

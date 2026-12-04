@@ -1,0 +1,10 @@
+# Python 3.12 or newer. The converters and the layout check use the standard library only.
+numpy>=1.26        # hypotheses/, harness/proofs/, question_map/scripts/analyse.py
+pillow>=10         # hypotheses/scripts/pilot_counting.py, harness/proofs/aecv_leak_check.py (image sizes, hashes)
+scipy>=1.11        # hypotheses/scripts/pilot_counting.py, question_map/scripts/analyse.py
+scikit-learn>=1.4  # question_map/scripts/analyse.py
+matplotlib>=3.8    # scripts/make_figure.py
+
+# Only for tagging questions again (scripts/region_needs.py, scripts/check_region_stability.py,
+# question_map/scripts/tag_jev.py): the TypeSafe SDK, imported as `typesafe_sdk`, with the key in the
+# TYPESAFE_API_KEY environment variable. The published tag files make this optional.
