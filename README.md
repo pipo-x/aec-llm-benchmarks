@@ -108,6 +108,12 @@ Stated as strongly as the files support, and no more:
 So a model, or a tool, that can take a legend and mark every matching symbol on a sheet has no public AEC
 benchmark that would show it.
 
+![Bar chart of the 16,965 questions by what they ask: knowledge 4,656 at the top, find or count elements 436 highlighted near the bottom](examples/what_the_questions_ask.png)
+<sub>Each of the 16,965 questions gets one label from its benchmark's task labels (`analysis/stats.json`).
+Look at the blue bar: 436 questions, and more than half of them are mechanical or race-car drawings, not
+buildings. It does not show the stricter pass (145 + 9 on building drawings), and a label says what a question
+asks, not whether it shows a drawing.</sub>
+
 #### What this does not check
 
 - **The drawings themselves.** A sheet image can carry a legend that no question names, and a model may use it.
@@ -213,6 +219,12 @@ was written down before the run.
 Detector minus best model, exact: **−0.231** (95% interval −0.369 to −0.092, paired bootstrap over plans). The
 detector did not win. It sits at the median of the models.
 
+![Two ranked bar charts of 28 models and the detector on 65 AECV-Bench plans: the detector, in blue, sits near the median on exact counts and on counts within one, far below the best model](examples/detector_vs_models.png)
+<sub>Every model's published answers and the detector's counts on the same 65 plans, doors and windows
+together, from `harness/proofs/aecv_detector_result.json`. Find the blue bar: below the median on exact counts
+(9.2% against 10.8%), at it within ±1 (24.6%). It does not show doors and windows apart, AECV's counting rules
+applied to the detector, or spread between runs (one run).</sub>
+
 Why, from looking at its marks afterwards (exploratory, on the 20 calibration plans only):
 
 - It splits one window into two marks and leaves near-duplicates. Merging close marks cut the over-count from
@@ -286,7 +298,7 @@ python -m venv .venv && source .venv/bin/activate    # Python 3.12 or newer
 pip install -r requirements.txt
 
 python scripts/check_schema.py examples/sample_questions.jsonl   # the common layout, on three made-up rows
-python scripts/make_figure.py                                    # redraws the figure above
+python scripts/make_figure.py                                    # redraws the three figures
 gunzip -c question_map/results/per_question.jsonl.gz | head -1   # one question's tags
 ```
 
@@ -373,7 +385,8 @@ Every script states in its docstring the dimension it leaves out, under "EXCLUDE
 - **Model scores:** only aggregates of what benchmark authors publish. No per-question model answer is here.
 - **The detector:** not included. It was trained on CubiCasa5K (CC BY-NC 4.0) and FloorPlanCAD, which makes its
   weights research-only in any case.
-- **The figure** is drawn from this repo's own aggregate files.
+- **The figures** are drawn by `scripts/make_figure.py` from this repo's own aggregate files: no benchmark
+  drawing, question or answer is in them.
 
 ## Limits and what is next
 
